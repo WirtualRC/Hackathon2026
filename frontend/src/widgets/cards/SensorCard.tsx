@@ -5,7 +5,7 @@ import { sparklineOption, sparkPoints } from '../../lib/sparkline';
 import { useSceneStore } from '../../store/scene';
 import type { DataSource } from '../../store/source';
 import { sensorStatusColors } from '../../theme';
-import { Sparkline } from '../Sparkline';
+import { EChart } from '../EChart';
 import { CardRow } from './CardRow';
 
 const SPARK_WINDOW_MS = 5 * 60_000;
@@ -61,7 +61,7 @@ export function SensorCard({ id, source }: { id: number; source: DataSource }) {
           <Text size="xs" c="dimmed">
             Последние 5 минут
           </Text>
-          <Sparkline
+          <EChart
             option={sparklineOption(points, sensorStatusColors[status], {
               unit: UNITS[dto.type],
             })}

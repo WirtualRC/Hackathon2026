@@ -1,16 +1,13 @@
-import { AppShell, Group, Text } from '@mantine/core';
+import { AppShell } from '@mantine/core';
 import { Outlet } from 'react-router';
-import { NavMenu } from './NavMenu';
+import { TopBar } from '../widgets/TopBar';
 
-/** Regular (non-3D) pages: header with navigation and scrollable content. */
+/** Regular (non-3D) pages: the same top bar and scrollable content. */
 export function AppLayout() {
   return (
     <AppShell header={{ height: 56 }} padding="md">
       <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Text fw={700}>Диспетчерская</Text>
-          <NavMenu />
-        </Group>
+        <TopBar />
       </AppShell.Header>
       <AppShell.Main>
         <Outlet />

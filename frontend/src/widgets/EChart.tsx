@@ -1,13 +1,15 @@
 import type { EChartsCoreOption } from 'echarts/core';
-import ReactEChartsCore from 'echarts-for-react/lib/core';
+// ESM build: the CJS `lib/core` default export arrives as an object in Vite dev.
+import ReactEChartsCore from 'echarts-for-react/esm/core';
 import { echarts } from '../lib/echarts';
 
-interface SparklineProps {
+interface EChartProps {
   option: EChartsCoreOption;
   height?: number;
 }
 
-export function Sparkline({ option, height = 48 }: SparklineProps) {
+/** Small ECharts wrapper on the modular build (canvas renderer). */
+export function EChart({ option, height = 48 }: EChartProps) {
   return (
     <ReactEChartsCore
       echarts={echarts}

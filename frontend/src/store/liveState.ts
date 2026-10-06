@@ -15,8 +15,8 @@ import { nextLocation, type LocationKey, type PresenceWorld } from './presence';
 
 export const VEHICLE_BUFFER_SIZE = 4;
 export const EVENTS_CAPACITY = 200;
-/** ~5 min at 1 Hz, for card sparklines. */
-export const SENSOR_HISTORY_SIZE = 300;
+/** ~15 min at 1 Hz, for card and KPI sparklines. */
+export const SENSOR_HISTORY_SIZE = 900;
 
 export interface VehicleSample {
   ts: number;

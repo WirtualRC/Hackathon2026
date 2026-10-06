@@ -264,7 +264,7 @@
 ---
 
 ### C-11 · Верхняя панель и KPI
-- [ ] Выполнено
+- [x] Выполнено
 
 **Роль:** C · **Приоритет:** M · **Зависит от:** C-05, A-10 · **День:** 2
 
@@ -425,4 +425,7 @@ _Сюда агент записывает найденные проблемы в
 - **Подписи без drei `<Html>`.** `<Html>` создаёт по React-root на подпись и под StrictMode теряет подписи («Attempted to synchronously unmount a root…»). Вместо него — `scene/screenLabels.ts` (`useScreenAnchor` + `LabelProjector`): DOM-элементы в основном дереве, позиция обновляется в `useFrame`. Использовать его же для бейджей и тултипов (C-07, C-09, C-10).
 - **Переподключение WS (C-05)** проверено только кодом: на моке сервер не перезапустить. Проверить на A-05: перезапуск uvicorn → индикатор «Подключение…» → новый snapshot.
 - **Плавность транспорта (C-06)** — ключевой критерий демо — headless-скриншотом не проверить. Человеку: `npm run dev:mock`, смотреть минуту при `/?speed=1` и `/?speed=10`. Для скриншотов есть dev-параметр `?look=x,y,дистанция[,polar[,azimuth]]`.
+- **Правая панель до B-13.** Временный `widgets/OpenIncidentsPreview.tsx` (список открытых инцидентов с перелётом). B-13 заменяет его на `IncidentFeed` в `pages/Dispatcher.tsx`; для фокуса использовать `useUiStore.getState().focusObject(...)`.
+- **Меню пользователя** в `widgets/TopBar.tsx` — заглушка до A-10 (`TODO(A-10)`).
+- **echarts-for-react:** импортировать `echarts-for-react/esm/core` (CJS `lib/core` в dev Vite отдаёт объект вместо компонента). Модульная сборка ECharts — `lib/echarts.ts`, обёртка — `widgets/EChart.tsx`.
 - **Презенс на фронте.** `access`-сообщения применяются на клиенте TS-копией `core/presence.next_location` (`src/store/presence.ts`). При изменении логики на бэкенде — поправить обе стороны.
