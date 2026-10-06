@@ -1,4 +1,5 @@
 import { createTheme } from '@mantine/core';
+import type { BuildingType, ZoneType } from './api/wsTypes';
 
 export const theme = createTheme({
   primaryColor: 'cyan',
@@ -15,6 +16,28 @@ export const sceneColors = {
   grid: '#3a4658',
   fog: '#0b0e14',
 } as const;
+
+export const roadColors = {
+  surface: '#2b3340',
+  marking: '#8c96a6',
+} as const;
+
+/** Fallback when a building has no explicit `color`. */
+export const buildingTypeColors: Record<BuildingType, string> = {
+  warehouse: '#5b7083',
+  production: '#6e6390',
+  office: '#4f7f8f',
+  checkpoint: '#8f8152',
+  utility: '#8a6060',
+};
+
+export const zoneColors: Record<ZoneType, string> = {
+  danger: '#fa5252',
+  restricted: '#fd7e14',
+  loading: '#4dabf7',
+  parking: '#868e96',
+  speed_limit: '#fcc419',
+};
 
 /** Default site size until the scene is loaded (PLAN.md §3.1). */
 export const DEFAULT_SITE = { name: '', width: 600, height: 400 } as const;
