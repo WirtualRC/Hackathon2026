@@ -8,14 +8,14 @@
 
 ## Стек
 
-- **backend/** — Python 3.12, FastAPI, SQLAlchemy 2.0 async (asyncpg), Alembic, Pydantic v2, Shapely, NetworkX. Зависимости через `uv`.
+- **backend/** — Python 3.12, FastAPI, SQLAlchemy 2.0 async (asyncpg), Alembic, Pydantic v2, Shapely, NetworkX, `tzdata` (zoneinfo на Windows). Зависимости через `uv`, Python 3.12 закреплён в `backend/.python-version`.
 - **БД** — PostgreSQL + TimescaleDB (hypertables для телеметрии). PostGIS **не используем**: геометрия хранится в JSONB, считается через Shapely.
 - **frontend/** — React + TypeScript + Vite, Mantine (тёмная тема), Zustand, TanStack Query, React Router, ECharts, three.js через @react-three/fiber + drei + postprocessing.
 - **Запуск** — Docker Compose (`db`, `backend`, `frontend`).
 
 ## Команды
 
-> Каркас проекта ещё не создан. Когда будешь его создавать, используй эти команды и структуру из PLAN.md §4. Если команды изменятся, обнови этот раздел.
+> Структура каталогов — PLAN.md §4. Если команды изменятся, обнови этот раздел.
 
 ```bash
 # БД для разработки
@@ -33,7 +33,7 @@ uv run ruff check . && uv run ruff format .
 npm install
 npm run dev                             # http://localhost:5173, прокси /api и /ws → :8000
 npm run gen:api                         # TS-типы из OpenAPI бэкенда (бэкенд должен быть запущен)
-npm run lint && npm run build
+npm run lint && npm run build && npm test   # lint = oxlint, test = vitest
 
 # Всё целиком, как на демо
 docker compose up --build

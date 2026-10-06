@@ -25,7 +25,7 @@
 | 3D | three.js, @react-three/fiber, @react-three/drei, @react-three/postprocessing |
 | Графики | ECharts (`echarts-for-react`) |
 | Авторизация | JWT (access token), роли `admin` / `dispatcher` / `security` |
-| Инструменты | `uv` (Python-зависимости), `ruff`, `pytest`; `npm`, `eslint`, `prettier`; `openapi-typescript` для генерации TS-типов из OpenAPI |
+| Инструменты | `uv` (Python-зависимости), `ruff`, `pytest`; `npm`, `oxlint`, `prettier`, `vitest`; `openapi-typescript` для генерации TS-типов из OpenAPI |
 | Запуск | Docker Compose: `db` + `backend` + `frontend` (nginx со статикой) |
 
 **Почему без PostGIS и MQTT.** Территория вымышленная, координаты локальные в метрах, объектов около 100. Геометрию считаем в Python через Shapely. Симулятор работает внутри бэкенда и пишет события в общую шину (event bus). Позже его можно вынести в отдельный процесс с MQTT, не трогая остальной код.
@@ -224,7 +224,7 @@ tasks/                   # пошаговые задачи для ИИ-аген�
 **A**
 - [ ] **M** `config.py`, подключение к БД, базовый класс моделей, Alembic.
 - [ ] **M** Модели всех справочников и телеметрии, первая миграция. Hypertables создаются через `op.execute("SELECT create_hypertable(...)")`.
-- [ ] **M** `core/bus.py`, `core/state.py`, `core/clock.py`. Это общий фундамент, B начинает пользоваться им к обеду.
+- [x] **M** `core/bus.py`, `core/state.py`, `core/clock.py`. Это общий фундамент, B начинает пользоваться им к обеду.
 - [ ] **M** `GET /api/scene` — сразу, чтобы C мог строить сцену из реальных данных.
 - [ ] **M** WebSocket `/ws/live`: `snapshot` + `tick` из `state` (пока без авторизации).
 - [ ] **M** `storage/writer.py`: пакетная запись `vehicle_positions` и `sensor_readings`.

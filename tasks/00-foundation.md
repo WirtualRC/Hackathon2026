@@ -7,6 +7,8 @@
 ### F-01 · Каркас репозитория и docker-compose с БД
 - [ ] Выполнено
 
+> Файлы созданы и закоммичены. Осталась проверка `docker compose up -d db` (на машине разработки не было Docker).
+
 **Роль:** все · **Приоритет:** M · **Зависит от:** — · **День:** 1
 
 **Цель.** Структура каталогов, общие конфиги и PostgreSQL с TimescaleDB, поднимаемый одной командой.
@@ -66,7 +68,7 @@ docker compose exec db psql -U logistics -d logistics_test -c "CREATE EXTENSION 
 ---
 
 ### F-02 · Каркас бэкенда
-- [ ] Выполнено
+- [x] Выполнено
 
 **Роль:** все · **Приоритет:** M · **Зависит от:** F-01 · **День:** 1
 
@@ -100,7 +102,7 @@ curl http://localhost:8000/api/health
 ---
 
 ### F-03 · Каркас фронтенда
-- [ ] Выполнено
+- [x] Выполнено
 
 **Роль:** все · **Приоритет:** M · **Зависит от:** F-01 · **День:** 1
 
@@ -140,7 +142,7 @@ npm run dev   # открыть http://localhost:5173 (человек или бр
 ---
 
 ### F-04 · Контракт в коде
-- [ ] Выполнено
+- [x] Выполнено
 
 **Роль:** все · **Приоритет:** M · **Зависит от:** F-02, F-03 · **День:** 1
 
@@ -173,7 +175,7 @@ cd ../frontend && npm run build
 ---
 
 ### F-05 · Ядро: часы, шина, состояние, присутствие
-- [ ] Выполнено
+- [x] Выполнено
 
 **Роль:** все · **Приоритет:** M · **Зависит от:** F-04 · **День:** 1
 
@@ -203,6 +205,7 @@ cd ../frontend && npm run build
      - `room` + `in` → `InRoom(room_id)`; `room` + `out` → `InRoom(коридор этажа этой комнаты)`.
    - `build_presence_map(locations: dict[employee_id, PersonLocation]) -> dict[str, list[int]]` с ключом `"outdoor"`.
    - Эта же функция используется в истории (A-09). **Логику не дублировать.**
+   - *Реализовано:* у `next_location` есть ещё аргумент `room_floor: Callable[[room_id], floor]` (для `room` + `out` нужен этаж комнаты, а в `AccessEvent` его нет). Справочник — `PresenceIndex` (`reader_roles`, `room_floors`, `corridors`), его методы `corridor_of` / `room_floor` передаются в `next_location`. Шина: топики = `type` WS-сообщений, payload — готовая модель из `schemas/ws.py`.
 4. **`access.py`** — `is_access_allowed(group, reader_role, room_id, building_id, at: datetime, tz) -> bool`:
    - время доступа проверяется по окну группы `time_from`–`time_to`, окно может переходить через полночь;
    - доступ в комнату — если она в `allowed_room_ids`;
