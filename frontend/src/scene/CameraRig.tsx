@@ -1,0 +1,46 @@
+import { CameraControls } from '@react-three/drei';
+import { useEffect, useRef } from 'react';
+import { Box3, Vector3 } from 'three';
+import { useUiStore } from '../store/ui';
+
+interface CameraRigProps {
+  width: number;
+  height: number;
+}
+
+const BOUNDARY_MARGIN = 60;
+
+/** Orbit camera limited to the site, registered in the UI store for `flyTo`. */
+export function CameraRig({ width, height }: CameraRigProps) {
+  const ref = useRef<CameraControls>(null);
+  const setControls = useUiStore((s) => s.setControls);
+
+  useEffect(() => {
+    const controls = ref.current;
+    if (!controls) return;
+    controls.setBoundary(
+      new Box3(
+        new Vector3(-BOUNDARY_MARGIN, -5, -height - BOUNDARY_MARGIN),
+        new Vector3(width + BOUNDARY_MARGIN, 40, BOUNDARY_MARGIN),
+      ),
+    );
+    // Three-quarter view from the south-east over the site centre.
+    const cx = width / 2;
+    const cz = -height / 2;
+    void controls.setLookAt(cx + 260, 380, cz + 520, cx, 0, cz, false);
+    setControls(controls);
+    return () => setControls(null);
+  }, [width, height, setControls]);
+
+  return (
+    <CameraControls
+      ref={ref}
+      makeDefault
+      minDistance={20}
+      maxDistance={900}
+      maxPolarAngle={1.35}
+      smoothTime={0.5}
+      dollyToCursor
+    />
+  );
+}
