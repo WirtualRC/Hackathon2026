@@ -5,6 +5,7 @@ import { useUiStore } from '../store/ui';
 import { sceneColors } from '../theme';
 import { Buildings } from './Buildings';
 import { CameraRig } from './CameraRig';
+import { CameraTour } from './CameraTour';
 import { Ground } from './Ground';
 import { Labels } from './Labels';
 import labelClasses from './labels.module.css';
@@ -63,6 +64,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <DayNight width={width} height={height} />
         <Ground width={width} height={height} />
         <CameraRig width={width} height={height} />
+        <CameraTour />
         <Roads />
         <StreetLamps />
         <Zones />

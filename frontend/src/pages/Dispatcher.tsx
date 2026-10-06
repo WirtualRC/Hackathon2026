@@ -11,6 +11,7 @@ import { ObjectCard } from '../widgets/ObjectCard';
 import { OpenIncidentsPreview } from '../widgets/OpenIncidentsPreview';
 import { Timeline } from '../widgets/Timeline';
 import { TopBar } from '../widgets/TopBar';
+import { TourCaption } from '../widgets/TourCaption';
 
 function onEscape() {
   const ui = useUiStore.getState();
@@ -32,6 +33,7 @@ export function DispatcherPage() {
         <>
           <ObjectCard />
           <FloorSwitcher />
+          <TourCaption />
         </>
       }
       right={<OpenIncidentsPreview />}

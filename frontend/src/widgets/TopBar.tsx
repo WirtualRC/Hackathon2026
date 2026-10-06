@@ -1,9 +1,15 @@
-import { ActionIcon, Badge, Group, Menu, Text } from '@mantine/core';
-import { IconBuildingFactory2, IconLogin, IconUserCircle } from '@tabler/icons-react';
+import { ActionIcon, Badge, Group, Menu, Text, Tooltip } from '@mantine/core';
+import {
+  IconBuildingFactory2,
+  IconLogin,
+  IconRotate360,
+  IconUserCircle,
+} from '@tabler/icons-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { NavMenu } from '../layout/NavMenu';
 import { useSceneStore } from '../store/scene';
+import { useUiStore } from '../store/ui';
 import { getSource, useDataSource } from '../store/source';
 import { ConnectionIndicator } from './ConnectionIndicator';
 import classes from './topBar.module.css';
@@ -59,6 +65,29 @@ function ModeBadge() {
   );
 }
 
+function TourToggle() {
+  const touring = useUiStore((s) => s.touring);
+  return (
+    <Tooltip label={touring ? 'Остановить облёт' : 'Облёт территории'}>
+      <ActionIcon
+        variant={touring ? 'filled' : 'subtle'}
+        color={touring ? 'cyan' : 'gray'}
+        size="lg"
+        aria-label="Облёт территории"
+        // pointerdown, not click: the tour stops on any pointerdown reaching the window.
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          const ui = useUiStore.getState();
+          if (ui.touring) ui.stopTour();
+          else ui.startTour(true);
+        }}
+      >
+        <IconRotate360 size={20} />
+      </ActionIcon>
+    </Tooltip>
+  );
+}
+
 // TODO(A-10): real user name, role and logout from store/auth.
 function UserMenu() {
   const navigate = useNavigate();
@@ -105,6 +134,7 @@ export function TopBar() {
         <SimClock />
         <ModeBadge />
         <ConnectionIndicator />
+        <TourToggle />
         <NavMenu />
         <UserMenu />
       </Group>

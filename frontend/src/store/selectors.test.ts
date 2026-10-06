@@ -11,6 +11,7 @@ import {
   sensorStatusCounts,
   storageFill,
   totalPowerKw,
+  tourStops,
   vehicleStatusCounts,
 } from './selectors';
 import type { DataSource } from './source';
@@ -126,5 +127,38 @@ describe('selectors', () => {
       total: 2,
       unacknowledged: 1,
     });
+  });
+});
+
+describe('tourStops', () => {
+  it('puts alarm buildings first and includes loading trucks', () => {
+    const smoke = scene.sensors.find((s) => s.type === 'smoke')!;
+    const truck = scene.vehicles.find((v) => v.type === 'truck')!;
+    const src = fakeSource({
+      sensors: new Map([[smoke.id, ok(smoke.id, 0.9, 'alarm')]]),
+      vehicles: new Map([
+        [
+          truck.id,
+          [
+            {
+              ts: 0,
+              state: {
+                id: truck.id,
+                x: 0,
+                y: 0,
+                floor: 0,
+                heading: 0,
+                speed: 0,
+                energy_level: 80,
+                status: 'loading' as const,
+              },
+            },
+          ],
+        ],
+      ]),
+    });
+    const stops = tourStops(src, scene);
+    expect(stops[0]).toMatchObject({ kind: 'building', id: smoke.building_id });
+    expect(stops.some((s) => s.kind === 'vehicle' && s.id === truck.id)).toBe(true);
   });
 });

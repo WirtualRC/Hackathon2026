@@ -60,6 +60,19 @@ interface UiState {
   exitBuilding: () => void;
   setFloor: (floor: number) => void;
 
+  /** Idle camera tour: auto-start after a minute without input (C-16). */
+  tourEnabled: boolean;
+  touring: boolean;
+  /** Started from the toggle: mouse moves do not stop it, clicks and keys do. */
+  tourManual: boolean;
+  tourCaption: string | null;
+  startTour: (manual?: boolean) => void;
+  stopTour: () => void;
+  setTourCaption: (caption: string | null) => void;
+  /** Fly to new critical incidents (shared with the incident feed, B-13). */
+  autoFocusCritical: boolean;
+  setAutoFocusCritical: (on: boolean) => void;
+
   /** Forces the time of day for lighting (demo / dev `?hour=`), or null for sim time. */
   hourOverride: number | null;
   setHourOverride: (hour: number | null) => void;
@@ -164,6 +177,20 @@ export const useUiStore = create<UiState>()((set, get) => ({
       void controls.moveTo(target.x, floorElevation(floor, b.floor_height), target.z, true);
     }
   },
+
+  tourEnabled: true,
+  touring: false,
+  tourManual: false,
+  tourCaption: null,
+  startTour: (manual = false) =>
+    set({ touring: true, tourManual: manual, selected: null, followVehicleId: null }),
+  stopTour: () => {
+    if (!get().touring) return;
+    set({ touring: false, tourCaption: null, followVehicleId: null });
+  },
+  setTourCaption: (tourCaption) => set({ tourCaption }),
+  autoFocusCritical: true,
+  setAutoFocusCritical: (autoFocusCritical) => set({ autoFocusCritical }),
 
   hourOverride: null,
   setHourOverride: (hourOverride) => set({ hourOverride }),

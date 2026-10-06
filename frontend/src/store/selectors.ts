@@ -167,3 +167,49 @@ export function powerSeries(
   }
   return out;
 }
+
+export interface TourStop {
+  kind: 'building' | 'vehicle';
+  id: number;
+  /** Russian caption for the tour overlay. */
+  reason: string;
+}
+
+/**
+ * Candidate stops for the idle camera tour, most interesting first: buildings with an
+ * alarm, the busiest building, trucks loading at docks, a moving vehicle.
+ */
+export function tourStops(
+  source: DataSource,
+  scene: Pick<SceneIndex, 'buildings' | 'sensorsByBuilding' | 'roomsById' | 'vehicles'>,
+): TourStop[] {
+  const stops: TourStop[] = [];
+  const statuses = buildingStatuses(source, scene);
+  for (const b of scene.buildings) {
+    if (statuses.get(b.id)?.alarms)
+      stops.push({ kind: 'building', id: b.id, reason: `Тревога: ${b.name}` });
+  }
+  const busiest = [...statuses.entries()].sort((a, b) => b[1].people - a[1].people)[0];
+  if (busiest && busiest[1].people > 0) {
+    const b = scene.buildings.find((x) => x.id === busiest[0])!;
+    stops.push({ kind: 'building', id: b.id, reason: `Больше всего людей: ${b.name}` });
+  }
+  const last = (id: number) => {
+    const buf = source.vehicleBuffer(id);
+    return buf?.[buf.length - 1]?.state;
+  };
+  const loading = scene.vehicles.filter(
+    (v) => v.type === 'truck' && last(v.id)?.status === 'loading',
+  );
+  for (const v of loading.slice(0, 2)) {
+    stops.push({ kind: 'vehicle', id: v.id, reason: `Погрузка: ${v.code}` });
+  }
+  const moving = scene.vehicles.filter(
+    (v) => last(v.id)?.status === 'moving' && (last(v.id)?.floor ?? 0) === 0,
+  );
+  if (moving.length) {
+    const v = moving[Math.floor(source.now() / 20_000) % moving.length];
+    stops.push({ kind: 'vehicle', id: v.id, reason: `В пути: ${v.code}` });
+  }
+  return stops;
+}
