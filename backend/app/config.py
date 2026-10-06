@@ -1,0 +1,39 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=("../.env", ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    POSTGRES_USER: str = "logistics"
+    POSTGRES_PASSWORD: str = "logistics"
+    POSTGRES_DB: str = "logistics"
+    DB_PORT: int = 5432
+    DATABASE_URL: str = "postgresql+asyncpg://logistics:logistics@localhost:5432/logistics"
+    TEST_DATABASE_URL: str = (
+        "postgresql+asyncpg://logistics:logistics@localhost:5432/logistics_test"
+    )
+
+    JWT_SECRET: str = "change-me-in-prod"
+    JWT_TTL_HOURS: int = 12
+
+    SIM_ENABLED: bool = True
+    # "now", "HH:MM" (today in SIM_TZ) or an ISO datetime; see core.clock.parse_sim_start.
+    SIM_START: str = "07:45"
+    SIM_SPEED: float = 1.0
+    SIM_SEED: int = 42
+    SIM_TZ: str = "Europe/Moscow"
+
+    ADMIN_PASSWORD: str = "admin"
+    DISPATCHER_PASSWORD: str = "dispatcher"
+    SECURITY_PASSWORD: str = "security"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,0 +1,45 @@
+[project]
+name = "logistics-monitor"
+version = "0.1.0"
+description = "Logistics infrastructure monitoring backend (Hackathon 2026)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "alembic",
+    "pydantic-settings",
+    "shapely",
+    "networkx",
+    "pyjwt",
+    "pwdlib[argon2]",
+    # Windows has no system tz database; zoneinfo needs it for SIM_TZ.
+    "tzdata",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "ruff",
+    "websockets",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["db: test requires a running PostgreSQL (TEST_DATABASE_URL)"]
