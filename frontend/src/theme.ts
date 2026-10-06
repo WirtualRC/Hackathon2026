@@ -1,5 +1,11 @@
 import { createTheme } from '@mantine/core';
-import type { BuildingType, VehicleType, ZoneType } from './api/wsTypes';
+import type {
+  BuildingType,
+  IncidentSeverity,
+  SensorStatus,
+  VehicleType,
+  ZoneType,
+} from './api/wsTypes';
 
 export const theme = createTheme({
   primaryColor: 'cyan',
@@ -44,6 +50,19 @@ export const vehicleColors: Record<VehicleType, string> = {
   forklift: '#fab005',
   electrocar: '#12b886',
   car: '#4c6ef5',
+};
+
+export const sensorStatusColors: Record<SensorStatus, string> = {
+  ok: '#2f9e44',
+  warning: '#f59f00',
+  alarm: '#e03131',
+  offline: '#5c636a',
+};
+
+export const severityColors: Record<IncidentSeverity, string> = {
+  info: '#4dabf7',
+  warning: '#f59f00',
+  critical: '#e03131',
 };
 
 /** Default site size until the scene is loaded (PLAN.md §3.1). */

@@ -10,7 +10,9 @@ import labelClasses from './labels.module.css';
 import { Lights } from './Lights';
 import { Roads } from './Roads';
 import { Vehicles } from './Vehicles';
+import { SceneTooltip } from './SceneTooltip';
 import { LabelProjector } from './screenLabels';
+import { SensorMarkers } from './SensorMarkers';
 import { Zones } from './Zones';
 
 interface SceneProps {
@@ -39,11 +41,13 @@ export function Scene({ children, overlay }: SceneProps) {
         <Zones />
         <Buildings />
         <Vehicles />
+        <SensorMarkers />
         <LabelProjector />
         {children}
       </Canvas>
       <div className={labelClasses.layer}>
         <Labels />
+        <SceneTooltip />
         {overlay}
       </div>
     </div>

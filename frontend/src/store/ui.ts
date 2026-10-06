@@ -17,11 +17,30 @@ export interface FlyToParams {
   polar?: number;
 }
 
+export type ObjectKind = 'building' | 'room' | 'vehicle' | 'sensor' | 'person';
+
+export interface ObjectRef {
+  kind: ObjectKind;
+  id: number;
+}
+
+const sameRef = (a: ObjectRef | null, b: ObjectRef | null) =>
+  a === b || (a !== null && b !== null && a.kind === b.kind && a.id === b.id);
+
 interface UiState {
   leftCollapsed: boolean;
   rightCollapsed: boolean;
   toggleLeft: () => void;
   toggleRight: () => void;
+
+  hovered: ObjectRef | null;
+  setHovered: (ref: ObjectRef) => void;
+  /** Clears hover only if it still points at `ref` (pointer-out races pointer-over). */
+  clearHovered: (ref: ObjectRef) => void;
+
+  /** Building mode (C-09): focused building and its visible floor. */
+  focusedBuildingId: number | null;
+  activeFloor: number;
 
   controls: CameraControls | null;
   setControls: (controls: CameraControls | null) => void;
@@ -38,6 +57,17 @@ export const useUiStore = create<UiState>()((set, get) => ({
   rightCollapsed: false,
   toggleLeft: () => set((s) => ({ leftCollapsed: !s.leftCollapsed })),
   toggleRight: () => set((s) => ({ rightCollapsed: !s.rightCollapsed })),
+
+  hovered: null,
+  setHovered: (ref) => {
+    if (!sameRef(get().hovered, ref)) set({ hovered: ref });
+  },
+  clearHovered: (ref) => {
+    if (sameRef(get().hovered, ref)) set({ hovered: null });
+  },
+
+  focusedBuildingId: null,
+  activeFloor: 1,
 
   controls: null,
   setControls: (controls) => set({ controls }),
