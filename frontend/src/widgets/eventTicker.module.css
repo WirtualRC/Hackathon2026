@@ -1,0 +1,39 @@
+.ticker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 10px;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: none;
+  max-width: 480px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  animation: appear 0.4s ease-out;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}

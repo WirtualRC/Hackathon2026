@@ -856,6 +856,7 @@ export class MockEngine {
   // ------------------------------------------------------------ incidents
 
   private autoResolve = new Map<string, number>();
+  private lastUpdate = new Map<string, number>();
 
   private openIncident(
     type: IncidentType,
@@ -875,6 +876,12 @@ export class MockEngine {
     const key = `${type}:${object}`;
     const existing = this.incidents.get(key);
     if (existing) {
+      // Repeated triggers: refresh at most every 15 s of sim time.
+      if (this.now - (this.lastUpdate.get(key) ?? 0) < 15_000) {
+        if (resolveAfterMs !== null) this.autoResolve.set(key, this.now + resolveAfterMs);
+        return;
+      }
+      this.lastUpdate.set(key, this.now);
       existing.details = {
         ...existing.details,
         ...details,

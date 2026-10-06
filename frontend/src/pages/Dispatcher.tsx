@@ -5,6 +5,7 @@ import { useDevUrlActions } from '../app/useDevUrlActions';
 import { DispatcherLayout } from '../layout/DispatcherLayout';
 import { Scene } from '../scene/Scene';
 import { useUiStore } from '../store/ui';
+import { BottomBar } from '../widgets/BottomBar';
 import { FloorSwitcher } from '../widgets/FloorSwitcher';
 import { KpiPanel } from '../widgets/KpiPanel';
 import { ObjectCard } from '../widgets/ObjectCard';
@@ -35,9 +36,13 @@ export function DispatcherPage() {
       }
       right={<OpenIncidentsPreview />}
       bottom={
-        <Text c="dimmed" p="md">
-          Таймлайн
-        </Text>
+        <BottomBar
+          timeline={
+            <Text c="dimmed" size="sm">
+              Таймлайн
+            </Text>
+          }
+        />
       }
     />
   );
