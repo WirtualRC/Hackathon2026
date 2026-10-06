@@ -1,6 +1,9 @@
 .layer {
   position: absolute;
   inset: 0;
+  /* Own stacking context: per-label z-index must not rise above the UI panels. */
+  z-index: 0;
+  isolation: isolate;
   overflow: hidden;
   pointer-events: none;
 }

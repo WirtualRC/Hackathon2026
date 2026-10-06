@@ -29,6 +29,14 @@ export function CameraRig({ width, height }: CameraRigProps) {
     const cz = -height / 2;
     void controls.setLookAt(cx + 260, 380, cz + 520, cx, 0, cz, false);
     setControls(controls);
+    // Dev aid for screenshots: ?look=x,y[,distance[,polar[,azimuth]]] in domain metres.
+    const look = import.meta.env.DEV ? new URLSearchParams(location.search).get('look') : null;
+    if (look) {
+      const [x, y, distance, polar, azimuth] = look.split(',').map(Number);
+      controls.smoothTime = 0;
+      useUiStore.getState().flyTo({ x, y, distance, polar, azimuth });
+      controls.smoothTime = 0.5;
+    }
     return () => setControls(null);
   }, [width, height, setControls]);
 

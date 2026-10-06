@@ -9,6 +9,7 @@ import { Labels } from './Labels';
 import labelClasses from './labels.module.css';
 import { Lights } from './Lights';
 import { Roads } from './Roads';
+import { Vehicles } from './Vehicles';
 import { LabelProjector } from './screenLabels';
 import { Zones } from './Zones';
 
@@ -37,6 +38,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <Roads />
         <Zones />
         <Buildings />
+        <Vehicles />
         <LabelProjector />
         {children}
       </Canvas>
