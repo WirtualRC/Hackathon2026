@@ -39,7 +39,8 @@
 ### 3.1. Система координат и единицы
 - Плоскость территории: `x` (на восток) и `y` (на север) в **метрах**. Начало координат в юго-западном углу территории. Территория примерно 600 × 400 м.
 - `floor` — целый номер этажа, начиная с 1. Значение `0` означает улицу.
-- В three.js ось Y направлена вверх, поэтому `(x, y, floor)` переводится в `Vector3(x, (floor-1)*floorHeight, -y)`. Перевод делается **в одном месте**: `frontend/src/scene/coords.ts`.
+- В three.js ось Y направлена вверх, поэтому `(x, y, floor)` переводится в `Vector3(x, max(floor-1, 0)*floorHeight, -y)`: улица (0) и первый этаж (1) на одной высоте. Перевод делается **в одном месте**: `frontend/src/scene/coords.ts`.
+- Курс `heading` — в радианах, 0 = восток (+x), положительное направление против часовой стрелки (к +y). В three.js это ровно `rotation.y = heading`, модели транспорта «смотрят» в +X.
 - Скорость в км/ч, температура в °C, влажность в %, энергия в кВт·ч, заполненность в %.
 - Время: в БД `timestamptz` в UTC. В WebSocket и кадрах истории — epoch ms (число). В REST — ISO 8601.
 
@@ -54,9 +55,9 @@
 | `Building` | id, code (`WH-2`), name, type (`warehouse` / `production` / `office` / `checkpoint` / `utility`), footprint (полигон `[[x,y],...]`), floors, floor_height, color |
 | `Room` | id, building_id, floor, code, name, type (`storage` / `cold_storage` / `server` / `office` / `workshop` / `corridor` / `dock`), polygon, capacity, access_level |
 | `Zone` | id, name, type (`restricted` / `danger` / `speed_limit` / `parking` / `loading`), polygon, floor, speed_limit, allowed_vehicle_types |
-| `Road` | граф дорог: узлы `[x,y]` и рёбра. Хранится в seed-JSON, в админке **не** редактируется |
+| `Road` | граф дорог: узлы `{id, x, y, kind, ref}` и рёбра. Хранится в таблице `site_config` (ключ `roads`) вместе с `site` (имя, размеры), в админке **не** редактируется |
 | `Vehicle` | id, code (`FL-07`), plate, type (`truck` / `forklift` / `electrocar` / `car`), name, max_speed, energy_type (`fuel` / `battery`), home_zone_id |
-| `Employee` | id, full_name, position, department, card_id, access_group_id, shift (`day` / `night` / `office`) |
+| `Employee` | id, full_name, position, department, card_id, access_group_id, workplace_room_id, shift (`day` / `night` / `office`) |
 | `AccessGroup` | id, name, allowed_room_ids, allowed_building_ids, time_from, time_to |
 | `Sensor` | id, code, type (см. 3.4), name, building_id, room_id, x, y, floor, config (JSONB: пороги, нормы) |
 | `User` | id, login, password_hash, role, full_name |
@@ -69,15 +70,15 @@
 | `sensor_readings` | ts, sensor_id, value, payload (JSONB), status | hypertable |
 | `access_events` | ts, employee_id, card_id, sensor_id, room_id, building_id, direction (`in` / `out`), granted | hypertable |
 | `checkpoint_events` | ts, sensor_id, plate, vehicle_id (nullable), direction, recognized, allowed | hypertable |
-| `incidents` | id, type, severity (`info` / `warning` / `critical`), status (`new` / `acknowledged` / `resolved`), started_at, resolved_at, building_id, room_id, x, y, floor, vehicle_id, employee_id, sensor_id, title, details (JSONB), assignee_user_id, comments (JSONB) | обычная |
+| `incidents` | id, type, severity (`info` / `warning` / `critical`), status (`new` / `acknowledged` / `resolved`), started_at, acknowledged_at, resolved_at, dedup_key, building_id, room_id, x, y, floor, vehicle_id, employee_id, sensor_id, title, details (JSONB), assignee_user_id, comments (JSONB) | обычная |
 
 Присутствие людей (кто в каком помещении) хранится в памяти бэкенда и вычисляется из `access_events`. В истории восстанавливается по тем же событиям.
 
 ### 3.4. Типы датчиков (`SensorType`)
 | type | Что отдаёт `value` / `payload` |
 |---|---|
-| `gps` | (у транспорта, координаты идут через `vehicle_positions`) |
-| `access_reader` | событие прохода (`access_events`) |
+| `gps` | в таблице `sensors` не заводится: телеметрия транспорта идёт через `vehicle_positions` |
+| `access_reader` | событие прохода (`access_events`); `config.role` = `turnstile` (КПП) / `building_entrance` / `room`. У каждого помещения, кроме коридора, есть считыватель; на каждом этаже ровно один `corridor` |
 | `climate` | value = температура, payload `{humidity}` |
 | `storage_fill` | value = заполненность % |
 | `smoke` | value = 0..1 (концентрация), payload `{fire: bool}` |
@@ -99,7 +100,7 @@
 // Сразу после подключения
 { "type": "snapshot", "ts": 1760000000000,
   "vehicles": [VehicleState], "sensors": [SensorState],
-  "presence": { "<room_id>": [<employee_id>, ...] },
+  "presence": { "<room_id>": [<employee_id>, ...], "outdoor": [...] }, // outdoor — на территории вне зданий
   "incidents": [Incident] }            // только открытые
 
 // Раз в секунду
@@ -129,7 +130,7 @@ Pydantic-схемы лежат в `backend/app/schemas/ws.py`, TS-типы в `f
 | Справочники | CRUD: `/buildings`, `/rooms`, `/zones`, `/vehicles`, `/employees`, `/access-groups`, `/sensors`, `/users`; `GET /roads` |
 | Карта | `GET /scene`: всё нужное для построения 3D одним запросом (здания, помещения, зоны, дороги, датчики, транспорт) |
 | Инциденты | `GET /incidents?status&type&from&to`, `PATCH /incidents/{id}` (статус, ответственный), `POST /incidents/{id}/comments` |
-| История | `GET /history/frames?from&to&step=1000` → `[{ts, vehicles:[...], sensors:[...]}]`; `GET /history/presence?ts=`; `GET /history/events?from&to` |
+| История | `GET /history/frames?from&to&step=1000` (≤ 15 мин) → `{initial: {sensors, presence, incidents}, frames: [TickMessage], events: [...]}` — проигрывается тем же кодом, что и live; `GET /history/events?from&to` |
 | Аналитика | `GET /analytics/summary`, `/analytics/vehicles`, `/analytics/storage`, `/analytics/occupancy`, `/analytics/energy`, `/analytics/incidents`, `/analytics/sensor/{id}?from&to&bucket=` |
 | Демо | `GET /demo/scenarios`, `POST /demo/scenarios/{name}/run`, `POST /demo/sim` (`{speed}`) — только `admin` |
 
@@ -191,6 +192,7 @@ frontend/
 docker-compose.yml
 PLAN.md
 CLAUDE.md
+tasks/                   # пошаговые задачи для ИИ-агента (см. tasks/README.md)
 ```
 
 ---
@@ -251,10 +253,10 @@ CLAUDE.md
 **A**
 - [ ] **M** Авторизация: `POST /auth/login`, `GET /auth/me`, `require_role`, токен в WebSocket.
 - [ ] **M** CRUD всех справочников. После изменения публикуется `config_changed` в шину, и симулятор с фронтом подхватывают изменения.
-- [ ] **M** История: `GET /history/frames` (выборка из hypertables, прореживание по `step` через `time_bucket`), `/history/presence`, `/history/events`.
+- [ ] **M** История: `GET /history/frames` (выборка из hypertables, прореживание по `step` через `time_bucket`, присутствие и инциденты на момент `from`), `/history/events`.
 - [ ] **M** Фронт: страница логина, защищённые роуты, роль в `store/auth.ts`.
 - [ ] **S** Фронт: админка, таблицы и формы для всех справочников (Mantine). Полигоны пока вводятся как список точек с превью.
-- [ ] **S** Аналитика: `/analytics/summary` (для KPI-панели) и `/analytics/sensor/{id}`.
+- [ ] **S** Аналитика: эндпоинты для страницы аналитики и `/analytics/sensor/{id}`. KPI-панель считается на клиенте из живых данных, поэтому работает и в режиме истории.
 
 **B**
 - [ ] **M** Агент людей: смены, проход через турникет КПП, путь к рабочему помещению, перемещения между помещениями. Генерирует `access_events` и обновляет presence. С небольшой вероятностью пробует войти туда, куда нельзя.
