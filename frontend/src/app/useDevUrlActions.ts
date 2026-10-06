@@ -9,7 +9,8 @@ const KINDS = new Set<ObjectKind>(['building', 'room', 'vehicle', 'sensor', 'per
 /**
  * Dev-only screenshot aids, applied once the scene and live data are ready:
  * `?enter=<buildingId>&floor=<n>` enters building mode, `?select=<kind>:<id>` selects
- * an object (with fly-to), `?replay=<minutes ago>` opens history.
+ * an object (with fly-to), `?replay=<minutes ago>` opens history, `?hour=<0-24>` forces the
+ * time of day for lighting.
  */
 export function useDevUrlActions(): void {
   const loaded = useSceneStore((s) => s.loaded);
@@ -25,6 +26,8 @@ export function useDevUrlActions(): void {
       const floor = Number(params.get('floor'));
       if (floor) ui.setFloor(floor);
     }
+    const hour = params.get('hour');
+    if (hour !== null && Number.isFinite(Number(hour))) ui.setHourOverride(Number(hour));
     const replay = Number(params.get('replay'));
     if (replay) openReplayAt(useLiveStore.getState().clock.now() - replay * 60_000);
     const [kind, id] = (params.get('select') ?? '').split(':');

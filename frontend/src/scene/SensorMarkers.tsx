@@ -58,6 +58,9 @@ function SensorMarker({ dto, building, interior }: MarkerProps) {
           sizeAttenuation={false}
           transparent
           depthWrite={false}
+          // HDR tint: the alarm ring glows through bloom.
+          color={[2.2, 1.2, 1.2]}
+          toneMapped={false}
         />
       </sprite>
       <sprite

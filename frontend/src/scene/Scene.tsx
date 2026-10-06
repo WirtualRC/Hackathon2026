@@ -8,7 +8,8 @@ import { CameraRig } from './CameraRig';
 import { Ground } from './Ground';
 import { Labels } from './Labels';
 import labelClasses from './labels.module.css';
-import { Lights } from './Lights';
+import { DayNight } from './DayNight';
+import { Effects } from './Effects';
 import { CLICK_TOLERANCE_PX } from './cursor';
 import { People } from './People';
 import { Roads } from './Roads';
@@ -18,6 +19,7 @@ import { Vehicles } from './Vehicles';
 import { SceneTooltip } from './SceneTooltip';
 import { LabelProjector } from './screenLabels';
 import { SensorMarkers } from './SensorMarkers';
+import { StreetLamps } from './StreetLamps';
 import { Zones } from './Zones';
 
 interface SceneProps {
@@ -30,10 +32,18 @@ interface SceneProps {
 /** Root 3D canvas plus the DOM label layer on top of it. */
 export function Scene({ children, overlay }: SceneProps) {
   const { width, height } = useSceneStore((s) => s.site);
+  const loaded = useSceneStore((s) => s.loaded);
   const down = useRef({ x: 0, y: 0 });
   return (
     <div
-      style={{ position: 'relative', width: '100%', height: '100%' }}
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        // Fade in once the enterprise is loaded instead of popping in.
+        opacity: loaded ? 1 : 0,
+        transition: 'opacity 0.8s ease-out',
+      }}
       onPointerDown={(e) => {
         down.current = { x: e.clientX, y: e.clientY };
       }}
@@ -50,10 +60,11 @@ export function Scene({ children, overlay }: SceneProps) {
       >
         <color attach="background" args={[sceneColors.background]} />
         <fog attach="fog" args={[sceneColors.fog, 700, 2200]} />
-        <Lights width={width} height={height} />
+        <DayNight width={width} height={height} />
         <Ground width={width} height={height} />
         <CameraRig width={width} height={height} />
         <Roads />
+        <StreetLamps />
         <Zones />
         <Buildings />
         <Vehicles />
@@ -62,6 +73,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <SelectionRing />
         <LabelProjector />
         {children}
+        <Effects />
       </Canvas>
       <div className={labelClasses.layer}>
         <Labels />

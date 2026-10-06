@@ -60,6 +60,13 @@ interface UiState {
   exitBuilding: () => void;
   setFloor: (floor: number) => void;
 
+  /** Forces the time of day for lighting (demo / dev `?hour=`), or null for sim time. */
+  hourOverride: number | null;
+  setHourOverride: (hour: number | null) => void;
+  /** Post-processing (bloom); the performance monitor may switch it off. */
+  effectsEnabled: boolean;
+  setEffectsEnabled: (on: boolean) => void;
+
   controls: CameraControls | null;
   setControls: (controls: CameraControls | null) => void;
   flyTo: (params: FlyToParams) => void;
@@ -157,6 +164,11 @@ export const useUiStore = create<UiState>()((set, get) => ({
       void controls.moveTo(target.x, floorElevation(floor, b.floor_height), target.z, true);
     }
   },
+
+  hourOverride: null,
+  setHourOverride: (hourOverride) => set({ hourOverride }),
+  effectsEnabled: true,
+  setEffectsEnabled: (effectsEnabled) => set({ effectsEnabled }),
 
   controls: null,
   setControls: (controls) => {
