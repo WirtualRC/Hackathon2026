@@ -2,7 +2,7 @@ import type { CameraControls } from '@react-three/drei';
 import { Spherical, Vector3 } from 'three';
 import { create } from 'zustand';
 import { exposeDev } from '../lib/devGlobals';
-import { DEFAULT_FLOOR_HEIGHT, toVec3 } from '../scene/coords';
+import { DEFAULT_FLOOR_HEIGHT, floorElevation, toVec3 } from '../scene/coords';
 import { objectFocus } from '../scene/objectFocus';
 import { useSceneStore } from './scene';
 
@@ -146,7 +146,17 @@ export const useUiStore = create<UiState>()((set, get) => ({
     const f = objectFocus('building', id);
     if (f) get().flyTo({ x: f.x, y: f.y, distance: f.distance * 1.6, polar: 0.9 });
   },
-  setFloor: (floor) => set({ activeFloor: floor }),
+  setFloor: (floor) => {
+    set({ activeFloor: floor });
+    // Keep the orbit centre on the floor being shown.
+    const controls = get().controls;
+    const id = get().focusedBuildingId;
+    const b = id !== null ? useSceneStore.getState().buildingsById.get(id) : undefined;
+    if (controls && b) {
+      controls.getTarget(target);
+      void controls.moveTo(target.x, floorElevation(floor, b.floor_height), target.z, true);
+    }
+  },
 
   controls: null,
   setControls: (controls) => {

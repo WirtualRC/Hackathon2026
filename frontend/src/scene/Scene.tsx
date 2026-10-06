@@ -11,6 +11,7 @@ import labelClasses from './labels.module.css';
 import { Lights } from './Lights';
 import { CLICK_TOLERANCE_PX } from './cursor';
 import { Roads } from './Roads';
+import { RoomLabels } from './RoomLabels';
 import { SelectionRing } from './SelectionRing';
 import { Vehicles } from './Vehicles';
 import { SceneTooltip } from './SceneTooltip';
@@ -62,6 +63,7 @@ export function Scene({ children, overlay }: SceneProps) {
       </Canvas>
       <div className={labelClasses.layer}>
         <Labels />
+        <RoomLabels />
         <SceneTooltip />
         {overlay}
       </div>

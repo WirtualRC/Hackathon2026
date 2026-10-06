@@ -55,13 +55,13 @@ export function Labels() {
   const { source } = useSourceVersion(1000);
   const statuses = buildingStatuses(source, { buildings, sensorsByBuilding, roomsById });
 
+  // Building mode shows room labels instead.
+  if (focused !== null) return null;
   return (
     <>
-      {buildings
-        .filter((b) => focused === null || b.id === focused)
-        .map((b) => (
-          <BuildingLabel key={b.id} building={b} status={statuses.get(b.id)} />
-        ))}
+      {buildings.map((b) => (
+        <BuildingLabel key={b.id} building={b} status={statuses.get(b.id)} />
+      ))}
     </>
   );
 }

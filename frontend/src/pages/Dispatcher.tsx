@@ -7,6 +7,7 @@ import { NavMenu } from '../layout/NavMenu';
 import { Scene } from '../scene/Scene';
 import { ConnectionIndicator } from '../widgets/ConnectionIndicator';
 import { LiveSummary } from '../widgets/LiveSummary';
+import { FloorSwitcher } from '../widgets/FloorSwitcher';
 import { ObjectCard } from '../widgets/ObjectCard';
 import { useUiStore } from '../store/ui';
 
@@ -37,7 +38,12 @@ export function DispatcherPage() {
         </Group>
       }
       left={<LiveSummary />}
-      center={<ObjectCard />}
+      center={
+        <>
+          <ObjectCard />
+          <FloorSwitcher />
+        </>
+      }
       right={<Text c="dimmed">Инциденты</Text>}
       bottom={
         <Text c="dimmed" p="md">

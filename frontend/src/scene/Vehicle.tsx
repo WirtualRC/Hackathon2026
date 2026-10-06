@@ -2,7 +2,10 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import type { Group, Mesh } from 'three';
 import type { VehicleDTO } from '../api/sceneTypes';
+import { pointInPolygon } from '../lib/polygon';
+import { useSceneStore } from '../store/scene';
 import { getSource } from '../store/source';
+import { useUiStore } from '../store/ui';
 import { headingToRotationY, toVec3 } from './coords';
 import {
   createPose,
@@ -33,13 +36,26 @@ export function Vehicle({ dto }: { dto: VehicleDTO }) {
       pose,
       MAX_EXTRAPOLATION_REAL_MS * rate,
     );
-    // Indoor vehicles (floor >= 1) are shown only in building mode (C-09).
-    if (!ok || pose.status === 'offline' || pose.floor >= 1) {
+    if (!ok || pose.status === 'offline') {
       g.visible = false;
       return;
     }
+    // Indoor vehicles (floor >= 1) only on the active floor of the focused building.
+    let floorHeight: number | undefined;
+    if (pose.floor >= 1) {
+      const ui = useUiStore.getState();
+      const b =
+        ui.focusedBuildingId !== null
+          ? useSceneStore.getState().buildingsById.get(ui.focusedBuildingId)
+          : undefined;
+      if (!b || pose.floor !== ui.activeFloor || !pointInPolygon(pose.x, pose.y, b.footprint)) {
+        g.visible = false;
+        return;
+      }
+      floorHeight = b.floor_height;
+    }
     g.visible = true;
-    toVec3(pose.x, pose.y, pose.floor, undefined, g.position);
+    toVec3(pose.x, pose.y, pose.floor, floorHeight, g.position);
     g.rotation.y = headingToRotationY(pose.heading);
     const m = BEACON_MATERIALS[pose.status];
     if (beacon.current && beacon.current.material !== m) beacon.current.material = m;

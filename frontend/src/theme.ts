@@ -2,6 +2,7 @@ import { createTheme } from '@mantine/core';
 import type {
   BuildingType,
   IncidentSeverity,
+  RoomType,
   SensorStatus,
   VehicleType,
   ZoneType,
@@ -63,6 +64,17 @@ export const severityColors: Record<IncidentSeverity, string> = {
   info: '#4dabf7',
   warning: '#f59f00',
   critical: '#e03131',
+};
+
+/** Room floor colours in building mode. */
+export const roomTypeColors: Record<RoomType, string> = {
+  storage: '#3d5670',
+  cold_storage: '#2f6585',
+  server: '#5c4485',
+  office: '#3f6e5c',
+  workshop: '#6e5d3f',
+  corridor: '#272d36',
+  dock: '#4d5361',
 };
 
 /** Default site size until the scene is loaded (PLAN.md §3.1). */
