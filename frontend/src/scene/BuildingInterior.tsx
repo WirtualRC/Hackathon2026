@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { Color } from 'three';
 import type { BuildingDTO, RoomDTO } from '../api/sceneTypes';
 import { floorKey, useSceneStore } from '../store/scene';
+import { useSourceVersion } from '../store/source';
 import { useUiStore } from '../store/ui';
 import { roomTypeColors } from '../theme';
 import { SELECTION_COLOR } from './Building';
@@ -17,13 +18,20 @@ const HOVER = new Color('#2b4a66');
 const SELECTED = new Color(SELECTION_COLOR).multiplyScalar(0.45);
 const NONE = new Color('#000000');
 
-function RoomFloor({ room, y }: { room: RoomDTO; y: number }) {
+const FULL = new Color('#e03131');
+
+/** `occupancy` (people / capacity) tints the floor towards red when the heatmap is on. */
+function RoomFloor({ room, y, occupancy }: { room: RoomDTO; y: number; occupancy: number | null }) {
   const geometry = useMemo(() => flatPolygon(room.polygon), [room.polygon]);
   const ref = useMemo(() => ({ kind: 'room' as const, id: room.id }), [room.id]);
   const hover = useMemo(() => hoverHandlers(ref), [ref]);
   const hovered = useUiStore((s) => s.hovered?.kind === 'room' && s.hovered.id === room.id);
   const selected = useUiStore((s) => s.selected?.kind === 'room' && s.selected.id === room.id);
   useEffect(() => () => geometry.dispose(), [geometry]);
+  const color = useMemo(() => {
+    const c = new Color(roomTypeColors[room.type]);
+    return occupancy === null ? c : c.lerp(FULL, Math.min(1, occupancy) * 0.85);
+  }, [room.type, occupancy]);
 
   return (
     <mesh
@@ -35,7 +43,7 @@ function RoomFloor({ room, y }: { room: RoomDTO; y: number }) {
       {...hover}
     >
       <meshStandardMaterial
-        color={roomTypeColors[room.type]}
+        color={color}
         roughness={0.9}
         emissive={selected ? SELECTED : hovered ? HOVER : NONE}
       />
@@ -54,6 +62,9 @@ export function BuildingInterior({ building }: { building: BuildingDTO }) {
   );
   const fh = building.floor_height;
   const elevation = floorElevation(activeFloor, fh);
+  const heat = useUiStore((s) => s.layers.heatmap);
+  const { source } = useSourceVersion(1000);
+  const presence = source.presence();
 
   const slab = useMemo(() => extrudePolygon(building.footprint, SLAB), [building.footprint]);
   const walls = useMemo(
@@ -90,7 +101,14 @@ export function BuildingInterior({ building }: { building: BuildingDTO }) {
         <meshStandardMaterial color="#1f252e" roughness={1} />
       </mesh>
       {rooms?.map((r) => (
-        <RoomFloor key={r.id} room={r} y={elevation + 0.02} />
+        <RoomFloor
+          key={r.id}
+          room={r}
+          y={elevation + 0.02}
+          occupancy={
+            heat && r.capacity > 0 ? (presence.get(String(r.id))?.length ?? 0) / r.capacity : null
+          }
+        />
       ))}
       {walls && (
         <mesh geometry={walls} castShadow receiveShadow raycast={() => null}>

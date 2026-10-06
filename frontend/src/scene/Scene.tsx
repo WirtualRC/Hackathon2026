@@ -7,6 +7,7 @@ import { Buildings } from './Buildings';
 import { CameraRig } from './CameraRig';
 import { CameraTour } from './CameraTour';
 import { Ground } from './Ground';
+import { Heatmap } from './Heatmap';
 import { Labels } from './Labels';
 import labelClasses from './labels.module.css';
 import { DayNight } from './DayNight';
@@ -35,6 +36,7 @@ interface SceneProps {
 export function Scene({ children, overlay }: SceneProps) {
   const { width, height } = useSceneStore((s) => s.site);
   const loaded = useSceneStore((s) => s.loaded);
+  const layers = useUiStore((s) => s.layers);
   const down = useRef({ x: 0, y: 0 });
   return (
     <div
@@ -66,22 +68,31 @@ export function Scene({ children, overlay }: SceneProps) {
         <Ground width={width} height={height} />
         <CameraRig width={width} height={height} />
         <CameraTour />
-        <Roads />
-        <StreetLamps />
-        <Zones />
+        {layers.roads && (
+          <>
+            <Roads />
+            <StreetLamps />
+          </>
+        )}
+        {layers.zones && <Zones />}
         <Buildings />
-        <Vehicles />
-        <SensorMarkers />
-        <People />
+        {layers.vehicles && <Vehicles />}
+        {layers.sensors && <SensorMarkers />}
+        {layers.people && <People />}
         <SelectionRing />
         <Tracks />
+        {layers.heatmap && <Heatmap />}
         <LabelProjector />
         {children}
         <Effects />
       </Canvas>
       <div className={labelClasses.layer}>
-        <Labels />
-        <RoomLabels />
+        {layers.labels && (
+          <>
+            <Labels />
+            <RoomLabels />
+          </>
+        )}
         <SceneTooltip />
         {overlay}
       </div>

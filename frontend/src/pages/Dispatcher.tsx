@@ -7,6 +7,7 @@ import { useUiStore } from '../store/ui';
 import { BottomBar } from '../widgets/BottomBar';
 import { FloorSwitcher } from '../widgets/FloorSwitcher';
 import { KpiPanel } from '../widgets/KpiPanel';
+import { LayerToggles } from '../widgets/LayerToggles';
 import { ObjectCard } from '../widgets/ObjectCard';
 import { OpenIncidentsPreview } from '../widgets/OpenIncidentsPreview';
 import { Timeline } from '../widgets/Timeline';
@@ -34,6 +35,7 @@ export function DispatcherPage() {
           <ObjectCard />
           <FloorSwitcher />
           <TourCaption />
+          <LayerToggles />
         </>
       }
       right={<OpenIncidentsPreview />}

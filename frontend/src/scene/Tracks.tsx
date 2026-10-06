@@ -38,14 +38,23 @@ function TrackLine({ points, type }: { points: TrackPoint[]; type: VehicleType }
   );
 }
 
-/** Recent path (last 10 min) of the vehicle with "Трек" on; works in LIVE and history. */
+/**
+ * Recent paths (last 10 min): the vehicle with "Трек" on, or every vehicle when the
+ * "Треки" layer is enabled. Works in LIVE and history.
+ */
 export function Tracks() {
   const trackId = useUiStore((s) => s.trackVehicleId);
-  const vehiclesById = useSceneStore((s) => s.vehiclesById);
+  const all = useUiStore((s) => s.layers.tracks);
+  const vehicles = useSceneStore((s) => s.vehicles);
   const { source } = useSourceVersion(1000);
-  if (trackId === null) return null;
-  const v = vehiclesById.get(trackId);
-  const points = source.vehicleTrack(trackId, source.now() - TRACK_WINDOW_MS);
-  if (!v || points.length < 2) return null;
-  return <TrackLine points={points} type={v.type} />;
+  const shown = all ? vehicles : vehicles.filter((v) => v.id === trackId);
+  const since = source.now() - TRACK_WINDOW_MS;
+  return (
+    <>
+      {shown.map((v) => {
+        const points = source.vehicleTrack(v.id, since);
+        return points.length < 2 ? null : <TrackLine key={v.id} points={points} type={v.type} />;
+      })}
+    </>
+  );
 }

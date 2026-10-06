@@ -19,6 +19,51 @@ export interface FlyToParams {
   polar?: number;
 }
 
+export type LayerKey =
+  | 'buildings'
+  | 'labels'
+  | 'roads'
+  | 'zones'
+  | 'sensors'
+  | 'vehicles'
+  | 'people'
+  | 'tracks'
+  | 'heatmap';
+
+export const DEFAULT_LAYERS: Record<LayerKey, boolean> = {
+  buildings: true,
+  labels: true,
+  roads: true,
+  zones: true,
+  sensors: true,
+  vehicles: true,
+  people: true,
+  tracks: false,
+  heatmap: false,
+};
+
+const LAYERS_KEY = 'dispatcher.layers';
+
+// localStorage may be unavailable (private mode, blocked storage): layers then reset.
+function loadLayers(): Record<LayerKey, boolean> {
+  try {
+    const raw = localStorage.getItem(LAYERS_KEY);
+    if (raw)
+      return { ...DEFAULT_LAYERS, ...(JSON.parse(raw) as Partial<Record<LayerKey, boolean>>) };
+  } catch {
+    // ignore
+  }
+  return { ...DEFAULT_LAYERS };
+}
+
+function saveLayers(layers: Record<LayerKey, boolean>): void {
+  try {
+    localStorage.setItem(LAYERS_KEY, JSON.stringify(layers));
+  } catch {
+    // ignore
+  }
+}
+
 export type ObjectKind = 'building' | 'room' | 'vehicle' | 'sensor' | 'person';
 
 export interface ObjectRef {
@@ -59,6 +104,10 @@ interface UiState {
   enterBuilding: (id: number) => void;
   exitBuilding: () => void;
   setFloor: (floor: number) => void;
+
+  /** Scene layer visibility, persisted per browser. */
+  layers: Record<LayerKey, boolean>;
+  setLayer: (key: LayerKey, on: boolean) => void;
 
   /** Idle camera tour: auto-start after a minute without input (C-16). */
   tourEnabled: boolean;
@@ -176,6 +225,13 @@ export const useUiStore = create<UiState>()((set, get) => ({
       controls.getTarget(target);
       void controls.moveTo(target.x, floorElevation(floor, b.floor_height), target.z, true);
     }
+  },
+
+  layers: typeof window === 'undefined' ? { ...DEFAULT_LAYERS } : loadLayers(),
+  setLayer: (key, on) => {
+    const layers = { ...get().layers, [key]: on };
+    saveLayers(layers);
+    set({ layers });
   },
 
   tourEnabled: true,

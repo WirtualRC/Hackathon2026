@@ -29,6 +29,9 @@ function GhostBuilding({ building }: { building: BuildingDTO }) {
 export function Buildings() {
   const buildings = useSceneStore((s) => s.buildings);
   const focused = useUiStore((s) => s.focusedBuildingId);
+  const visible = useUiStore((s) => s.layers.buildings);
+  // The buildings layer hides the overview blocks; building mode always shows its interior.
+  if (!visible && focused === null) return null;
   return (
     <group>
       {buildings.map((b) =>
