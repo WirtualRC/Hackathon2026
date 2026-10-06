@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useDataSource } from '../store/source';
 import { useUiStore } from '../store/ui';
 import classes from './dispatcher.module.css';
 import { Panel } from './Panel';
@@ -27,12 +28,14 @@ export function DispatcherLayout({
   const rightCollapsed = useUiStore((s) => s.rightCollapsed);
   const toggleLeft = useUiStore((s) => s.toggleLeft);
   const toggleRight = useUiStore((s) => s.toggleRight);
+  const replay = useDataSource((s) => s.source.mode === 'replay');
 
   return (
     <div
       className={classes.root}
       data-left-collapsed={leftCollapsed || undefined}
       data-right-collapsed={rightCollapsed || undefined}
+      data-replay={replay || undefined}
     >
       <div className={classes.canvas}>{scene}</div>
       <div className={classes.overlay}>

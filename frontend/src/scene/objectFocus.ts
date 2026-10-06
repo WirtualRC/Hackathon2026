@@ -1,7 +1,7 @@
 import { bbox, centroid } from '../lib/polygon';
 import { useSceneStore } from '../store/scene';
 import { getSource } from '../store/source';
-import { createPose, RENDER_DELAY_REAL_MS, samplePose } from './interpolation';
+import { createPose, samplePose } from './interpolation';
 
 export interface FocusPoint {
   x: number;
@@ -18,7 +18,7 @@ const pose = createPose();
 /** Rendered (interpolated) position of a vehicle right now, or undefined. */
 export function vehiclePoseNow(id: number) {
   const src = getSource();
-  const ok = samplePose(src.vehicleBuffer(id), src.now() - RENDER_DELAY_REAL_MS * src.rate(), pose);
+  const ok = samplePose(src.vehicleBuffer(id), src.now() - src.renderDelay(), pose);
   return ok ? pose : undefined;
 }
 

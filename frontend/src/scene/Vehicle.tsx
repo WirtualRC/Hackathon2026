@@ -7,12 +7,7 @@ import { useSceneStore } from '../store/scene';
 import { getSource } from '../store/source';
 import { useUiStore } from '../store/ui';
 import { headingToRotationY, toVec3 } from './coords';
-import {
-  createPose,
-  MAX_EXTRAPOLATION_REAL_MS,
-  RENDER_DELAY_REAL_MS,
-  samplePose,
-} from './interpolation';
+import { createPose, MAX_EXTRAPOLATION_REAL_MS, samplePose } from './interpolation';
 import { hoverHandlers, selectOnClick } from './cursor';
 import { BEACON_GEOMETRY, BEACON_HEIGHT, BEACON_MATERIALS, BEACON_X } from './vehicleBeacon';
 import { VehicleModel } from './vehicleModels';
@@ -32,7 +27,7 @@ export function Vehicle({ dto }: { dto: VehicleDTO }) {
     const rate = src.rate();
     const ok = samplePose(
       src.vehicleBuffer(dto.id),
-      src.now() - RENDER_DELAY_REAL_MS * rate,
+      src.now() - src.renderDelay(),
       pose,
       MAX_EXTRAPOLATION_REAL_MS * rate,
     );

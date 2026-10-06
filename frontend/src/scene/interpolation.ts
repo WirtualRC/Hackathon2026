@@ -16,8 +16,6 @@ export const createPose = (): Pose => ({
   status: 'idle',
 });
 
-/** Rendering lags one real second behind the newest data (in sim ms: 1000 × rate). */
-export const RENDER_DELAY_REAL_MS = 1000;
 /** Beyond the newest sample, extrapolate at most this long (real ms), then hold. */
 export const MAX_EXTRAPOLATION_REAL_MS = 500;
 /** Larger jumps between samples are treated as teleports, not motion. */

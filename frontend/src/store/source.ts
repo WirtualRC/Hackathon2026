@@ -5,6 +5,9 @@ import type { RingBuffer } from '../lib/ringBuffer';
 import { useLiveStore } from './live';
 import type { FeedEvent, VehicleSample } from './liveState';
 
+/** Live rendering lags one real second behind the newest data (smooth interpolation). */
+export const RENDER_DELAY_REAL_MS = 1000;
+
 /**
  * What the scene and widgets read. The scene never knows whether it shows LIVE or
  * history: it only talks to the active source (`getSource()` in useFrame,
@@ -14,8 +17,10 @@ export interface DataSource {
   mode: 'live' | 'replay';
   /** Current sim time, ms. */
   now(): number;
-  /** Sim ms per real ms (for the interpolation delay). */
+  /** Sim ms per real ms. */
   rate(): number;
+  /** How far behind `now()` vehicles are rendered, sim ms (live: one real second). */
+  renderDelay(): number;
   vehicleBuffer(id: number): readonly VehicleSample[] | undefined;
   vehicleIds(): Iterable<number>;
   sensor(id: number): SensorState | undefined;
@@ -35,6 +40,7 @@ export const liveSource: DataSource = {
   mode: 'live',
   now: () => live().clock.now(),
   rate: () => live().clock.rate,
+  renderDelay: () => RENDER_DELAY_REAL_MS * live().clock.rate,
   vehicleBuffer: (id) => live().data.vehicleBuffers.get(id),
   vehicleIds: () => live().data.vehicleBuffers.keys(),
   sensor: (id) => live().data.sensors.get(id),

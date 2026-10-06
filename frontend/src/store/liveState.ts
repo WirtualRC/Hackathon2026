@@ -71,7 +71,7 @@ export function pushVehicleSample(d: LiveData, ts: number, state: VehicleState):
   if (buf.length > VEHICLE_BUFFER_SIZE) buf.shift();
 }
 
-function setSensor(d: LiveData, ts: number, s: SensorState): void {
+export function setSensor(d: LiveData, ts: number, s: SensorState): void {
   d.sensors.set(s.id, s);
   if (s.value === null) return;
   let h = d.sensorHistory.get(s.id);
@@ -149,9 +149,19 @@ export function applyCheckpoint(d: LiveData, ev: CheckpointEvent): void {
   d.events.push({ kind: 'checkpoint', ts: ev.ts, event: ev });
 }
 
+/** When an incident message happened: start, or its latest status change. */
+export function incidentEventTs(
+  action: IncidentAction,
+  inc: IncidentDTO,
+  fallback: number,
+): number {
+  return action === 'created'
+    ? inc.started_at
+    : (inc.resolved_at ?? inc.acknowledged_at ?? fallback);
+}
+
 export function applyIncident(d: LiveData, action: IncidentAction, inc: IncidentDTO): void {
-  const ts =
-    action === 'created' ? inc.started_at : (inc.resolved_at ?? inc.acknowledged_at ?? d.ts);
+  const ts = incidentEventTs(action, inc, d.ts);
   d.events.push({ kind: 'incident', ts, action, incident: inc });
   if (inc.status === 'resolved') d.incidents.delete(inc.id);
   else d.incidents.set(inc.id, inc);

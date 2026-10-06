@@ -1,4 +1,3 @@
-import { Text } from '@mantine/core';
 import { useHotkeys } from '@mantine/hooks';
 import { useSceneQuery } from '../api/scene';
 import { useDevUrlActions } from '../app/useDevUrlActions';
@@ -10,6 +9,7 @@ import { FloorSwitcher } from '../widgets/FloorSwitcher';
 import { KpiPanel } from '../widgets/KpiPanel';
 import { ObjectCard } from '../widgets/ObjectCard';
 import { OpenIncidentsPreview } from '../widgets/OpenIncidentsPreview';
+import { Timeline } from '../widgets/Timeline';
 import { TopBar } from '../widgets/TopBar';
 
 function onEscape() {
@@ -35,15 +35,7 @@ export function DispatcherPage() {
         </>
       }
       right={<OpenIncidentsPreview />}
-      bottom={
-        <BottomBar
-          timeline={
-            <Text c="dimmed" size="sm">
-              Таймлайн
-            </Text>
-          }
-        />
-      }
+      bottom={<BottomBar timeline={<Timeline />} />}
     />
   );
 }

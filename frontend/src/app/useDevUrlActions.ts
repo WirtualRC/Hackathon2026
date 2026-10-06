@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLiveStore } from '../store/live';
+import { openReplayAt } from '../store/replay';
 import { useSceneStore } from '../store/scene';
 import { type ObjectKind, useUiStore } from '../store/ui';
 
@@ -8,7 +9,7 @@ const KINDS = new Set<ObjectKind>(['building', 'room', 'vehicle', 'sensor', 'per
 /**
  * Dev-only screenshot aids, applied once the scene and live data are ready:
  * `?enter=<buildingId>&floor=<n>` enters building mode, `?select=<kind>:<id>` selects
- * an object (with fly-to).
+ * an object (with fly-to), `?replay=<minutes ago>` opens history.
  */
 export function useDevUrlActions(): void {
   const loaded = useSceneStore((s) => s.loaded);
@@ -24,6 +25,8 @@ export function useDevUrlActions(): void {
       const floor = Number(params.get('floor'));
       if (floor) ui.setFloor(floor);
     }
+    const replay = Number(params.get('replay'));
+    if (replay) openReplayAt(useLiveStore.getState().clock.now() - replay * 60_000);
     const [kind, id] = (params.get('select') ?? '').split(':');
     if (KINDS.has(kind as ObjectKind) && Number(id)) {
       ui.focusObject({ kind: kind as ObjectKind, id: Number(id) });

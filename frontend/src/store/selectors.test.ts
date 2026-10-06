@@ -29,6 +29,7 @@ function fakeSource(over: {
     mode: 'live',
     now: () => 0,
     rate: () => 1,
+    renderDelay: () => 0,
     vehicleBuffer: (id) => vehicles.get(id),
     vehicleIds: () => vehicles.keys(),
     sensor: (id) => sensors.get(id),
