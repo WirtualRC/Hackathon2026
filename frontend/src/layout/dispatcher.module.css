@@ -1,0 +1,133 @@
+.root {
+  --top-h: 56px;
+  --left-w: 320px;
+  --right-w: 380px;
+  --bottom-h: 120px;
+  --collapsed-w: 44px;
+  --gap: 12px;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--mantine-color-dark-9);
+}
+
+.root[data-left-collapsed] {
+  --left-w: var(--collapsed-w);
+}
+
+.root[data-right-collapsed] {
+  --right-w: var(--collapsed-w);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Mouse events fall through to the Canvas everywhere except the panels themselves. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+  grid-template-rows: var(--top-h) minmax(0, 1fr) var(--bottom-h);
+  grid-template-areas:
+    'top top top'
+    'left center right'
+    'left bottom right';
+  gap: var(--gap);
+  padding: var(--gap);
+  pointer-events: none;
+}
+
+.top {
+  grid-area: top;
+}
+
+.left {
+  grid-area: left;
+}
+
+.right {
+  grid-area: right;
+}
+
+.bottom {
+  grid-area: bottom;
+}
+
+.center {
+  grid-area: center;
+  position: relative;
+}
+
+.panel {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: rgba(16, 20, 28, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--mantine-radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex: none;
+}
+
+.panelBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+
+.panel[data-collapsed] .panelHeader {
+  flex-direction: column;
+  padding: 8px 4px;
+  border-bottom: none;
+}
+
+.panel[data-collapsed] .panelBody,
+.panel[data-collapsed] .panelTitle {
+  display: none;
+}
+
+.panelTitle {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mantine-color-dimmed);
+}
+
+@media (max-width: 1440px) {
+  .root {
+    --left-w: 280px;
+    --right-w: 320px;
+    --bottom-h: 104px;
+    --gap: 8px;
+  }
+}
+
+@media (min-width: 2400px) {
+  .root {
+    --top-h: 64px;
+    --left-w: 380px;
+    --right-w: 440px;
+    --bottom-h: 140px;
+    --gap: 16px;
+  }
+}
