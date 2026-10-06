@@ -86,6 +86,13 @@ REST /api/* — справочники (CRUD), история, аналитик�
 - Много одинаковых объектов (маркеры, люди) — через `InstancedMesh` / `<Instances>`.
 - Серверные данные REST загружаются через TanStack Query, без ручных `useEffect` + `fetch`.
 - UI-компоненты берутся из Mantine. Свои стили только там, где Mantine не хватает.
+- **Dev-мок** (`npm run dev:mock`, `src/mock/`): мир, live-поток и история без бэкенда по контракту §3. Динамический импорт мока — только с проверкой `import.meta.env.MODE === 'mock'` прямо на месте импорта, иначе мок попадёт в prod-бандл. REST-типы сцены и истории пока временные (`api/sceneTypes.ts`, `api/historyTypes.ts`) — заменить на `generated.ts` после A-04 / A-09.
+- Сцена и виджеты читают данные только через `DataSource` (`store/source.ts`): `getSource()` в `useFrame`, `useSourceVersion()` в React (≤ 1 раз/с). Применение WS-сообщений — чистые редьюсеры `store/liveState.ts`, общие для live и истории (`store/replay.ts`).
+- Подписи и тултипы над сценой — `scene/screenLabels.ts` (`useScreenAnchor`), **не** drei `<Html>` (теряет подписи под StrictMode).
+- В `useFrame` не мутировать значения из `useMemo`/хуков (линтер React Compiler): материалы и объекты держать в `ref` или модульных константах.
+- Windows: имена файлов не должны различаться только регистром (`heatmap.ts` и `Heatmap.tsx` ломают сборку).
+- ECharts: модульная сборка `lib/echarts.ts`, компонент `widgets/EChart.tsx` (импорт `echarts-for-react/esm/core`).
+- Dev-параметры URL для проверки и скриншотов: `?speed=10` (мок), `?look=x,y,дистанция`, `?select=vehicle:3`, `?enter=2&floor=1`, `?replay=20`, `?hour=22`, `?tour=1`, `?track=3`, `?layers=heatmap,tracks`, `?stats=1`, `?fx=0`.
 
 ### Общее
 - Идентификаторы, комментарии в коде и коммиты на английском. **Весь текст интерфейса на русском.**
