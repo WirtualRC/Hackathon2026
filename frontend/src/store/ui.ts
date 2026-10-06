@@ -2,6 +2,7 @@ import type { CameraControls } from '@react-three/drei';
 import { Spherical, Vector3 } from 'three';
 import { create } from 'zustand';
 import { DEFAULT_FLOOR_HEIGHT, toVec3 } from '../scene/coords';
+import { exposeDev } from '../lib/devGlobals';
 
 export interface FlyToParams {
   x: number;
@@ -58,6 +59,4 @@ export const useUiStore = create<UiState>()((set, get) => ({
   },
 }));
 
-if (import.meta.env.DEV) {
-  (window as unknown as { __ui: typeof useUiStore }).__ui = useUiStore;
-}
+exposeDev('__ui', useUiStore);

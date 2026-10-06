@@ -13,6 +13,7 @@ import type {
 import type { AccessReaderRole } from '../api/wsTypes';
 import { queryClient } from '../app/queryClient';
 import { DEFAULT_SITE } from '../theme';
+import { exposeDev } from '../lib/devGlobals';
 
 export const SCENE_QUERY_KEY = ['scene'] as const;
 
@@ -114,6 +115,4 @@ export const useSceneStore = create<SceneState>()((set) => ({
   },
 }));
 
-if (import.meta.env.DEV) {
-  (window as unknown as { __scene: typeof useSceneStore }).__scene = useSceneStore;
-}
+exposeDev('__scene', useSceneStore);
