@@ -6,6 +6,8 @@ import { useUiStore } from '../store/ui';
 import { sensorStatusColors } from '../theme';
 import classes from './labels.module.css';
 import { useScreenAnchor } from './screenLabels';
+import { floorElevation } from './coords';
+import { pointInRoom } from './peoplePlacement';
 import { sensorMarkerPosition } from './sensorPlacement';
 
 function SensorTooltip({ id }: { id: number }) {
@@ -36,6 +38,31 @@ function SensorTooltip({ id }: { id: number }) {
   );
 }
 
+function PersonTooltip({ id }: { id: number }) {
+  const employee = useSceneStore((s) => s.employeesById.get(id));
+  const { source } = useSourceVersion(1000);
+  const room = useSceneStore((s) => {
+    const key = source.employeeLocation(id);
+    return key ? s.roomsById.get(Number(key)) : undefined;
+  });
+  const building = useSceneStore((s) => (room ? s.buildingsById.get(room.building_id) : undefined));
+  const pos = useMemo(() => {
+    if (!room || !building) return null;
+    const [x, y] = pointInRoom(id, room.id, room.polygon);
+    return { x, y: floorElevation(room.floor, building.floor_height) + 1.9, z: -y };
+  }, [id, room, building]);
+  const { ref } = useScreenAnchor(pos?.x ?? 0, pos?.y ?? 0, pos?.z ?? 0, !pos, 'above');
+  if (!employee) return null;
+  return (
+    <div ref={ref} className={classes.tooltip}>
+      <div className={classes.tooltipValue}>{employee.full_name}</div>
+      <div className={classes.tooltipTitle}>
+        {employee.position} · {employee.department}
+      </div>
+    </div>
+  );
+}
+
 /** Hover tooltip for scene objects (DOM overlay). */
 export function SceneTooltip() {
   const hovered = useUiStore((s) => s.hovered);
@@ -43,6 +70,8 @@ export function SceneTooltip() {
   switch (hovered.kind) {
     case 'sensor':
       return <SensorTooltip key={hovered.id} id={hovered.id} />;
+    case 'person':
+      return <PersonTooltip key={hovered.id} id={hovered.id} />;
     default:
       return null;
   }

@@ -10,6 +10,7 @@ import { Labels } from './Labels';
 import labelClasses from './labels.module.css';
 import { Lights } from './Lights';
 import { CLICK_TOLERANCE_PX } from './cursor';
+import { People } from './People';
 import { Roads } from './Roads';
 import { RoomLabels } from './RoomLabels';
 import { SelectionRing } from './SelectionRing';
@@ -57,6 +58,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <Buildings />
         <Vehicles />
         <SensorMarkers />
+        <People />
         <SelectionRing />
         <LabelProjector />
         {children}

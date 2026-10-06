@@ -77,5 +77,17 @@ export const roomTypeColors: Record<RoomType, string> = {
   dock: '#4d5361',
 };
 
+/** People colours by department (unknown departments are grey). */
+export const departmentColors: Record<string, string> = {
+  Склад: '#fab005',
+  Производство: '#ff922b',
+  Администрация: '#4dabf7',
+  ОТК: '#38d9a9',
+  ИТ: '#9775fa',
+  Охрана: '#ff6b6b',
+  Транспорт: '#a9e34b',
+};
+export const DEFAULT_PERSON_COLOR = '#ced4da';
+
 /** Default site size until the scene is loaded (PLAN.md §3.1). */
 export const DEFAULT_SITE = { name: '', width: 600, height: 400 } as const;
