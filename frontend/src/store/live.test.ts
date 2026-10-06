@@ -107,6 +107,13 @@ describe('live reducers', () => {
         .toArray()
         .map(([, v]) => v),
     ).toEqual([20, 25]);
+    // The track keeps every moved position (1 m apart here).
+    expect(
+      d.tracks
+        .get(1)!
+        .toArray()
+        .map((p) => p[1]),
+    ).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
   it('moves people on access events', () => {

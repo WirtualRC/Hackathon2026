@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import type { IncidentDTO, SensorState } from '../api/wsTypes';
 import type { RingBuffer } from '../lib/ringBuffer';
 import { useLiveStore } from './live';
-import type { FeedEvent, VehicleSample } from './liveState';
+import { type FeedEvent, type TrackPoint, trackSince, type VehicleSample } from './liveState';
 
 /** Live rendering lags one real second behind the newest data (smooth interpolation). */
 export const RENDER_DELAY_REAL_MS = 1000;
@@ -23,6 +23,8 @@ export interface DataSource {
   renderDelay(): number;
   vehicleBuffer(id: number): readonly VehicleSample[] | undefined;
   vehicleIds(): Iterable<number>;
+  /** Recent positions of a vehicle since `sinceTs` (sim ms), oldest first. */
+  vehicleTrack(id: number, sinceTs: number): TrackPoint[];
   sensor(id: number): SensorState | undefined;
   sensorHistory(id: number): RingBuffer<[number, number]> | undefined;
   presence(): ReadonlyMap<string, readonly number[]>;
@@ -43,6 +45,7 @@ export const liveSource: DataSource = {
   renderDelay: () => RENDER_DELAY_REAL_MS * live().clock.rate,
   vehicleBuffer: (id) => live().data.vehicleBuffers.get(id),
   vehicleIds: () => live().data.vehicleBuffers.keys(),
+  vehicleTrack: (id, since) => trackSince(live().data, id, since),
   sensor: (id) => live().data.sensors.get(id),
   sensorHistory: (id) => live().data.sensorHistory.get(id),
   presence: () => live().data.presence,

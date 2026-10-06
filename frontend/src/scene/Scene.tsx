@@ -21,6 +21,7 @@ import { SceneTooltip } from './SceneTooltip';
 import { LabelProjector } from './screenLabels';
 import { SensorMarkers } from './SensorMarkers';
 import { StreetLamps } from './StreetLamps';
+import { Tracks } from './Tracks';
 import { Zones } from './Zones';
 
 interface SceneProps {
@@ -73,6 +74,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <SensorMarkers />
         <People />
         <SelectionRing />
+        <Tracks />
         <LabelProjector />
         {children}
         <Effects />

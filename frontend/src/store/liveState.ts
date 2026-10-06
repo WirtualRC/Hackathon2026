@@ -15,6 +15,14 @@ import { nextLocation, type LocationKey, type PresenceWorld } from './presence';
 
 export const VEHICLE_BUFFER_SIZE = 4;
 export const EVENTS_CAPACITY = 200;
+/** Track points per vehicle (~15 min at 1 Hz). */
+export const TRACK_CAPACITY = 900;
+/** Skip track points closer than this to the previous one (parked vehicles). */
+const TRACK_MIN_STEP = 0.5;
+
+/** [ts, x, y, floor] */
+export type TrackPoint = [number, number, number, number];
+
 /** ~15 min at 1 Hz, for card and KPI sparklines. */
 export const SENSOR_HISTORY_SIZE = 900;
 
@@ -31,6 +39,8 @@ export type FeedEvent =
 export interface LiveData {
   ts: number;
   vehicleBuffers: Map<number, VehicleSample[]>;
+  /** Recent positions per vehicle for track lines. */
+  tracks: Map<number, RingBuffer<TrackPoint>>;
   sensors: Map<number, SensorState>;
   /** Sensor value history for sparklines: [ts, value] pairs. */
   sensorHistory: Map<number, RingBuffer<[number, number]>>;
@@ -46,6 +56,7 @@ export function createLiveData(): LiveData {
   return {
     ts: 0,
     vehicleBuffers: new Map(),
+    tracks: new Map(),
     sensors: new Map(),
     sensorHistory: new Map(),
     presence: new Map(),
@@ -69,6 +80,25 @@ export function pushVehicleSample(d: LiveData, ts: number, state: VehicleState):
   }
   buf.push({ ts, state });
   if (buf.length > VEHICLE_BUFFER_SIZE) buf.shift();
+
+  let track = d.tracks.get(state.id);
+  if (!track) {
+    track = new RingBuffer(TRACK_CAPACITY);
+    d.tracks.set(state.id, track);
+  }
+  const prev = track.last();
+  if (
+    !prev ||
+    prev[3] !== state.floor ||
+    Math.hypot(state.x - prev[1], state.y - prev[2]) >= TRACK_MIN_STEP
+  ) {
+    track.push([ts, state.x, state.y, state.floor]);
+  }
+}
+
+/** Track points of a vehicle since `sinceTs`, oldest first. */
+export function trackSince(d: LiveData, id: number, sinceTs: number): TrackPoint[] {
+  return (d.tracks.get(id)?.toArray() ?? []).filter((p) => p[0] >= sinceTs);
 }
 
 export function setSensor(d: LiveData, ts: number, s: SensorState): void {
@@ -99,6 +129,7 @@ export function setIncidents(d: LiveData, incidents: IncidentDTO[]): void {
 export function applySnapshot(d: LiveData, msg: SnapshotMessage): void {
   d.ts = msg.ts;
   d.vehicleBuffers.clear();
+  d.tracks.clear();
   d.sensors.clear();
   d.sensorHistory.clear();
   d.events.clear();

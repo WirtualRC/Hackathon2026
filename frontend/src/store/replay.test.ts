@@ -114,6 +114,15 @@ describe('ReplayEngine', () => {
     expect(buf.map((s) => s.state.x)).toEqual([41, 42, 43, 44]);
   });
 
+  it('builds a vehicle track from loaded frames up to the cursor', async () => {
+    const { engine } = setup();
+    engine.seek(T0 + 42_400);
+    await engine.idle();
+    const xs = engine.track(1, T0 + 30_000).map((p) => p[1]);
+    expect(xs[0]).toBe(30);
+    expect(xs[xs.length - 1]).toBe(42);
+  });
+
   it('prefetches the next chunk and plays across the boundary', async () => {
     const { engine, log } = setup();
     engine.seek(T0 + 0.8 * CHUNK_MS);

@@ -33,6 +33,7 @@ function fakeSource(over: {
     renderDelay: () => 0,
     vehicleBuffer: (id) => vehicles.get(id),
     vehicleIds: () => vehicles.keys(),
+    vehicleTrack: () => [],
     sensor: (id) => sensors.get(id),
     sensorHistory: () => new RingBuffer(1),
     presence: () => over.presence ?? new Map(),

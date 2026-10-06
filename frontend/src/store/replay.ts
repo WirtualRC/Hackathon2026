@@ -12,6 +12,7 @@ import {
   incidentEventTs,
   type LiveData,
   setIncidents,
+  type TrackPoint,
   setPresence,
   setSensor,
   type VehicleSample,
@@ -261,6 +262,22 @@ export class ReplayEngine {
     if (next < this.liveNow()) this.ensure(next);
   }
 
+  /** Positions of a vehicle in loaded chunks between `sinceTs` and the cursor. */
+  track(id: number, sinceTs: number): TrackPoint[] {
+    const out: TrackPoint[] = [];
+    const starts = [...this.chunks.keys()].sort((a, b) => a - b);
+    for (const start of starts) {
+      const chunk = this.chunks.get(start)?.chunk;
+      if (!chunk || start + CHUNK_MS < sinceTs || start > this.cursor) continue;
+      for (const f of chunk.frames) {
+        if (f.ts < sinceTs || f.ts > this.cursor) continue;
+        const v = f.vehicles.find((x) => x.id === id);
+        if (v) out.push([f.ts, v.x, v.y, v.floor]);
+      }
+    }
+    return out;
+  }
+
   /** Frames around the cursor (1 before, up to 2 after) as per-vehicle sample buffers. */
   private updateWindow(): boolean {
     const here = chunkStart(this.cursor);
@@ -307,6 +324,7 @@ export const replaySource: DataSource = {
   renderDelay: () => 0,
   vehicleBuffer: (id) => engine.vehicleWindow.get(id),
   vehicleIds: () => engine.vehicleWindow.keys(),
+  vehicleTrack: (id, since) => engine.track(id, since),
   sensor: (id) => engine.data.sensors.get(id),
   sensorHistory: (id) => engine.data.sensorHistory.get(id),
   presence: () => engine.data.presence,
