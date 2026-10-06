@@ -32,6 +32,7 @@ uv run ruff check . && uv run ruff format .
 # Фронтенд (из frontend/)
 npm install
 npm run dev                             # http://localhost:5173, прокси /api и /ws → :8000
+npm run dev:mock                        # то же без бэкенда: мир, live-поток и история из src/mock
 npm run gen:api                         # TS-типы из OpenAPI бэкенда (бэкенд должен быть запущен)
 npm run lint && npm run build && npm test   # lint = oxlint, test = vitest
 
