@@ -1,22 +1,32 @@
 import { createBrowserRouter } from 'react-router';
 import { AppLayout } from '../layout/AppLayout';
-import { AdminLayout } from '../pages/admin/AdminLayout';
-import { AnalyticsPage } from '../pages/Analytics';
-import { DispatcherPage } from '../pages/Dispatcher';
-import { IncidentsPage } from '../pages/Incidents';
 import { LoginPage } from '../pages/Login';
 import { RouteError } from '../pages/RouteError';
 
+// Pages are code-split: three.js / ECharts load only where they are used.
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage />, errorElement: <RouteError /> },
-  { path: '/', element: <DispatcherPage />, errorElement: <RouteError /> },
+  {
+    path: '/',
+    errorElement: <RouteError />,
+    lazy: async () => ({ Component: (await import('../pages/Dispatcher')).DispatcherPage }),
+  },
   {
     element: <AppLayout />,
     errorElement: <RouteError />,
     children: [
-      { path: '/incidents', element: <IncidentsPage /> },
-      { path: '/analytics', element: <AnalyticsPage /> },
-      { path: '/admin/*', element: <AdminLayout /> },
+      {
+        path: '/incidents',
+        lazy: async () => ({ Component: (await import('../pages/Incidents')).IncidentsPage }),
+      },
+      {
+        path: '/analytics',
+        lazy: async () => ({ Component: (await import('../pages/Analytics')).AnalyticsPage }),
+      },
+      {
+        path: '/admin/*',
+        lazy: async () => ({ Component: (await import('../pages/admin/AdminLayout')).AdminLayout }),
+      },
     ],
   },
 ]);
