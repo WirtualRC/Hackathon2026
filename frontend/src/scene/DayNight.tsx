@@ -79,6 +79,7 @@ export function DayNight({ width, height }: { width: number; height: number }) {
         cz - SUN_DISTANCE * Math.cos(el) * Math.sin(az),
       );
       sun.current.intensity = 0.35 + 1.45 * l.daylight;
+      sun.current.castShadow = useUiStore.getState().shadowsEnabled;
       sun.current.color.copy(sunColor(l, SUN));
     }
     if (hemi.current) hemi.current.intensity = 0.3 + 0.65 * l.daylight;

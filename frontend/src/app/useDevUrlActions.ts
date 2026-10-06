@@ -11,7 +11,8 @@ const KINDS = new Set<ObjectKind>(['building', 'room', 'vehicle', 'sensor', 'per
  * `?enter=<buildingId>&floor=<n>` enters building mode, `?select=<kind>:<id>` selects
  * an object (with fly-to), `?replay=<minutes ago>` opens history, `?hour=<0-24>` forces the
  * time of day for lighting, `?tour=1` starts the camera tour, `?track=<vehicleId>` shows a track,
- * `?layers=heatmap,tracks` turns layers on.
+ * `?layers=heatmap,tracks` turns layers on, `?stats=1` shows FPS and draw calls,
+ * `?fx=0` disables bloom.
  */
 export function useDevUrlActions(): void {
   const loaded = useSceneStore((s) => s.loaded);
@@ -30,6 +31,8 @@ export function useDevUrlActions(): void {
     const hour = params.get('hour');
     if (hour !== null && Number.isFinite(Number(hour))) ui.setHourOverride(Number(hour));
     if (params.get('tour')) ui.startTour(true);
+    if (params.get('stats')) ui.setShowStats(true);
+    if (params.get('fx') === '0') ui.setEffectsEnabled(false);
     for (const key of (params.get('layers') ?? '').split(',').filter(Boolean)) {
       if (key in ui.layers) ui.setLayer(key as keyof typeof ui.layers, true);
     }

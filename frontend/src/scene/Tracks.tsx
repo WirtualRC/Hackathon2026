@@ -45,6 +45,11 @@ function TrackLine({ points, type }: { points: TrackPoint[]; type: VehicleType }
 export function Tracks() {
   const trackId = useUiStore((s) => s.trackVehicleId);
   const all = useUiStore((s) => s.layers.tracks);
+  // Subscribe to live data only while something is shown.
+  return all || trackId !== null ? <TrackLines all={all} trackId={trackId} /> : null;
+}
+
+function TrackLines({ all, trackId }: { all: boolean; trackId: number | null }) {
   const vehicles = useSceneStore((s) => s.vehicles);
   const { source } = useSourceVersion(1000);
   const shown = all ? vehicles : vehicles.filter((v) => v.id === trackId);

@@ -90,7 +90,7 @@ export function StreetLamps() {
         <sphereGeometry args={[0.45, 10, 8]} />
         <meshStandardMaterial
           ref={headMat}
-          color="#fff3d6"
+          color="#3d434b"
           emissive="#ffd38a"
           emissiveIntensity={0.1}
           toneMapped={false}

@@ -61,6 +61,7 @@ export function CameraRig({ width, height }: CameraRigProps) {
       maxPolarAngle={1.35}
       smoothTime={0.5}
       dollyToCursor
+      regress
     />
   );
 }

@@ -51,6 +51,24 @@ function RoomFloor({ room, y, occupancy }: { room: RoomDTO; y: number; occupancy
   );
 }
 
+/** Room floors tinted by occupancy; only this part re-renders with live data (1 Hz). */
+function OccupancyFloors({ rooms, y }: { rooms: RoomDTO[]; y: number }) {
+  const { source } = useSourceVersion(1000);
+  const presence = source.presence();
+  return (
+    <>
+      {rooms.map((r) => (
+        <RoomFloor
+          key={r.id}
+          room={r}
+          y={y}
+          occupancy={r.capacity > 0 ? (presence.get(String(r.id))?.length ?? 0) / r.capacity : null}
+        />
+      ))}
+    </>
+  );
+}
+
 /**
  * Focused building in layers: thin slabs for floors below the active one, then the active
  * floor with coloured room floors and merged walls. Roof and upper floors are hidden.
@@ -63,8 +81,6 @@ export function BuildingInterior({ building }: { building: BuildingDTO }) {
   const fh = building.floor_height;
   const elevation = floorElevation(activeFloor, fh);
   const heat = useUiStore((s) => s.layers.heatmap);
-  const { source } = useSourceVersion(1000);
-  const presence = source.presence();
 
   const slab = useMemo(() => extrudePolygon(building.footprint, SLAB), [building.footprint]);
   const walls = useMemo(
@@ -100,16 +116,12 @@ export function BuildingInterior({ building }: { building: BuildingDTO }) {
       <mesh geometry={slab} position-y={elevation - SLAB} receiveShadow raycast={() => null}>
         <meshStandardMaterial color="#1f252e" roughness={1} />
       </mesh>
-      {rooms?.map((r) => (
-        <RoomFloor
-          key={r.id}
-          room={r}
-          y={elevation + 0.02}
-          occupancy={
-            heat && r.capacity > 0 ? (presence.get(String(r.id))?.length ?? 0) / r.capacity : null
-          }
-        />
-      ))}
+      {rooms &&
+        (heat ? (
+          <OccupancyFloors rooms={rooms} y={elevation + 0.02} />
+        ) : (
+          rooms.map((r) => <RoomFloor key={r.id} room={r} y={elevation + 0.02} occupancy={null} />)
+        ))}
       {walls && (
         <mesh geometry={walls} castShadow receiveShadow raycast={() => null}>
           <meshStandardMaterial color="#c3ccd8" roughness={0.8} />

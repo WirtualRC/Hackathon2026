@@ -128,6 +128,14 @@ interface UiState {
   /** Post-processing (bloom); the performance monitor may switch it off. */
   effectsEnabled: boolean;
   setEffectsEnabled: (on: boolean) => void;
+  /** Shadow maps; the performance monitor may switch them off after bloom. */
+  shadowsEnabled: boolean;
+  setShadowsEnabled: (on: boolean) => void;
+  /** Called by the performance monitor on sustained low FPS: bloom off, then shadows. */
+  degradeQuality: () => void;
+  /** FPS / draw-call overlay (dev `?stats=1`). */
+  showStats: boolean;
+  setShowStats: (on: boolean) => void;
 
   controls: CameraControls | null;
   setControls: (controls: CameraControls | null) => void;
@@ -252,6 +260,14 @@ export const useUiStore = create<UiState>()((set, get) => ({
   setHourOverride: (hourOverride) => set({ hourOverride }),
   effectsEnabled: true,
   setEffectsEnabled: (effectsEnabled) => set({ effectsEnabled }),
+  shadowsEnabled: true,
+  setShadowsEnabled: (shadowsEnabled) => set({ shadowsEnabled }),
+  degradeQuality: () => {
+    if (get().effectsEnabled) set({ effectsEnabled: false });
+    else if (get().shadowsEnabled) set({ shadowsEnabled: false });
+  },
+  showStats: false,
+  setShowStats: (showStats) => set({ showStats }),
 
   controls: null,
   setControls: (controls) => {

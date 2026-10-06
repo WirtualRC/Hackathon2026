@@ -1,7 +1,9 @@
+import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { type ReactNode, useRef } from 'react';
 import { useSceneStore } from '../store/scene';
 import { useUiStore } from '../store/ui';
+import { PerfOverlay } from '../widgets/PerfOverlay';
 import { sceneColors } from '../theme';
 import { Buildings } from './Buildings';
 import { CameraRig } from './CameraRig';
@@ -14,6 +16,7 @@ import { DayNight } from './DayNight';
 import { Effects } from './Effects';
 import { CLICK_TOLERANCE_PX } from './cursor';
 import { People } from './People';
+import { PerfProbe } from './PerfProbe';
 import { Roads } from './Roads';
 import { RoomLabels } from './RoomLabels';
 import { SelectionRing } from './SelectionRing';
@@ -37,6 +40,7 @@ export function Scene({ children, overlay }: SceneProps) {
   const { width, height } = useSceneStore((s) => s.site);
   const loaded = useSceneStore((s) => s.loaded);
   const layers = useUiStore((s) => s.layers);
+  const showStats = useUiStore((s) => s.showStats);
   const down = useRef({ x: 0, y: 0 });
   return (
     <div
@@ -61,7 +65,15 @@ export function Scene({ children, overlay }: SceneProps) {
         shadows="percentage"
         dpr={[1, 2]}
         camera={{ fov: 45, near: 1, far: 5000, position: [600, 400, 400] }}
+        // Resolution may drop to half while the camera moves (AdaptiveDpr + controls regress).
+        performance={{ min: 0.5 }}
       >
+        {/* Sustained low FPS: bloom off first, then shadows. */}
+        <PerformanceMonitor
+          flipflops={3}
+          onDecline={() => useUiStore.getState().degradeQuality()}
+        />
+        <AdaptiveDpr pixelated />
         <color attach="background" args={[sceneColors.background]} />
         <fog attach="fog" args={[sceneColors.fog, 700, 2200]} />
         <DayNight width={width} height={height} />
@@ -85,6 +97,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <LabelProjector />
         {children}
         <Effects />
+        {showStats && <PerfProbe />}
       </Canvas>
       <div className={labelClasses.layer}>
         {layers.labels && (
@@ -94,6 +107,7 @@ export function Scene({ children, overlay }: SceneProps) {
           </>
         )}
         <SceneTooltip />
+        {showStats && <PerfOverlay />}
         {overlay}
       </div>
     </div>
