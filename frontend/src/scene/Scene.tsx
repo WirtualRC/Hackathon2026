@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
-import type { ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { useSceneStore } from '../store/scene';
+import { useUiStore } from '../store/ui';
 import { sceneColors } from '../theme';
 import { Buildings } from './Buildings';
 import { CameraRig } from './CameraRig';
@@ -8,7 +9,9 @@ import { Ground } from './Ground';
 import { Labels } from './Labels';
 import labelClasses from './labels.module.css';
 import { Lights } from './Lights';
+import { CLICK_TOLERANCE_PX } from './cursor';
 import { Roads } from './Roads';
+import { SelectionRing } from './SelectionRing';
 import { Vehicles } from './Vehicles';
 import { SceneTooltip } from './SceneTooltip';
 import { LabelProjector } from './screenLabels';
@@ -25,9 +28,20 @@ interface SceneProps {
 /** Root 3D canvas plus the DOM label layer on top of it. */
 export function Scene({ children, overlay }: SceneProps) {
   const { width, height } = useSceneStore((s) => s.site);
+  const down = useRef({ x: 0, y: 0 });
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div
+      style={{ position: 'relative', width: '100%', height: '100%' }}
+      onPointerDown={(e) => {
+        down.current = { x: e.clientX, y: e.clientY };
+      }}
+    >
       <Canvas
+        onPointerMissed={(e) => {
+          // A click on empty space clears the selection; a camera drag does not.
+          const moved = Math.hypot(e.clientX - down.current.x, e.clientY - down.current.y);
+          if (moved <= CLICK_TOLERANCE_PX) useUiStore.getState().clearSelection();
+        }}
         shadows="percentage"
         dpr={[1, 2]}
         camera={{ fov: 45, near: 1, far: 5000, position: [600, 400, 400] }}
@@ -42,6 +56,7 @@ export function Scene({ children, overlay }: SceneProps) {
         <Buildings />
         <Vehicles />
         <SensorMarkers />
+        <SelectionRing />
         <LabelProjector />
         {children}
       </Canvas>

@@ -6,7 +6,7 @@ import type { SensorStatus } from '../api/wsTypes';
 import { useSceneStore } from '../store/scene';
 import { getSource } from '../store/source';
 import { useUiStore } from '../store/ui';
-import { setPointer } from './cursor';
+import { hoverHandlers, selectOnClick } from './cursor';
 import { alarmRingTexture, sensorIconTexture } from './iconTextures';
 import { OUTDOOR_SENSOR_TYPES, sensorMarkerPosition } from './sensorPlacement';
 
@@ -29,6 +29,7 @@ function SensorMarker({ dto, building, interior }: MarkerProps) {
   const ring = useRef<Sprite>(null);
   const status = useRef<SensorStatus | null>(null);
   const ref = useMemo(() => ({ kind: 'sensor' as const, id: dto.id }), [dto.id]);
+  const hover = useMemo(() => hoverHandlers(ref), [ref]);
 
   useFrame(({ clock }) => {
     const mat = icon.current;
@@ -63,15 +64,8 @@ function SensorMarker({ dto, building, interior }: MarkerProps) {
         scale={MARKER_SCALE}
         renderOrder={3}
         userData={ref}
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          useUiStore.getState().setHovered(ref);
-          setPointer(true);
-        }}
-        onPointerOut={() => {
-          useUiStore.getState().clearHovered(ref);
-          setPointer(false);
-        }}
+        onClick={selectOnClick(ref)}
+        {...hover}
       >
         <spriteMaterial
           ref={icon}

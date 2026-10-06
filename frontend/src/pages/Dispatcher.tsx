@@ -1,13 +1,29 @@
 import { Group, Text } from '@mantine/core';
+import { useHotkeys } from '@mantine/hooks';
 import { useSceneQuery } from '../api/scene';
+import { useDevUrlActions } from '../app/useDevUrlActions';
 import { DispatcherLayout } from '../layout/DispatcherLayout';
 import { NavMenu } from '../layout/NavMenu';
 import { Scene } from '../scene/Scene';
 import { ConnectionIndicator } from '../widgets/ConnectionIndicator';
 import { LiveSummary } from '../widgets/LiveSummary';
+import { ObjectCard } from '../widgets/ObjectCard';
+import { useUiStore } from '../store/ui';
 
 export function DispatcherPage() {
   useSceneQuery();
+  useDevUrlActions();
+  useHotkeys([
+    [
+      'Escape',
+      () => {
+        const ui = useUiStore.getState();
+        if (ui.selected && ui.selected.kind !== 'building') ui.clearSelection();
+        else if (ui.focusedBuildingId !== null) ui.exitBuilding();
+        else ui.clearSelection();
+      },
+    ],
+  ]);
   return (
     <DispatcherLayout
       scene={<Scene />}
@@ -21,6 +37,7 @@ export function DispatcherPage() {
         </Group>
       }
       left={<LiveSummary />}
+      center={<ObjectCard />}
       right={<Text c="dimmed">Инциденты</Text>}
       bottom={
         <Text c="dimmed" p="md">

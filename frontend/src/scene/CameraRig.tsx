@@ -1,7 +1,10 @@
 import { CameraControls } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import { Box3, Vector3 } from 'three';
 import { useUiStore } from '../store/ui';
+import { floorElevation } from './coords';
+import { vehiclePoseNow } from './objectFocus';
 
 interface CameraRigProps {
   width: number;
@@ -39,6 +42,15 @@ export function CameraRig({ width, height }: CameraRigProps) {
     }
     return () => setControls(null);
   }, [width, height, setControls]);
+
+  // "Follow": keep the target on the vehicle, camera offset unchanged (user can still orbit).
+  useFrame(() => {
+    const id = useUiStore.getState().followVehicleId;
+    const controls = ref.current;
+    if (id === null || !controls) return;
+    const p = vehiclePoseNow(id);
+    if (p) void controls.moveTo(p.x, floorElevation(p.floor), -p.y, false);
+  });
 
   return (
     <CameraControls

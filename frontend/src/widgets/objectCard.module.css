@@ -1,0 +1,25 @@
+.card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 340px;
+  max-height: 100%;
+}
+
+.header {
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex: none;
+}
+
+.body {
+  padding: 10px 12px 12px;
+  overflow: auto;
+  min-height: 0;
+}
+
+@media (max-width: 1440px) {
+  .card {
+    width: 300px;
+  }
+}

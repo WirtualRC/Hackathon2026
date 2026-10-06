@@ -1,0 +1,32 @@
+import { useEffect } from 'react';
+import { useLiveStore } from '../store/live';
+import { useSceneStore } from '../store/scene';
+import { type ObjectKind, useUiStore } from '../store/ui';
+
+const KINDS = new Set<ObjectKind>(['building', 'room', 'vehicle', 'sensor', 'person']);
+
+/**
+ * Dev-only screenshot aids, applied once the scene and live data are ready:
+ * `?enter=<buildingId>&floor=<n>` enters building mode, `?select=<kind>:<id>` selects
+ * an object (with fly-to).
+ */
+export function useDevUrlActions(): void {
+  const loaded = useSceneStore((s) => s.loaded);
+  const ready = useLiveStore((s) => s.ready);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || !loaded || !ready) return;
+    const params = new URLSearchParams(location.search);
+    const ui = useUiStore.getState();
+    const enter = Number(params.get('enter'));
+    if (enter) {
+      ui.enterBuilding(enter);
+      const floor = Number(params.get('floor'));
+      if (floor) ui.setFloor(floor);
+    }
+    const [kind, id] = (params.get('select') ?? '').split(':');
+    if (KINDS.has(kind as ObjectKind) && Number(id)) {
+      ui.focusObject({ kind: kind as ObjectKind, id: Number(id) });
+    }
+  }, [loaded, ready]);
+}

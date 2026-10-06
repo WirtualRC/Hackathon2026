@@ -10,6 +10,7 @@ import {
   RENDER_DELAY_REAL_MS,
   samplePose,
 } from './interpolation';
+import { hoverHandlers, selectOnClick } from './cursor';
 import { BEACON_GEOMETRY, BEACON_HEIGHT, BEACON_MATERIALS, BEACON_X } from './vehicleBeacon';
 import { VehicleModel } from './vehicleModels';
 
@@ -18,7 +19,8 @@ export function Vehicle({ dto }: { dto: VehicleDTO }) {
   const group = useRef<Group>(null);
   const beacon = useRef<Mesh>(null);
   const pose = useMemo(() => createPose(), []);
-  const userData = useMemo(() => ({ kind: 'vehicle', id: dto.id }), [dto.id]);
+  const ref = useMemo(() => ({ kind: 'vehicle' as const, id: dto.id }), [dto.id]);
+  const hover = useMemo(() => hoverHandlers(ref), [ref]);
 
   useFrame(() => {
     const g = group.current;
@@ -44,7 +46,7 @@ export function Vehicle({ dto }: { dto: VehicleDTO }) {
   });
 
   return (
-    <group ref={group} visible={false} userData={userData}>
+    <group ref={group} visible={false} userData={ref} onClick={selectOnClick(ref)} {...hover}>
       <VehicleModel type={dto.type} />
       <mesh
         ref={beacon}
