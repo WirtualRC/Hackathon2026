@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
 
+from app.simulator.config import DEFAULT_CONFIG, SimConfig
 from app.simulator.state import SimWorldState
 from app.simulator.world import World
 
@@ -23,8 +24,9 @@ class SimContext:
     # Parent generator: each agent takes its own child via `child_rng()`.
     rng: Random
     tz: ZoneInfo
-    # Vehicles on a charger right now (energy meters add their load).
-    charging: set[int] = field(default_factory=set)
+    config: SimConfig = DEFAULT_CONFIG
+    # Vehicles on a charger right now -> building of the charger (energy meters add load).
+    charging: dict[int, int] = field(default_factory=dict)
 
     def child_rng(self) -> Random:
         """Independent stream per agent: adding an agent does not change the others."""

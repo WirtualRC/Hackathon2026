@@ -42,7 +42,7 @@ class ElectrocarAgent(RoadVehicle):
             case Phase.CHARGING:
                 self.energy += CHARGE_RATE * dt
                 if self.energy >= CHARGED:
-                    self.ctx.charging.discard(self.vehicle.id)
+                    self.ctx.charging.pop(self.vehicle.id, None)
                     self.phase, self.wait = Phase.IDLE, self.rng.uniform(5, 20)
             case Phase.IDLE:
                 self.wait -= dt
@@ -65,7 +65,9 @@ class ElectrocarAgent(RoadVehicle):
     def _arrive(self) -> None:
         if self.target is not None and self.target.kind == "charger":
             self.phase = Phase.CHARGING
-            self.ctx.charging.add(self.vehicle.id)
+            buildings = self.ctx.world.buildings.values()
+            garage = next((b.id for b in buildings if b.code == self.target.ref), 0)
+            self.ctx.charging[self.vehicle.id] = garage
         else:
             self.phase, self.wait = Phase.IDLE, self.rng.uniform(*STOP_S)
 

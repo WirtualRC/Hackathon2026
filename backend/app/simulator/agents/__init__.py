@@ -3,7 +3,11 @@
 from app.models.enums import VehicleStatus, VehicleType
 from app.simulator.agents.base import Agent, SimContext
 from app.simulator.agents.cars import ParkedAgent
+from app.simulator.agents.climate import ClimateAgent
 from app.simulator.agents.electrocars import ElectrocarAgent
+from app.simulator.agents.energy import EnergyAgent
+from app.simulator.agents.faults import FaultsAgent
+from app.simulator.agents.smoke import SmokeAgent
 
 
 def build_agents(ctx: SimContext) -> list[Agent]:
@@ -20,4 +24,7 @@ def build_agents(ctx: SimContext) -> list[Agent]:
                 agents.append(ParkedAgent(ctx, vehicle, VehicleStatus.OFFLINE, at=outside))
             case _:
                 agents.append(ParkedAgent(ctx, vehicle))
+    agents += [ClimateAgent(ctx), SmokeAgent(ctx), EnergyAgent(ctx)]
+    # Last: a fault hides readings taken earlier in the same tick.
+    agents.append(FaultsAgent(ctx))
     return agents

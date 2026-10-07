@@ -8,6 +8,7 @@ from app.core import bus as topics
 from app.core.bus import EventBus
 from app.core.clock import SimClock
 from app.schemas.ws import TickMessage
+from app.simulator.config import DEFAULT_CONFIG, SimConfig
 from app.simulator.engine import Simulator
 from app.simulator.world import World
 
@@ -42,11 +43,14 @@ class Harness:
         return [self.step(dt) for _ in range(round(seconds / dt))]
 
 
-def make_harness(world: World, start: datetime = START, seed: int = 42) -> Harness:
+def make_harness(
+    world: World, start: datetime = START, seed: int = 42, config: SimConfig = DEFAULT_CONFIG
+) -> Harness:
     bus = EventBus()
     mono = FakeMonotonic()
     clock = SimClock(start, 1.0, monotonic=mono)
-    harness = Harness(Simulator(world, clock, bus, seed=seed, tz=TZ), clock, mono, bus)
+    sim = Simulator(world, clock, bus, seed=seed, tz=TZ, config=config)
+    harness = Harness(sim, clock, mono, bus)
     for topic in (topics.ACCESS, topics.CHECKPOINT):
         bus.add_sync_handler(topic, lambda msg, t=topic: harness.events.append((t, msg)))
     harness.first = harness.sim.step()  # the first tick (dt = 0) places everything

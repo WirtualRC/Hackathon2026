@@ -22,6 +22,7 @@ from app.core.state import get_state
 from app.schemas.ws import SensorState, TickMessage
 from app.simulator.agents import build_agents
 from app.simulator.agents.base import Agent, SimContext
+from app.simulator.config import DEFAULT_CONFIG, SimConfig
 from app.simulator.state import SimWorldState
 from app.simulator.world import World, load_world
 
@@ -42,11 +43,13 @@ class Simulator:
         seed: int,
         tz: str,
         restored: Mapping[int, SensorState] | None = None,
+        config: SimConfig = DEFAULT_CONFIG,
     ) -> None:
         self.clock = clock
         self.bus = bus
         self.rng = Random(seed)
         self.tz = ZoneInfo(tz)
+        self.config = config
         self.state = SimWorldState(world, restored)
         self.last_now: datetime | None = None
         self.ticks = 0
@@ -58,7 +61,9 @@ class Simulator:
         return self.ctx.world
 
     def _load(self, world: World) -> None:
-        self.ctx = SimContext(world=world, state=self.state, rng=self.rng, tz=self.tz)
+        self.ctx = SimContext(
+            world=world, state=self.state, rng=self.rng, tz=self.tz, config=self.config
+        )
         self.agents: list[Agent] = build_agents(self.ctx)
         get_state().set_world_index(world.presence_index())
 
@@ -67,8 +72,12 @@ class Simulator:
         charging = self.ctx.charging
         self.state.retain(world)
         self._load(world)
-        self.ctx.charging = charging & world.vehicles.keys()
+        self.ctx.charging = {k: v for k, v in charging.items() if k in world.vehicles}
         logger.info("simulator: world reloaded (%d agents)", len(self.agents))
+
+    def agent[A](self, cls: type[A]) -> A | None:
+        """The first agent of a class (demo scenarios reach their hooks this way)."""
+        return next((a for a in self.agents if isinstance(a, cls)), None)
 
     def emit(self, topic: str, msg: BaseModel) -> None:
         self.bus.publish(topic, msg)

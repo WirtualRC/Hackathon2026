@@ -7,6 +7,7 @@ tick messages, LiveState and the rules engine keep references to them.
 from collections.abc import Mapping
 from typing import Any
 
+from app.core.thresholds import evaluate_sensor
 from app.models.enums import SensorStatus, VehicleStatus
 from app.schemas.ws import SensorState, TickMessage, VehicleState
 from app.simulator.world import World
@@ -28,6 +29,8 @@ class SimWorldState:
         self.offline: set[int] = set()
         for sensor_id in world.sensors:
             self.sensors[sensor_id] = SensorState(id=sensor_id, value=None, status=SensorStatus.OK)
+        # What sensors really measure; differs from `sensors` while a sensor is offline.
+        self.truth: dict[int, SensorState] = dict(self.sensors)
         self.changed.update(self.sensors)
 
     def retain(self, world: World) -> None:
@@ -35,8 +38,10 @@ class SimWorldState:
         self.world = world
         self.vehicles = {k: v for k, v in self.vehicles.items() if k in world.vehicles}
         self.sensors = {k: v for k, v in self.sensors.items() if k in world.sensors}
+        self.truth = {k: v for k, v in self.truth.items() if k in world.sensors}
         for sensor_id in world.sensors.keys() - self.sensors.keys():
             self.sensors[sensor_id] = SensorState(id=sensor_id, value=None, status=SensorStatus.OK)
+            self.truth[sensor_id] = self.sensors[sensor_id]
             self.changed.add(sensor_id)
         self.changed &= self.sensors.keys()
         self.offline &= self.sensors.keys()
@@ -74,26 +79,37 @@ class SimWorldState:
     # ------------------------------------------------------------ sensors
 
     def sensor_value(self, sensor_id: int) -> float | None:
-        state = self.sensors.get(sensor_id)
+        """What the sensor really measures (also while it is offline)."""
+        state = self.truth.get(sensor_id)
         return state.value if state else None
+
+    def sensor_payload(self, sensor_id: int) -> dict[str, Any]:
+        state = self.truth.get(sensor_id)
+        return state.payload if state else {}
 
     def set_sensor(
         self,
         sensor_id: int,
         value: float | None,
         payload: dict[str, Any] | None = None,
-        status: SensorStatus = SensorStatus.OK,
+        status: SensorStatus | None = None,
     ) -> bool:
-        """Record a reading; True if it changed what clients see. Ignored while offline."""
-        if sensor_id in self.offline or sensor_id not in self.sensors:
+        """Record a reading; True if it changed what clients see.
+
+        `status=None` evaluates it with core.thresholds. While the sensor is offline the
+        reading is kept but not published.
+        """
+        sensor = self.world.sensors.get(sensor_id)
+        if sensor is None:
             return False
-        state = SensorState(
-            id=sensor_id,
-            value=round(value, VALUE_DIGITS) if value is not None else None,
-            payload=payload or {},
-            status=status,
-        )
-        if state == self.sensors[sensor_id]:
+        payload = payload or {}
+        if value is not None:
+            value = round(value, VALUE_DIGITS)
+        if status is None:
+            status = evaluate_sensor(sensor.type, value, payload, sensor.config)
+        state = SensorState(id=sensor_id, value=value, payload=payload, status=status)
+        self.truth[sensor_id] = state
+        if sensor_id in self.offline or state == self.sensors.get(sensor_id):
             return False
         self.sensors[sensor_id] = state
         self.changed.add(sensor_id)
@@ -106,7 +122,12 @@ class SimWorldState:
         self.offline.add(sensor_id)
 
     def set_online(self, sensor_id: int) -> None:
+        """Back online: publish what the sensor measures now."""
+        if sensor_id not in self.offline:
+            return
         self.offline.discard(sensor_id)
+        self.sensors[sensor_id] = self.truth[sensor_id]
+        self.changed.add(sensor_id)
 
     # ------------------------------------------------------------ tick
 
