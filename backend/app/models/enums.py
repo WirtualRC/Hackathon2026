@@ -83,6 +83,18 @@ class IncidentType(StrEnum):
     LOW_ENERGY_LEVEL = "low_energy_level"
 
 
+# Incident types the `security` role sees and handles (PLAN.md §3.8).
+SECURITY_INCIDENT_TYPES = frozenset(
+    {
+        IncidentType.UNAUTHORIZED_ACCESS,
+        IncidentType.RESTRICTED_ZONE_ENTRY,
+        IncidentType.UNKNOWN_VEHICLE,
+        IncidentType.SMOKE_DETECTED,
+        IncidentType.FIRE,
+    }
+)
+
+
 class IncidentSeverity(StrEnum):
     INFO = "info"
     WARNING = "warning"

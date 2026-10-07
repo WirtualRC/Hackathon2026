@@ -6,7 +6,7 @@ All timestamps are epoch milliseconds (int).
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, Field, TypeAdapter
+from pydantic import Field, TypeAdapter
 
 from app.models.enums import (
     AccessDirection,
@@ -16,6 +16,7 @@ from app.models.enums import (
     SensorStatus,
     VehicleStatus,
 )
+from app.schemas.base import ResponseModel
 
 ConfigEntity = Literal[
     "building", "room", "zone", "vehicle", "employee", "access_group", "sensor", "user"
@@ -26,7 +27,7 @@ IncidentAction = Literal["created", "updated"]
 OUTDOOR_KEY = "outdoor"
 
 
-class VehicleState(BaseModel):
+class VehicleState(ResponseModel):
     id: int
     x: float
     y: float
@@ -37,14 +38,14 @@ class VehicleState(BaseModel):
     status: VehicleStatus
 
 
-class SensorState(BaseModel):
+class SensorState(ResponseModel):
     id: int
     value: float | None
     payload: dict[str, Any] = Field(default_factory=dict)
     status: SensorStatus
 
 
-class AccessEvent(BaseModel):
+class AccessEvent(ResponseModel):
     ts: int
     employee_id: int
     card_id: str
@@ -55,7 +56,7 @@ class AccessEvent(BaseModel):
     granted: bool
 
 
-class CheckpointEvent(BaseModel):
+class CheckpointEvent(ResponseModel):
     ts: int
     sensor_id: int
     plate: str
@@ -65,14 +66,14 @@ class CheckpointEvent(BaseModel):
     allowed: bool
 
 
-class IncidentComment(BaseModel):
+class IncidentComment(ResponseModel):
     user_id: int
     user_name: str
     ts: int
     text: str
 
 
-class IncidentDTO(BaseModel):
+class IncidentDTO(ResponseModel):
     id: int
     type: IncidentType
     severity: IncidentSeverity
@@ -95,7 +96,7 @@ class IncidentDTO(BaseModel):
     comments: list[IncidentComment] = Field(default_factory=list)
 
 
-class SnapshotMessage(BaseModel):
+class SnapshotMessage(ResponseModel):
     type: Literal["snapshot"] = "snapshot"
     ts: int
     vehicles: list[VehicleState]
@@ -105,7 +106,7 @@ class SnapshotMessage(BaseModel):
     incidents: list[IncidentDTO]
 
 
-class TickMessage(BaseModel):
+class TickMessage(ResponseModel):
     type: Literal["tick"] = "tick"
     ts: int
     vehicles: list[VehicleState]
@@ -113,23 +114,23 @@ class TickMessage(BaseModel):
     sensors: list[SensorState]
 
 
-class AccessMessage(BaseModel):
+class AccessMessage(ResponseModel):
     type: Literal["access"] = "access"
     event: AccessEvent
 
 
-class CheckpointMessage(BaseModel):
+class CheckpointMessage(ResponseModel):
     type: Literal["checkpoint"] = "checkpoint"
     event: CheckpointEvent
 
 
-class IncidentMessage(BaseModel):
+class IncidentMessage(ResponseModel):
     type: Literal["incident"] = "incident"
     action: IncidentAction
     incident: IncidentDTO
 
 
-class ConfigChangedMessage(BaseModel):
+class ConfigChangedMessage(ResponseModel):
     type: Literal["config_changed"] = "config_changed"
     entity: ConfigEntity
 

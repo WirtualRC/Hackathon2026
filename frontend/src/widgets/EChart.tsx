@@ -6,14 +6,17 @@ import { echarts } from '../lib/echarts';
 interface EChartProps {
   option: EChartsCoreOption;
   height?: number;
+  /** Registered theme name, e.g. CHART_THEME from charts/theme.ts. */
+  theme?: string;
 }
 
 /** Small ECharts wrapper on the modular build (canvas renderer). */
-export function EChart({ option, height = 48 }: EChartProps) {
+export function EChart({ option, height = 48, theme }: EChartProps) {
   return (
     <ReactEChartsCore
       echarts={echarts}
       option={option}
+      theme={theme}
       notMerge
       lazyUpdate
       style={{ height, width: '100%' }}

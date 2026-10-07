@@ -37,9 +37,17 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM"]
 
+[tool.ruff.lint.isort]
+# The local alembic/ migrations folder must not make the alembic package first-party.
+known-third-party = ["alembic"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["."]
 markers = ["db: test requires a running PostgreSQL (TEST_DATABASE_URL)"]
+filterwarnings = [
+    # Starlette nags about httpx2; the TestClient still works with httpx.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]

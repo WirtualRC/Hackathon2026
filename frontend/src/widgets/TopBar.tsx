@@ -1,13 +1,14 @@
 import { ActionIcon, Badge, Group, Menu, Text, Tooltip } from '@mantine/core';
 import {
   IconBuildingFactory2,
-  IconLogin,
+  IconLogout,
   IconRotate360,
   IconUserCircle,
 } from '@tabler/icons-react';
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router';
+import { userRoleRu } from '../i18n/enums';
 import { NavMenu } from '../layout/NavMenu';
+import { useAuthStore } from '../store/auth';
 import { useSceneStore } from '../store/scene';
 import { useUiStore } from '../store/ui';
 import { getSource, useDataSource } from '../store/source';
@@ -88,20 +89,33 @@ function TourToggle() {
   );
 }
 
-// TODO(A-10): real user name, role and logout from store/auth.
 function UserMenu() {
-  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  if (!user) return null;
   return (
     <Menu position="bottom-end" withinPortal>
       <Menu.Target>
-        <ActionIcon variant="subtle" color="gray" size="lg" aria-label="Пользователь">
-          <IconUserCircle size={22} />
-        </ActionIcon>
+        <Tooltip label={user.full_name}>
+          <ActionIcon variant="subtle" color="gray" size="lg" aria-label="Пользователь">
+            <IconUserCircle size={22} />
+          </ActionIcon>
+        </Tooltip>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Label>Вход не выполнен</Menu.Label>
-        <Menu.Item leftSection={<IconLogin size={14} />} onClick={() => navigate('/login')}>
-          Войти
+        <Menu.Label>
+          <Text size="sm" fw={600} c="bright">
+            {user.full_name}
+          </Text>
+          <Text size="xs" c="dimmed">
+            {user.login} · {userRoleRu[user.role]}
+          </Text>
+        </Menu.Label>
+        <Menu.Divider />
+        <Menu.Item
+          leftSection={<IconLogout size={14} />}
+          onClick={() => useAuthStore.getState().logout()}
+        >
+          Выйти
         </Menu.Item>
       </Menu.Dropdown>
     </Menu>

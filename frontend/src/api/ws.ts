@@ -5,9 +5,13 @@ import type { WsMessage } from './wsTypes';
 export interface LiveSocket {
   onopen: (() => void) | null;
   onmessage: ((ev: { data: string }) => void) | null;
-  onclose: (() => void) | null;
+  /** `code` is the WebSocket close code when known (4401 = token rejected). */
+  onclose: ((code?: number) => void) | null;
   close(): void;
 }
+
+/** Server close code for a missing or invalid token (backend app/api/ws.py). */
+export const WS_UNAUTHORIZED = 4401;
 
 const BACKOFF_MS = [1000, 2000, 5000, 10000];
 
@@ -39,12 +43,15 @@ async function openSocket(): Promise<LiveSocket> {
   };
   ws.onopen = () => adapter.onopen?.();
   ws.onmessage = (e: MessageEvent) => adapter.onmessage?.({ data: String(e.data) });
-  ws.onclose = () => adapter.onclose?.();
+  ws.onclose = (e: CloseEvent) => adapter.onclose?.(e.code);
   return adapter;
 }
 
-/** Connects to /ws/live with reconnect backoff 1 → 2 → 5 → 10 s. Returns a disconnect fn. */
-export function connectLive(): () => void {
+/**
+ * Connects to /ws/live with reconnect backoff 1 → 2 → 5 → 10 s. Returns a disconnect fn.
+ * A 4401 close (token rejected) calls `onUnauthorized` instead of reconnecting.
+ */
+export function connectLive(onUnauthorized?: () => void): () => void {
   const store = useLiveStore.getState;
   let socket: LiveSocket | null = null;
   let attempt = 0;
@@ -87,9 +94,14 @@ export function connectLive(): () => void {
       }
       store().handleMessage(msg);
     };
-    s.onclose = () => {
+    s.onclose = (code) => {
       socket = null;
       store().setConnection('closed');
+      if (code === WS_UNAUTHORIZED) {
+        stopped = true;
+        onUnauthorized?.();
+        return;
+      }
       scheduleReconnect();
     };
   };

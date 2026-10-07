@@ -6,6 +6,7 @@ import type {
   CheckpointEvent,
   IncidentDTO,
   IncidentSeverity,
+  IncidentStatus,
   IncidentType,
   SensorState,
   SensorStatus,
@@ -928,6 +929,43 @@ export class MockEngine {
       action: 'updated',
       incident: { ...inc, status: 'resolved', resolved_at: this.now },
     });
+  }
+
+  /** Stand-in for PATCH /api/incidents/{id} (feed buttons in mock mode). */
+  patchIncident(
+    id: number,
+    body: { status?: IncidentStatus; assignee_user_id?: number | null },
+  ): IncidentDTO {
+    const entry = [...this.incidents].find(([, inc]) => inc.id === id);
+    if (!entry) throw new Error('Инцидент не найден');
+    const [key, inc] = entry;
+    if (body.assignee_user_id !== undefined) inc.assignee_user_id = body.assignee_user_id;
+    if (body.status === 'acknowledged' && inc.status === 'new') {
+      inc.status = 'acknowledged';
+      inc.acknowledged_at = this.now;
+    }
+    if (body.status === 'resolved') {
+      inc.status = 'resolved';
+      inc.resolved_at = this.now;
+      this.incidents.delete(key);
+      this.autoResolve.delete(key);
+    }
+    const result = { ...inc };
+    this.emit({ type: 'incident', action: 'updated', incident: result });
+    return result;
+  }
+
+  /** Stand-in for POST /api/incidents/{id}/comments. */
+  commentIncident(id: number, text: string): IncidentDTO {
+    const inc = [...this.incidents.values()].find((i) => i.id === id);
+    if (!inc) throw new Error('Инцидент закрыт или не найден');
+    inc.comments = [
+      ...inc.comments,
+      { user_id: 0, user_name: 'Администратор (мок)', ts: this.now, text },
+    ];
+    const result = { ...inc };
+    this.emit({ type: 'incident', action: 'updated', incident: result });
+    return result;
   }
 
   private expireIncidents(out: WsMessage[]) {

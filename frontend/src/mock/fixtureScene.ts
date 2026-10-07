@@ -549,6 +549,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
   };
 
   addZone({
+    code: 'Z-SPEED-SITE',
     name: 'Ограничение скорости по территории',
     type: 'speed_limit',
     polygon: rectPoly({ x0: 0, y0: 0, x1: 600, y1: 400 }),
@@ -557,6 +558,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
     allowed_vehicle_types: [],
   });
   const truckParking = addZone({
+    code: 'Z-PARK-TRUCK',
     name: 'Стоянка грузовиков',
     type: 'parking',
     polygon: rectPoly({ x0: 315, y0: 35, x1: 385, y1: 80 }),
@@ -565,6 +567,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
     allowed_vehicle_types: ['truck'],
   });
   const carParking = addZone({
+    code: 'Z-PARK-CAR',
     name: 'Парковка легковых',
     type: 'parking',
     polygon: rectPoly({ x0: 205, y0: 35, x1: 262, y1: 80 }),
@@ -576,6 +579,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
   loadingZones.set(
     'WH-1',
     addZone({
+      code: 'Z-LOAD-WH-1',
       name: 'Погрузка WH-1',
       type: 'loading',
       polygon: rectPoly({ x0: 50, y0: 52, x1: 170, y1: 80 }),
@@ -587,6 +591,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
   loadingZones.set(
     'WH-2',
     addZone({
+      code: 'Z-LOAD-WH-2',
       name: 'Погрузка WH-2',
       type: 'loading',
       polygon: rectPoly({ x0: 225, y0: 170, x1: 375, y1: 192 }),
@@ -598,6 +603,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
   loadingZones.set(
     'WH-3',
     addZone({
+      code: 'Z-LOAD-WH-3',
       name: 'Погрузка WH-3',
       type: 'loading',
       polygon: rectPoly({ x0: 425, y0: 165, x1: 555, y1: 192 }),
@@ -607,6 +613,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
     }),
   );
   addZone({
+    code: 'Z-DANGER-UT-1',
     name: 'Опасная зона энергоблока',
     type: 'danger',
     polygon: rectPoly({ x0: 420, y0: 212, x1: 490, y1: 285 }),
@@ -615,6 +622,7 @@ export function buildFixtureWorld(seed = 42): FixtureWorld {
     allowed_vehicle_types: [],
   });
   addZone({
+    code: 'Z-RESTRICTED-1',
     name: 'Запретная зона за цехами',
     type: 'restricted',
     polygon: rectPoly({ x0: 420, y0: 300, x1: 570, y1: 368 }),

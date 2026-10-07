@@ -23,18 +23,13 @@ import {
 } from '../store/selectors';
 import { useSourceVersion } from '../store/source';
 import { useUiStore } from '../store/ui';
-import { sensorStatusColors, severityColors } from '../theme';
+import { sensorStatusColors, severityColors, vehicleStatusColors } from '../theme';
 import { AnimatedNumber } from './AnimatedNumber';
 import { EChart } from './EChart';
 import classes from './kpi.module.css';
 import { KpiTile } from './KpiTile';
 
-const VEHICLE_COLORS: Record<VehicleStatus, string> = {
-  moving: '#40c057',
-  idle: '#fab005',
-  loading: '#339af0',
-  offline: '#5c636a',
-};
+const VEHICLE_COLORS = vehicleStatusColors;
 
 const POWER_WINDOW_MS = 10 * 60_000;
 

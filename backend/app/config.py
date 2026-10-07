@@ -19,10 +19,16 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://logistics:logistics@localhost:5432/logistics_test"
     )
 
-    JWT_SECRET: str = "change-me-in-prod"
+    # HS256 wants >= 32 bytes; PyJWT warns on shorter keys.
+    JWT_SECRET: str = "change-me-in-prod-please-32-bytes-min"
     JWT_TTL_HOURS: int = 12
 
+    # Batch-write telemetry from the bus into the DB (app.storage.writer).
+    WRITER_ENABLED: bool = True
+
     SIM_ENABLED: bool = True
+    # Rules engine and incidents (app.rules); needs the database.
+    RULES_ENABLED: bool = True
     # "now", "HH:MM" (today in SIM_TZ) or an ISO datetime; see core.clock.parse_sim_start.
     SIM_START: str = "07:45"
     SIM_SPEED: float = 1.0

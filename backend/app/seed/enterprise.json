@@ -1,0 +1,4922 @@
+{
+ "site": {
+  "name": "АО «Завод Логистик»",
+  "width": 600,
+  "height": 400
+ },
+ "buildings": [
+  {
+   "code": "CP-1",
+   "name": "КПП главный",
+   "type": "checkpoint",
+   "footprint": [
+    [272.0, 30.0],
+    [292.0, 30.0],
+    [292.0, 44.0],
+    [272.0, 44.0]
+   ],
+   "floors": 1,
+   "floor_height": 4,
+   "color": "#8f8152",
+   "rooms": [
+    {
+     "code": "CP-1-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [272.0, 35.5],
+      [292.0, 35.5],
+      [292.0, 38.5],
+      [272.0, 38.5]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "CP-1-101",
+     "name": "Пост охраны",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [272.0, 30.0],
+      [292.0, 30.0],
+      [292.0, 35.5],
+      [272.0, 35.5]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "CP-1-102",
+     "name": "Комната досмотра",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [272.0, 38.5],
+      [292.0, 38.5],
+      [292.0, 44.0],
+      [272.0, 44.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    }
+   ]
+  },
+  {
+   "code": "ADM-1",
+   "name": "Административный корпус",
+   "type": "office",
+   "footprint": [
+    [45.0, 240.0],
+    [135.0, 240.0],
+    [135.0, 310.0],
+    [45.0, 310.0]
+   ],
+   "floors": 3,
+   "floor_height": 3.6,
+   "color": "#4f7f8f",
+   "rooms": [
+    {
+     "code": "ADM-1-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [45.0, 273.0],
+      [135.0, 273.0],
+      [135.0, 277.0],
+      [45.0, 277.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-101",
+     "name": "Приёмная",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [45.0, 240.0],
+      [75.0, 240.0],
+      [75.0, 273.0],
+      [45.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-102",
+     "name": "Бухгалтерия",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [75.0, 240.0],
+      [105.0, 240.0],
+      [105.0, 273.0],
+      [75.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-103",
+     "name": "Серверная",
+     "type": "server",
+     "floor": 1,
+     "polygon": [
+      [105.0, 240.0],
+      [135.0, 240.0],
+      [135.0, 273.0],
+      [105.0, 273.0]
+     ],
+     "capacity": 2,
+     "access_level": 2
+    },
+    {
+     "code": "ADM-1-104",
+     "name": "Отдел кадров",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [45.0, 277.0],
+      [75.0, 277.0],
+      [75.0, 310.0],
+      [45.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-105",
+     "name": "Переговорная",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [75.0, 277.0],
+      [105.0, 277.0],
+      [105.0, 310.0],
+      [75.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-106",
+     "name": "Отдел логистики",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [105.0, 277.0],
+      [135.0, 277.0],
+      [135.0, 310.0],
+      [105.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-2C",
+     "name": "Коридор 2 этажа",
+     "type": "corridor",
+     "floor": 2,
+     "polygon": [
+      [45.0, 273.0],
+      [135.0, 273.0],
+      [135.0, 277.0],
+      [45.0, 277.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-201",
+     "name": "Отдел продаж",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [45.0, 240.0],
+      [75.0, 240.0],
+      [75.0, 273.0],
+      [45.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-202",
+     "name": "Отдел закупок",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [75.0, 240.0],
+      [105.0, 240.0],
+      [105.0, 273.0],
+      [75.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-203",
+     "name": "Плановый отдел",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [105.0, 240.0],
+      [135.0, 240.0],
+      [135.0, 273.0],
+      [105.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-204",
+     "name": "ИТ-отдел",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [45.0, 277.0],
+      [75.0, 277.0],
+      [75.0, 310.0],
+      [45.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-205",
+     "name": "Юридический отдел",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [75.0, 277.0],
+      [105.0, 277.0],
+      [105.0, 310.0],
+      [75.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-206",
+     "name": "Переговорная 2",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [105.0, 277.0],
+      [135.0, 277.0],
+      [135.0, 310.0],
+      [105.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-3C",
+     "name": "Коридор 3 этажа",
+     "type": "corridor",
+     "floor": 3,
+     "polygon": [
+      [45.0, 273.0],
+      [135.0, 273.0],
+      [135.0, 277.0],
+      [45.0, 277.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-301",
+     "name": "Кабинет директора",
+     "type": "office",
+     "floor": 3,
+     "polygon": [
+      [45.0, 240.0],
+      [90.0, 240.0],
+      [90.0, 273.0],
+      [45.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 2
+    },
+    {
+     "code": "ADM-1-302",
+     "name": "Приёмная директора",
+     "type": "office",
+     "floor": 3,
+     "polygon": [
+      [90.0, 240.0],
+      [135.0, 240.0],
+      [135.0, 273.0],
+      [90.0, 273.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-303",
+     "name": "Зал совещаний",
+     "type": "office",
+     "floor": 3,
+     "polygon": [
+      [45.0, 277.0],
+      [90.0, 277.0],
+      [90.0, 310.0],
+      [45.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "ADM-1-304",
+     "name": "Финансовый отдел",
+     "type": "office",
+     "floor": 3,
+     "polygon": [
+      [90.0, 277.0],
+      [135.0, 277.0],
+      [135.0, 310.0],
+      [90.0, 310.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    }
+   ]
+  },
+  {
+   "code": "LAB-1",
+   "name": "Лаборатория ОТК",
+   "type": "office",
+   "footprint": [
+    [150.0, 230.0],
+    [185.0, 230.0],
+    [185.0, 300.0],
+    [150.0, 300.0]
+   ],
+   "floors": 2,
+   "floor_height": 3.6,
+   "color": "#4f7f8f",
+   "rooms": [
+    {
+     "code": "LAB-1-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [166.0, 230.0],
+      [169.0, 230.0],
+      [169.0, 300.0],
+      [166.0, 300.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-101",
+     "name": "Лаборатория ОТК",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [150.0, 230.0],
+      [166.0, 230.0],
+      [166.0, 265.0],
+      [150.0, 265.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-102",
+     "name": "Химическая лаборатория",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [150.0, 265.0],
+      [166.0, 265.0],
+      [166.0, 300.0],
+      [150.0, 300.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-103",
+     "name": "Испытательная",
+     "type": "office",
+     "floor": 1,
+     "polygon": [
+      [169.0, 230.0],
+      [185.0, 230.0],
+      [185.0, 265.0],
+      [169.0, 265.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-104",
+     "name": "Склад образцов",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [169.0, 265.0],
+      [185.0, 265.0],
+      [185.0, 300.0],
+      [169.0, 300.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "LAB-1-2C",
+     "name": "Коридор 2 этажа",
+     "type": "corridor",
+     "floor": 2,
+     "polygon": [
+      [166.0, 230.0],
+      [169.0, 230.0],
+      [169.0, 300.0],
+      [166.0, 300.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-201",
+     "name": "Метрология",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [150.0, 230.0],
+      [166.0, 230.0],
+      [166.0, 265.0],
+      [150.0, 265.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-202",
+     "name": "Кабинет начальника ОТК",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [150.0, 265.0],
+      [166.0, 265.0],
+      [166.0, 300.0],
+      [150.0, 300.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "LAB-1-203",
+     "name": "Архив",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [169.0, 230.0],
+      [185.0, 230.0],
+      [185.0, 300.0],
+      [169.0, 300.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    }
+   ]
+  },
+  {
+   "code": "WH-1",
+   "name": "Склад готовой продукции",
+   "type": "warehouse",
+   "footprint": [
+    [50.0, 80.0],
+    [170.0, 80.0],
+    [170.0, 150.0],
+    [50.0, 150.0]
+   ],
+   "floors": 1,
+   "floor_height": 10,
+   "color": "#5b7083",
+   "rooms": [
+    {
+     "code": "WH-1-1C",
+     "name": "Проезд",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [50.0, 111.0],
+      [170.0, 111.0],
+      [170.0, 119.0],
+      [50.0, 119.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "WH-1-D1",
+     "name": "Док 1",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [50.0, 80.0],
+      [90.0, 80.0],
+      [90.0, 111.0],
+      [50.0, 111.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-1-D2",
+     "name": "Док 2",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [90.0, 80.0],
+      [130.0, 80.0],
+      [130.0, 111.0],
+      [90.0, 111.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-1-D3",
+     "name": "Док 3",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [130.0, 80.0],
+      [170.0, 80.0],
+      [170.0, 111.0],
+      [130.0, 111.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-1-104",
+     "name": "Зона хранения A",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [50.0, 119.0],
+      [90.0, 119.0],
+      [90.0, 150.0],
+      [50.0, 150.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "WH-1-105",
+     "name": "Зона хранения B",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [90.0, 119.0],
+      [130.0, 119.0],
+      [130.0, 150.0],
+      [90.0, 150.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "WH-1-106",
+     "name": "Зона хранения C",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [130.0, 119.0],
+      [170.0, 119.0],
+      [170.0, 150.0],
+      [130.0, 150.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    }
+   ]
+  },
+  {
+   "code": "WH-2",
+   "name": "Склад сырья",
+   "type": "warehouse",
+   "footprint": [
+    [225.0, 100.0],
+    [375.0, 100.0],
+    [375.0, 170.0],
+    [225.0, 170.0]
+   ],
+   "floors": 1,
+   "floor_height": 10,
+   "color": "#5b7083",
+   "rooms": [
+    {
+     "code": "WH-2-1C",
+     "name": "Проезд",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [225.0, 131.0],
+      [375.0, 131.0],
+      [375.0, 139.0],
+      [225.0, 139.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "WH-2-101",
+     "name": "Зона хранения A",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [225.0, 100.0],
+      [275.0, 100.0],
+      [275.0, 131.0],
+      [225.0, 131.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "WH-2-102",
+     "name": "Зона хранения B",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [275.0, 100.0],
+      [325.0, 100.0],
+      [325.0, 131.0],
+      [275.0, 131.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "WH-2-103",
+     "name": "Зона хранения C",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [325.0, 100.0],
+      [375.0, 100.0],
+      [375.0, 131.0],
+      [325.0, 131.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "WH-2-D1",
+     "name": "Док 1",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [225.0, 139.0],
+      [275.0, 139.0],
+      [275.0, 170.0],
+      [225.0, 170.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-2-D2",
+     "name": "Док 2",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [275.0, 139.0],
+      [325.0, 139.0],
+      [325.0, 170.0],
+      [275.0, 170.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-2-D3",
+     "name": "Док 3",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [325.0, 139.0],
+      [375.0, 139.0],
+      [375.0, 170.0],
+      [325.0, 170.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    }
+   ]
+  },
+  {
+   "code": "WH-3",
+   "name": "Холодильный склад",
+   "type": "warehouse",
+   "footprint": [
+    [425.0, 100.0],
+    [555.0, 100.0],
+    [555.0, 165.0],
+    [425.0, 165.0]
+   ],
+   "floors": 1,
+   "floor_height": 8,
+   "color": "#5b7083",
+   "rooms": [
+    {
+     "code": "WH-3-1C",
+     "name": "Проезд",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [425.0, 128.5],
+      [555.0, 128.5],
+      [555.0, 136.5],
+      [425.0, 136.5]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "WH-3-101",
+     "name": "Камера 1",
+     "type": "cold_storage",
+     "floor": 1,
+     "polygon": [
+      [425.0, 100.0],
+      [468.33, 100.0],
+      [468.33, 128.5],
+      [425.0, 128.5]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-3-102",
+     "name": "Камера 2",
+     "type": "cold_storage",
+     "floor": 1,
+     "polygon": [
+      [468.33, 100.0],
+      [511.67, 100.0],
+      [511.67, 128.5],
+      [468.33, 128.5]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-3-103",
+     "name": "Камера 3",
+     "type": "cold_storage",
+     "floor": 1,
+     "polygon": [
+      [511.67, 100.0],
+      [555.0, 100.0],
+      [555.0, 128.5],
+      [511.67, 128.5]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-3-D1",
+     "name": "Док 1",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [425.0, 136.5],
+      [490.0, 136.5],
+      [490.0, 165.0],
+      [425.0, 165.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    },
+    {
+     "code": "WH-3-D2",
+     "name": "Док 2",
+     "type": "dock",
+     "floor": 1,
+     "polygon": [
+      [490.0, 136.5],
+      [555.0, 136.5],
+      [555.0, 165.0],
+      [490.0, 165.0]
+     ],
+     "capacity": 4,
+     "access_level": 1
+    }
+   ]
+  },
+  {
+   "code": "PR-1",
+   "name": "Цех №1",
+   "type": "production",
+   "footprint": [
+    [225.0, 222.0],
+    [375.0, 222.0],
+    [375.0, 292.0],
+    [225.0, 292.0]
+   ],
+   "floors": 2,
+   "floor_height": 6,
+   "color": "#6e6390",
+   "rooms": [
+    {
+     "code": "PR-1-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [225.0, 254.0],
+      [375.0, 254.0],
+      [375.0, 260.0],
+      [225.0, 260.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-101",
+     "name": "Участок сборки",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [225.0, 222.0],
+      [275.0, 222.0],
+      [275.0, 254.0],
+      [225.0, 254.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-102",
+     "name": "Участок сварки",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [275.0, 222.0],
+      [325.0, 222.0],
+      [325.0, 254.0],
+      [275.0, 254.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-103",
+     "name": "Склад комплектующих",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [325.0, 222.0],
+      [375.0, 222.0],
+      [375.0, 254.0],
+      [325.0, 254.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "PR-1-104",
+     "name": "Механический участок",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [225.0, 260.0],
+      [300.0, 260.0],
+      [300.0, 292.0],
+      [225.0, 292.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-105",
+     "name": "Покрасочный участок",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [300.0, 260.0],
+      [375.0, 260.0],
+      [375.0, 292.0],
+      [300.0, 292.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-2C",
+     "name": "Коридор 2 этажа",
+     "type": "corridor",
+     "floor": 2,
+     "polygon": [
+      [225.0, 254.0],
+      [375.0, 254.0],
+      [375.0, 260.0],
+      [225.0, 260.0]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-201",
+     "name": "Мастерская",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [225.0, 222.0],
+      [300.0, 222.0],
+      [300.0, 254.0],
+      [225.0, 254.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-202",
+     "name": "Кабинет мастера",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [300.0, 222.0],
+      [375.0, 222.0],
+      [375.0, 254.0],
+      [300.0, 254.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-203",
+     "name": "Участок контроля",
+     "type": "workshop",
+     "floor": 2,
+     "polygon": [
+      [225.0, 260.0],
+      [300.0, 260.0],
+      [300.0, 292.0],
+      [225.0, 292.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-1-204",
+     "name": "Бытовка",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [300.0, 260.0],
+      [375.0, 260.0],
+      [375.0, 292.0],
+      [300.0, 292.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    }
+   ]
+  },
+  {
+   "code": "PR-2",
+   "name": "Цех №2",
+   "type": "production",
+   "footprint": [
+    [225.0, 308.0],
+    [375.0, 308.0],
+    [375.0, 365.0],
+    [225.0, 365.0]
+   ],
+   "floors": 2,
+   "floor_height": 6,
+   "color": "#6e6390",
+   "rooms": [
+    {
+     "code": "PR-2-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [225.0, 333.5],
+      [375.0, 333.5],
+      [375.0, 339.5],
+      [225.0, 339.5]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-101",
+     "name": "Линия упаковки",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [225.0, 308.0],
+      [300.0, 308.0],
+      [300.0, 333.5],
+      [225.0, 333.5]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-102",
+     "name": "Линия розлива",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [300.0, 308.0],
+      [375.0, 308.0],
+      [375.0, 333.5],
+      [300.0, 333.5]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-103",
+     "name": "Участок фасовки",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [225.0, 339.5],
+      [300.0, 339.5],
+      [300.0, 365.0],
+      [225.0, 365.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-104",
+     "name": "Склад тары",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [300.0, 339.5],
+      [375.0, 339.5],
+      [375.0, 365.0],
+      [300.0, 365.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    },
+    {
+     "code": "PR-2-2C",
+     "name": "Коридор 2 этажа",
+     "type": "corridor",
+     "floor": 2,
+     "polygon": [
+      [225.0, 333.5],
+      [375.0, 333.5],
+      [375.0, 339.5],
+      [225.0, 339.5]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-201",
+     "name": "Технологи",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [225.0, 308.0],
+      [300.0, 308.0],
+      [300.0, 333.5],
+      [225.0, 333.5]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-202",
+     "name": "Ремонтный участок",
+     "type": "workshop",
+     "floor": 2,
+     "polygon": [
+      [300.0, 308.0],
+      [375.0, 308.0],
+      [375.0, 333.5],
+      [300.0, 333.5]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "PR-2-203",
+     "name": "Бытовка",
+     "type": "office",
+     "floor": 2,
+     "polygon": [
+      [225.0, 339.5],
+      [375.0, 339.5],
+      [375.0, 365.0],
+      [225.0, 365.0]
+     ],
+     "capacity": 6,
+     "access_level": 0
+    }
+   ]
+  },
+  {
+   "code": "UT-1",
+   "name": "Энергоблок",
+   "type": "utility",
+   "footprint": [
+    [430.0, 225.0],
+    [480.0, 225.0],
+    [480.0, 270.0],
+    [430.0, 270.0]
+   ],
+   "floors": 1,
+   "floor_height": 7,
+   "color": "#8a6060",
+   "rooms": [
+    {
+     "code": "UT-1-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [430.0, 245.5],
+      [480.0, 245.5],
+      [480.0, 249.5],
+      [430.0, 249.5]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "UT-1-101",
+     "name": "Котельная",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [430.0, 225.0],
+      [480.0, 225.0],
+      [480.0, 245.5],
+      [430.0, 245.5]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "UT-1-102",
+     "name": "Электрощитовая",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [430.0, 249.5],
+      [480.0, 249.5],
+      [480.0, 270.0],
+      [430.0, 270.0]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    }
+   ]
+  },
+  {
+   "code": "GAR-1",
+   "name": "Гараж и зарядная станция",
+   "type": "utility",
+   "footprint": [
+    [500.0, 225.0],
+    [565.0, 225.0],
+    [565.0, 280.0],
+    [500.0, 280.0]
+   ],
+   "floors": 1,
+   "floor_height": 6,
+   "color": "#8a6060",
+   "rooms": [
+    {
+     "code": "GAR-1-1C",
+     "name": "Коридор 1 этажа",
+     "type": "corridor",
+     "floor": 1,
+     "polygon": [
+      [500.0, 249.5],
+      [565.0, 249.5],
+      [565.0, 255.5],
+      [500.0, 255.5]
+     ],
+     "capacity": 30,
+     "access_level": 0
+    },
+    {
+     "code": "GAR-1-101",
+     "name": "Ремонтный бокс",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [500.0, 225.0],
+      [532.5, 225.0],
+      [532.5, 249.5],
+      [500.0, 249.5]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "GAR-1-102",
+     "name": "Зарядная станция",
+     "type": "workshop",
+     "floor": 1,
+     "polygon": [
+      [532.5, 225.0],
+      [565.0, 225.0],
+      [565.0, 249.5],
+      [532.5, 249.5]
+     ],
+     "capacity": 15,
+     "access_level": 0
+    },
+    {
+     "code": "GAR-1-103",
+     "name": "Склад запчастей",
+     "type": "storage",
+     "floor": 1,
+     "polygon": [
+      [500.0, 255.5],
+      [565.0, 255.5],
+      [565.0, 280.0],
+      [500.0, 280.0]
+     ],
+     "capacity": 8,
+     "access_level": 1
+    }
+   ]
+  }
+ ],
+ "roads": {
+  "nodes": [
+   {
+    "id": "n1",
+    "x": 300.0,
+    "y": 20.0,
+    "kind": "gate",
+    "ref": "CP-1"
+   },
+   {
+    "id": "n2",
+    "x": 300.0,
+    "y": -25.0,
+    "kind": "gate_outside",
+    "ref": null
+   },
+   {
+    "id": "n3",
+    "x": 350.0,
+    "y": 57.0,
+    "kind": "parking",
+    "ref": "Z-PARK-TRUCK"
+   },
+   {
+    "id": "n4",
+    "x": 350.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n5",
+    "x": 233.0,
+    "y": 57.0,
+    "kind": "parking",
+    "ref": "Z-PARK-CAR"
+   },
+   {
+    "id": "n6",
+    "x": 233.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n7",
+    "x": 512.0,
+    "y": 214.0,
+    "kind": "charger",
+    "ref": "GAR-1"
+   },
+   {
+    "id": "n8",
+    "x": 512.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n9",
+    "x": 282.0,
+    "y": 24.0,
+    "kind": "entrance",
+    "ref": "CP-1"
+   },
+   {
+    "id": "n10",
+    "x": 282.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n11",
+    "x": 90.0,
+    "y": 234.0,
+    "kind": "entrance",
+    "ref": "ADM-1"
+   },
+   {
+    "id": "n12",
+    "x": 90.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n13",
+    "x": 167.5,
+    "y": 224.0,
+    "kind": "entrance",
+    "ref": "LAB-1"
+   },
+   {
+    "id": "n14",
+    "x": 167.5,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n15",
+    "x": 70.0,
+    "y": 68.0,
+    "kind": "dock",
+    "ref": "WH-1-D1"
+   },
+   {
+    "id": "n16",
+    "x": 70.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n17",
+    "x": 110.0,
+    "y": 68.0,
+    "kind": "dock",
+    "ref": "WH-1-D2"
+   },
+   {
+    "id": "n18",
+    "x": 110.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n19",
+    "x": 150.0,
+    "y": 68.0,
+    "kind": "dock",
+    "ref": "WH-1-D3"
+   },
+   {
+    "id": "n20",
+    "x": 150.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n21",
+    "x": 110.0,
+    "y": 156.0,
+    "kind": "entrance",
+    "ref": "WH-1"
+   },
+   {
+    "id": "n22",
+    "x": 110.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n23",
+    "x": 250.0,
+    "y": 182.0,
+    "kind": "dock",
+    "ref": "WH-2-D1"
+   },
+   {
+    "id": "n24",
+    "x": 250.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n25",
+    "x": 300.0,
+    "y": 182.0,
+    "kind": "dock",
+    "ref": "WH-2-D2"
+   },
+   {
+    "id": "n26",
+    "x": 300.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n27",
+    "x": 350.0,
+    "y": 182.0,
+    "kind": "dock",
+    "ref": "WH-2-D3"
+   },
+   {
+    "id": "n28",
+    "x": 350.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n29",
+    "x": 219.0,
+    "y": 135.0,
+    "kind": "entrance",
+    "ref": "WH-2"
+   },
+   {
+    "id": "n30",
+    "x": 200.0,
+    "y": 135.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n31",
+    "x": 457.5,
+    "y": 177.0,
+    "kind": "dock",
+    "ref": "WH-3-D1"
+   },
+   {
+    "id": "n32",
+    "x": 457.5,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n33",
+    "x": 522.5,
+    "y": 177.0,
+    "kind": "dock",
+    "ref": "WH-3-D2"
+   },
+   {
+    "id": "n34",
+    "x": 522.5,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n35",
+    "x": 561.0,
+    "y": 132.5,
+    "kind": "entrance",
+    "ref": "WH-3"
+   },
+   {
+    "id": "n36",
+    "x": 580.0,
+    "y": 132.5,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n37",
+    "x": 300.0,
+    "y": 216.0,
+    "kind": "entrance",
+    "ref": "PR-1"
+   },
+   {
+    "id": "n38",
+    "x": 381.0,
+    "y": 336.5,
+    "kind": "entrance",
+    "ref": "PR-2"
+   },
+   {
+    "id": "n39",
+    "x": 400.0,
+    "y": 336.5,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n40",
+    "x": 455.0,
+    "y": 219.0,
+    "kind": "entrance",
+    "ref": "UT-1"
+   },
+   {
+    "id": "n41",
+    "x": 455.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n42",
+    "x": 532.5,
+    "y": 219.0,
+    "kind": "entrance",
+    "ref": "GAR-1"
+   },
+   {
+    "id": "n43",
+    "x": 532.5,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n44",
+    "x": 20.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n45",
+    "x": 200.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n46",
+    "x": 400.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n47",
+    "x": 580.0,
+    "y": 20.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n48",
+    "x": 20.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n49",
+    "x": 200.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n50",
+    "x": 400.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n51",
+    "x": 580.0,
+    "y": 200.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n52",
+    "x": 20.0,
+    "y": 380.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n53",
+    "x": 200.0,
+    "y": 380.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n54",
+    "x": 400.0,
+    "y": 380.0,
+    "kind": "junction",
+    "ref": null
+   },
+   {
+    "id": "n55",
+    "x": 580.0,
+    "y": 380.0,
+    "kind": "junction",
+    "ref": null
+   }
+  ],
+  "edges": [
+   ["n2", "n1"],
+   ["n3", "n4"],
+   ["n5", "n6"],
+   ["n7", "n8"],
+   ["n9", "n10"],
+   ["n11", "n12"],
+   ["n13", "n14"],
+   ["n15", "n16"],
+   ["n17", "n18"],
+   ["n19", "n20"],
+   ["n21", "n22"],
+   ["n23", "n24"],
+   ["n25", "n26"],
+   ["n27", "n28"],
+   ["n29", "n30"],
+   ["n31", "n32"],
+   ["n33", "n34"],
+   ["n35", "n36"],
+   ["n37", "n26"],
+   ["n38", "n39"],
+   ["n40", "n41"],
+   ["n42", "n43"],
+   ["n44", "n16"],
+   ["n16", "n18"],
+   ["n18", "n20"],
+   ["n20", "n45"],
+   ["n45", "n6"],
+   ["n6", "n10"],
+   ["n10", "n1"],
+   ["n1", "n4"],
+   ["n4", "n46"],
+   ["n46", "n47"],
+   ["n48", "n12"],
+   ["n12", "n22"],
+   ["n22", "n14"],
+   ["n14", "n49"],
+   ["n49", "n24"],
+   ["n24", "n26"],
+   ["n26", "n28"],
+   ["n28", "n50"],
+   ["n50", "n41"],
+   ["n41", "n32"],
+   ["n32", "n8"],
+   ["n8", "n34"],
+   ["n34", "n43"],
+   ["n43", "n51"],
+   ["n52", "n53"],
+   ["n53", "n54"],
+   ["n54", "n55"],
+   ["n44", "n48"],
+   ["n48", "n52"],
+   ["n45", "n30"],
+   ["n30", "n49"],
+   ["n49", "n53"],
+   ["n46", "n50"],
+   ["n50", "n39"],
+   ["n39", "n54"],
+   ["n47", "n36"],
+   ["n36", "n51"],
+   ["n51", "n55"]
+  ]
+ },
+ "zones": [
+  {
+   "code": "Z-SPEED-SITE",
+   "name": "Ограничение скорости по территории",
+   "type": "speed_limit",
+   "polygon": [
+    [0.0, 0.0],
+    [600.0, 0.0],
+    [600.0, 400.0],
+    [0.0, 400.0]
+   ],
+   "floor": 0,
+   "speed_limit": 20,
+   "allowed_vehicle_types": []
+  },
+  {
+   "code": "Z-PARK-TRUCK",
+   "name": "Стоянка грузовиков",
+   "type": "parking",
+   "polygon": [
+    [315.0, 35.0],
+    [385.0, 35.0],
+    [385.0, 80.0],
+    [315.0, 80.0]
+   ],
+   "floor": 0,
+   "speed_limit": 10,
+   "allowed_vehicle_types": [
+    "truck"
+   ]
+  },
+  {
+   "code": "Z-PARK-CAR",
+   "name": "Парковка легковых",
+   "type": "parking",
+   "polygon": [
+    [205.0, 35.0],
+    [262.0, 35.0],
+    [262.0, 80.0],
+    [205.0, 80.0]
+   ],
+   "floor": 0,
+   "speed_limit": 10,
+   "allowed_vehicle_types": ["car", "electrocar"]
+  },
+  {
+   "code": "Z-LOAD-WH-1",
+   "name": "Погрузка WH-1",
+   "type": "loading",
+   "polygon": [
+    [50.0, 52.0],
+    [170.0, 52.0],
+    [170.0, 80.0],
+    [50.0, 80.0]
+   ],
+   "floor": 0,
+   "speed_limit": 10,
+   "allowed_vehicle_types": ["truck", "forklift"]
+  },
+  {
+   "code": "Z-LOAD-WH-2",
+   "name": "Погрузка WH-2",
+   "type": "loading",
+   "polygon": [
+    [225.0, 170.0],
+    [375.0, 170.0],
+    [375.0, 192.0],
+    [225.0, 192.0]
+   ],
+   "floor": 0,
+   "speed_limit": 10,
+   "allowed_vehicle_types": ["truck", "forklift"]
+  },
+  {
+   "code": "Z-LOAD-WH-3",
+   "name": "Погрузка WH-3",
+   "type": "loading",
+   "polygon": [
+    [425.0, 165.0],
+    [555.0, 165.0],
+    [555.0, 192.0],
+    [425.0, 192.0]
+   ],
+   "floor": 0,
+   "speed_limit": 10,
+   "allowed_vehicle_types": ["truck", "forklift"]
+  },
+  {
+   "code": "Z-DANGER-UT-1",
+   "name": "Опасная зона энергоблока",
+   "type": "danger",
+   "polygon": [
+    [420.0, 212.0],
+    [490.0, 212.0],
+    [490.0, 285.0],
+    [420.0, 285.0]
+   ],
+   "floor": 0,
+   "speed_limit": 5,
+   "allowed_vehicle_types": []
+  },
+  {
+   "code": "Z-RESTRICTED-1",
+   "name": "Запретная зона за цехами",
+   "type": "restricted",
+   "polygon": [
+    [420.0, 300.0],
+    [570.0, 300.0],
+    [570.0, 368.0],
+    [420.0, 368.0]
+   ],
+   "floor": 0,
+   "speed_limit": null,
+   "allowed_vehicle_types": []
+  }
+ ],
+ "access_groups": [
+  {
+   "code": "warehouse",
+   "name": "Склад",
+   "rooms": [
+    "WH-1-D1",
+    "WH-1-D2",
+    "WH-1-D3",
+    "WH-1-104",
+    "WH-1-105",
+    "WH-1-106",
+    "WH-2-101",
+    "WH-2-102",
+    "WH-2-103",
+    "WH-2-D1",
+    "WH-2-D2",
+    "WH-2-D3",
+    "WH-3-101",
+    "WH-3-102",
+    "WH-3-103",
+    "WH-3-D1",
+    "WH-3-D2"
+   ],
+   "buildings": [
+    "WH-1",
+    "WH-2",
+    "WH-3"
+   ],
+   "time_from": "00:00",
+   "time_to": "23:59"
+  },
+  {
+   "code": "production",
+   "name": "Производство",
+   "rooms": [
+    "PR-1-101",
+    "PR-1-102",
+    "PR-1-103",
+    "PR-1-104",
+    "PR-1-105",
+    "PR-1-201",
+    "PR-1-202",
+    "PR-1-203",
+    "PR-1-204",
+    "PR-2-101",
+    "PR-2-102",
+    "PR-2-103",
+    "PR-2-104",
+    "PR-2-201",
+    "PR-2-202",
+    "PR-2-203",
+    "UT-1-101",
+    "UT-1-102"
+   ],
+   "buildings": [
+    "PR-1",
+    "PR-2",
+    "UT-1"
+   ],
+   "time_from": "00:00",
+   "time_to": "23:59"
+  },
+  {
+   "code": "office",
+   "name": "Офис",
+   "rooms": [
+    "ADM-1-101",
+    "ADM-1-102",
+    "ADM-1-104",
+    "ADM-1-105",
+    "ADM-1-106",
+    "ADM-1-201",
+    "ADM-1-202",
+    "ADM-1-203",
+    "ADM-1-204",
+    "ADM-1-205",
+    "ADM-1-206",
+    "ADM-1-302",
+    "ADM-1-303",
+    "ADM-1-304",
+    "LAB-1-101",
+    "LAB-1-102",
+    "LAB-1-103",
+    "LAB-1-104",
+    "LAB-1-201",
+    "LAB-1-202",
+    "LAB-1-203"
+   ],
+   "buildings": ["ADM-1", "LAB-1"],
+   "time_from": "07:00",
+   "time_to": "21:00"
+  },
+  {
+   "code": "it",
+   "name": "ИТ",
+   "rooms": [
+    "ADM-1-101",
+    "ADM-1-102",
+    "ADM-1-103",
+    "ADM-1-104",
+    "ADM-1-105",
+    "ADM-1-106",
+    "ADM-1-201",
+    "ADM-1-202",
+    "ADM-1-203",
+    "ADM-1-204",
+    "ADM-1-205",
+    "ADM-1-206",
+    "ADM-1-301",
+    "ADM-1-302",
+    "ADM-1-303",
+    "ADM-1-304"
+   ],
+   "buildings": [
+    "ADM-1"
+   ],
+   "time_from": "07:00",
+   "time_to": "22:00"
+  },
+  {
+   "code": "security",
+   "name": "Охрана",
+   "rooms": [
+    "CP-1-101",
+    "CP-1-102",
+    "ADM-1-101",
+    "ADM-1-102",
+    "ADM-1-103",
+    "ADM-1-104",
+    "ADM-1-105",
+    "ADM-1-106",
+    "ADM-1-201",
+    "ADM-1-202",
+    "ADM-1-203",
+    "ADM-1-204",
+    "ADM-1-205",
+    "ADM-1-206",
+    "ADM-1-301",
+    "ADM-1-302",
+    "ADM-1-303",
+    "ADM-1-304",
+    "LAB-1-101",
+    "LAB-1-102",
+    "LAB-1-103",
+    "LAB-1-104",
+    "LAB-1-201",
+    "LAB-1-202",
+    "LAB-1-203",
+    "WH-1-D1",
+    "WH-1-D2",
+    "WH-1-D3",
+    "WH-1-104",
+    "WH-1-105",
+    "WH-1-106",
+    "WH-2-101",
+    "WH-2-102",
+    "WH-2-103",
+    "WH-2-D1",
+    "WH-2-D2",
+    "WH-2-D3",
+    "WH-3-101",
+    "WH-3-102",
+    "WH-3-103",
+    "WH-3-D1",
+    "WH-3-D2",
+    "PR-1-101",
+    "PR-1-102",
+    "PR-1-103",
+    "PR-1-104",
+    "PR-1-105",
+    "PR-1-201",
+    "PR-1-202",
+    "PR-1-203",
+    "PR-1-204",
+    "PR-2-101",
+    "PR-2-102",
+    "PR-2-103",
+    "PR-2-104",
+    "PR-2-201",
+    "PR-2-202",
+    "PR-2-203",
+    "UT-1-101",
+    "UT-1-102",
+    "GAR-1-101",
+    "GAR-1-102",
+    "GAR-1-103"
+   ],
+   "buildings": [
+    "CP-1",
+    "ADM-1",
+    "LAB-1",
+    "WH-1",
+    "WH-2",
+    "WH-3",
+    "PR-1",
+    "PR-2",
+    "UT-1",
+    "GAR-1"
+   ],
+   "time_from": "00:00",
+   "time_to": "23:59"
+  },
+  {
+   "code": "management",
+   "name": "Руководство",
+   "rooms": [
+    "ADM-1-101",
+    "ADM-1-102",
+    "ADM-1-103",
+    "ADM-1-104",
+    "ADM-1-105",
+    "ADM-1-106",
+    "ADM-1-201",
+    "ADM-1-202",
+    "ADM-1-203",
+    "ADM-1-204",
+    "ADM-1-205",
+    "ADM-1-206",
+    "ADM-1-301",
+    "ADM-1-302",
+    "ADM-1-303",
+    "ADM-1-304",
+    "LAB-1-101",
+    "LAB-1-102",
+    "LAB-1-103",
+    "LAB-1-104",
+    "LAB-1-201",
+    "LAB-1-202",
+    "LAB-1-203"
+   ],
+   "buildings": ["ADM-1", "LAB-1"],
+   "time_from": "07:00",
+   "time_to": "22:00"
+  },
+  {
+   "code": "transport",
+   "name": "Транспорт",
+   "rooms": [
+    "GAR-1-101",
+    "GAR-1-102",
+    "GAR-1-103",
+    "WH-1-D1",
+    "WH-1-D2",
+    "WH-1-D3",
+    "WH-1-104",
+    "WH-1-105",
+    "WH-1-106",
+    "WH-2-101",
+    "WH-2-102",
+    "WH-2-103",
+    "WH-2-D1",
+    "WH-2-D2",
+    "WH-2-D3",
+    "WH-3-101",
+    "WH-3-102",
+    "WH-3-103",
+    "WH-3-D1",
+    "WH-3-D2"
+   ],
+   "buildings": [
+    "GAR-1",
+    "WH-1",
+    "WH-2",
+    "WH-3"
+   ],
+   "time_from": "00:00",
+   "time_to": "23:59"
+  }
+ ],
+ "employees": [
+  {
+   "full_name": "Новикова Ольга Сергеевна",
+   "position": "Начальник смены склада",
+   "department": "Склад",
+   "card_id": "C0001",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-1-105"
+  },
+  {
+   "full_name": "Виноградов Пётр Михайлович",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0002",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-1-105"
+  },
+  {
+   "full_name": "Козлова Юлия Ивановна",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0003",
+   "access_group": "warehouse",
+   "shift": "night",
+   "workplace_room": "WH-1-104"
+  },
+  {
+   "full_name": "Виноградов Михаил Сергеевич",
+   "position": "Грузчик",
+   "department": "Склад",
+   "card_id": "C0004",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-2-101"
+  },
+  {
+   "full_name": "Иванов Алексей Михайлович",
+   "position": "Водитель погрузчика",
+   "department": "Склад",
+   "card_id": "C0005",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-2-102"
+  },
+  {
+   "full_name": "Волкова Мария Петровна",
+   "position": "Водитель погрузчика",
+   "department": "Склад",
+   "card_id": "C0006",
+   "access_group": "warehouse",
+   "shift": "night",
+   "workplace_room": "WH-2-102"
+  },
+  {
+   "full_name": "Соловьёва Екатерина Дмитриевна",
+   "position": "Водитель погрузчика",
+   "department": "Склад",
+   "card_id": "C0007",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-1-105"
+  },
+  {
+   "full_name": "Васильев Пётр Дмитриевич",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0008",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-3-102"
+  },
+  {
+   "full_name": "Смирнов Иван Сергеевич",
+   "position": "Грузчик",
+   "department": "Склад",
+   "card_id": "C0009",
+   "access_group": "warehouse",
+   "shift": "night",
+   "workplace_room": "WH-2-103"
+  },
+  {
+   "full_name": "Кузнецов Михаил Дмитриевич",
+   "position": "Водитель погрузчика",
+   "department": "Склад",
+   "card_id": "C0010",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-1-105"
+  },
+  {
+   "full_name": "Соловьёва Ольга Дмитриевна",
+   "position": "Водитель погрузчика",
+   "department": "Склад",
+   "card_id": "C0011",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-2-103"
+  },
+  {
+   "full_name": "Соколов Олег Сергеевич",
+   "position": "Грузчик",
+   "department": "Склад",
+   "card_id": "C0012",
+   "access_group": "warehouse",
+   "shift": "night",
+   "workplace_room": "WH-1-105"
+  },
+  {
+   "full_name": "Виноградова Ольга Андреевна",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0013",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-3-102"
+  },
+  {
+   "full_name": "Волков Михаил Дмитриевич",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0014",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-2-101"
+  },
+  {
+   "full_name": "Богданов Юрий Андреевич",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0015",
+   "access_group": "warehouse",
+   "shift": "night",
+   "workplace_room": "WH-2-101"
+  },
+  {
+   "full_name": "Павлова Елена Дмитриевна",
+   "position": "Кладовщик",
+   "department": "Склад",
+   "card_id": "C0016",
+   "access_group": "warehouse",
+   "shift": "day",
+   "workplace_room": "WH-3-102"
+  },
+  {
+   "full_name": "Виноградова Юлия Дмитриевна",
+   "position": "Мастер участка",
+   "department": "Производство",
+   "card_id": "C0017",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-1-105"
+  },
+  {
+   "full_name": "Васильев Андрей Сергеевич",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0018",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-201"
+  },
+  {
+   "full_name": "Петров Пётр Алексеевич",
+   "position": "Оператор линии",
+   "department": "Производство",
+   "card_id": "C0019",
+   "access_group": "production",
+   "shift": "night",
+   "workplace_room": "UT-1-101"
+  },
+  {
+   "full_name": "Зайцев Виктор Петрович",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0020",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-1-201"
+  },
+  {
+   "full_name": "Павлов Олег Дмитриевич",
+   "position": "Слесарь",
+   "department": "Производство",
+   "card_id": "C0021",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-104"
+  },
+  {
+   "full_name": "Кузнецов Павел Дмитриевич",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0022",
+   "access_group": "production",
+   "shift": "night",
+   "workplace_room": "PR-1-101"
+  },
+  {
+   "full_name": "Зайцева Елена Николаевна",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0023",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-102"
+  },
+  {
+   "full_name": "Соколов Олег Петрович",
+   "position": "Оператор линии",
+   "department": "Производство",
+   "card_id": "C0024",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-1-204"
+  },
+  {
+   "full_name": "Голубев Виктор Сергеевич",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0025",
+   "access_group": "production",
+   "shift": "night",
+   "workplace_room": "PR-2-101"
+  },
+  {
+   "full_name": "Виноградов Олег Иванович",
+   "position": "Оператор линии",
+   "department": "Производство",
+   "card_id": "C0026",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-103"
+  },
+  {
+   "full_name": "Кузнецов Андрей Дмитриевич",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0027",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-102"
+  },
+  {
+   "full_name": "Богданова Мария Петровна",
+   "position": "Оператор линии",
+   "department": "Производство",
+   "card_id": "C0028",
+   "access_group": "production",
+   "shift": "night",
+   "workplace_room": "PR-1-102"
+  },
+  {
+   "full_name": "Виноградов Алексей Алексеевич",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0029",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-203"
+  },
+  {
+   "full_name": "Соколов Дмитрий Михайлович",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0030",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-203"
+  },
+  {
+   "full_name": "Лебедев Юрий Дмитриевич",
+   "position": "Оператор линии",
+   "department": "Производство",
+   "card_id": "C0031",
+   "access_group": "production",
+   "shift": "night",
+   "workplace_room": "UT-1-102"
+  },
+  {
+   "full_name": "Голубев Николай Петрович",
+   "position": "Слесарь",
+   "department": "Производство",
+   "card_id": "C0032",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-2-103"
+  },
+  {
+   "full_name": "Иванова Екатерина Сергеевна",
+   "position": "Оператор линии",
+   "department": "Производство",
+   "card_id": "C0033",
+   "access_group": "production",
+   "shift": "day",
+   "workplace_room": "PR-1-203"
+  },
+  {
+   "full_name": "Петрова Ольга Петровна",
+   "position": "Сварщик",
+   "department": "Производство",
+   "card_id": "C0034",
+   "access_group": "production",
+   "shift": "night",
+   "workplace_room": "PR-1-203"
+  },
+  {
+   "full_name": "Смирнов Олег Сергеевич",
+   "position": "Главный бухгалтер",
+   "department": "Администрация",
+   "card_id": "C0035",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-101"
+  },
+  {
+   "full_name": "Виноградов Алексей Николаевич",
+   "position": "Специалист",
+   "department": "Администрация",
+   "card_id": "C0036",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-206"
+  },
+  {
+   "full_name": "Зайцев Сергей Петрович",
+   "position": "Менеджер",
+   "department": "Администрация",
+   "card_id": "C0037",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-303"
+  },
+  {
+   "full_name": "Зайцев Михаил Николаевич",
+   "position": "Бухгалтер",
+   "department": "Администрация",
+   "card_id": "C0038",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-206"
+  },
+  {
+   "full_name": "Кузнецов Иван Михайлович",
+   "position": "Бухгалтер",
+   "department": "Администрация",
+   "card_id": "C0039",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-206"
+  },
+  {
+   "full_name": "Козлов Сергей Сергеевич",
+   "position": "Специалист",
+   "department": "Администрация",
+   "card_id": "C0040",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-303"
+  },
+  {
+   "full_name": "Новиков Николай Сергеевич",
+   "position": "Экономист",
+   "department": "Администрация",
+   "card_id": "C0041",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-104"
+  },
+  {
+   "full_name": "Виноградов Пётр Иванович",
+   "position": "Бухгалтер",
+   "department": "Администрация",
+   "card_id": "C0042",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-203"
+  },
+  {
+   "full_name": "Козлов Алексей Михайлович",
+   "position": "Бухгалтер",
+   "department": "Администрация",
+   "card_id": "C0043",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-102"
+  },
+  {
+   "full_name": "Васильева Анна Алексеевна",
+   "position": "Экономист",
+   "department": "Администрация",
+   "card_id": "C0044",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "ADM-1-203"
+  },
+  {
+   "full_name": "Васильева Наталья Николаевна",
+   "position": "Начальник ОТК",
+   "department": "ОТК",
+   "card_id": "C0045",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "LAB-1-104"
+  },
+  {
+   "full_name": "Виноградов Павел Николаевич",
+   "position": "Инженер ОТК",
+   "department": "ОТК",
+   "card_id": "C0046",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "LAB-1-104"
+  },
+  {
+   "full_name": "Петрова Екатерина Ивановна",
+   "position": "Лаборант",
+   "department": "ОТК",
+   "card_id": "C0047",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "LAB-1-102"
+  },
+  {
+   "full_name": "Семёнова Юлия Алексеевна",
+   "position": "Инженер ОТК",
+   "department": "ОТК",
+   "card_id": "C0048",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "LAB-1-101"
+  },
+  {
+   "full_name": "Соколова Мария Петровна",
+   "position": "Лаборант",
+   "department": "ОТК",
+   "card_id": "C0049",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "LAB-1-201"
+  },
+  {
+   "full_name": "Богданова Ольга Ивановна",
+   "position": "Лаборант",
+   "department": "ОТК",
+   "card_id": "C0050",
+   "access_group": "office",
+   "shift": "office",
+   "workplace_room": "LAB-1-104"
+  },
+  {
+   "full_name": "Богданова Екатерина Андреевна",
+   "position": "Начальник ИТ-отдела",
+   "department": "ИТ",
+   "card_id": "C0051",
+   "access_group": "it",
+   "shift": "office",
+   "workplace_room": "ADM-1-205"
+  },
+  {
+   "full_name": "Волков Сергей Дмитриевич",
+   "position": "Инженер-программист",
+   "department": "ИТ",
+   "card_id": "C0052",
+   "access_group": "it",
+   "shift": "office",
+   "workplace_room": "ADM-1-105"
+  },
+  {
+   "full_name": "Морозов Николай Андреевич",
+   "position": "Инженер-программист",
+   "department": "ИТ",
+   "card_id": "C0053",
+   "access_group": "it",
+   "shift": "office",
+   "workplace_room": "ADM-1-104"
+  },
+  {
+   "full_name": "Воробьёва Екатерина Петровна",
+   "position": "Начальник охраны",
+   "department": "Охрана",
+   "card_id": "C0054",
+   "access_group": "security",
+   "shift": "day",
+   "workplace_room": "CP-1-101"
+  },
+  {
+   "full_name": "Попов Андрей Петрович",
+   "position": "Охранник",
+   "department": "Охрана",
+   "card_id": "C0055",
+   "access_group": "security",
+   "shift": "night",
+   "workplace_room": "CP-1-101"
+  },
+  {
+   "full_name": "Павлова Юлия Дмитриевна",
+   "position": "Охранник",
+   "department": "Охрана",
+   "card_id": "C0056",
+   "access_group": "security",
+   "shift": "day",
+   "workplace_room": "CP-1-102"
+  },
+  {
+   "full_name": "Кузнецов Алексей Дмитриевич",
+   "position": "Охранник",
+   "department": "Охрана",
+   "card_id": "C0057",
+   "access_group": "security",
+   "shift": "night",
+   "workplace_room": "CP-1-102"
+  },
+  {
+   "full_name": "Попов Дмитрий Дмитриевич",
+   "position": "Охранник",
+   "department": "Охрана",
+   "card_id": "C0058",
+   "access_group": "security",
+   "shift": "day",
+   "workplace_room": "CP-1-101"
+  },
+  {
+   "full_name": "Волкова Ольга Дмитриевна",
+   "position": "Механик",
+   "department": "Транспорт",
+   "card_id": "C0059",
+   "access_group": "transport",
+   "shift": "day",
+   "workplace_room": "GAR-1-103"
+  },
+  {
+   "full_name": "Петров Пётр Михайлович",
+   "position": "Водитель",
+   "department": "Транспорт",
+   "card_id": "C0060",
+   "access_group": "transport",
+   "shift": "day",
+   "workplace_room": "GAR-1-102"
+  },
+  {
+   "full_name": "Попова Наталья Алексеевна",
+   "position": "Водитель",
+   "department": "Транспорт",
+   "card_id": "C0061",
+   "access_group": "transport",
+   "shift": "day",
+   "workplace_room": "GAR-1-101"
+  },
+  {
+   "full_name": "Виноградов Иван Петрович",
+   "position": "Водитель",
+   "department": "Транспорт",
+   "card_id": "C0062",
+   "access_group": "transport",
+   "shift": "day",
+   "workplace_room": "GAR-1-103"
+  },
+  {
+   "full_name": "Попов Олег Иванович",
+   "position": "Генеральный директор",
+   "department": "Руководство",
+   "card_id": "C0063",
+   "access_group": "management",
+   "shift": "office",
+   "workplace_room": "ADM-1-301"
+  },
+  {
+   "full_name": "Зайцев Алексей Иванович",
+   "position": "Заместитель директора",
+   "department": "Руководство",
+   "card_id": "C0064",
+   "access_group": "management",
+   "shift": "office",
+   "workplace_room": "ADM-1-205"
+  }
+ ],
+ "vehicles": [
+  {
+   "code": "TR-01",
+   "plate": "Н915АН 97",
+   "type": "truck",
+   "name": "КАМАЗ-65115",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-TRUCK"
+  },
+  {
+   "code": "TR-02",
+   "plate": "У355УВ 50",
+   "type": "truck",
+   "name": "ГАЗон NEXT",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-TRUCK"
+  },
+  {
+   "code": "TR-03",
+   "plate": "С995ОТ 97",
+   "type": "truck",
+   "name": "MAN TGS",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-TRUCK"
+  },
+  {
+   "code": "TR-04",
+   "plate": "К985ЕЕ 50",
+   "type": "truck",
+   "name": "КАМАЗ-65115",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-TRUCK"
+  },
+  {
+   "code": "TR-05",
+   "plate": "А283ХН 199",
+   "type": "truck",
+   "name": "ГАЗон NEXT",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-TRUCK"
+  },
+  {
+   "code": "TR-06",
+   "plate": "У984ХК 199",
+   "type": "truck",
+   "name": "MAN TGS",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-TRUCK"
+  },
+  {
+   "code": "FL-01",
+   "plate": "Е906ХВ 97",
+   "type": "forklift",
+   "name": "Погрузчик Toyota 8FBE",
+   "max_speed": 15,
+   "energy_type": "battery",
+   "home_zone": "Z-LOAD-WH-1"
+  },
+  {
+   "code": "FL-02",
+   "plate": "А979РК 199",
+   "type": "forklift",
+   "name": "Погрузчик Jungheinrich EFG",
+   "max_speed": 15,
+   "energy_type": "battery",
+   "home_zone": "Z-LOAD-WH-1"
+  },
+  {
+   "code": "FL-03",
+   "plate": "Р458МК 50",
+   "type": "forklift",
+   "name": "Погрузчик Toyota 8FBE",
+   "max_speed": 15,
+   "energy_type": "battery",
+   "home_zone": "Z-LOAD-WH-2"
+  },
+  {
+   "code": "FL-04",
+   "plate": "А775КО 50",
+   "type": "forklift",
+   "name": "Погрузчик Jungheinrich EFG",
+   "max_speed": 15,
+   "energy_type": "battery",
+   "home_zone": "Z-LOAD-WH-2"
+  },
+  {
+   "code": "FL-05",
+   "plate": "М985ВМ 97",
+   "type": "forklift",
+   "name": "Погрузчик Toyota 8FBE",
+   "max_speed": 15,
+   "energy_type": "battery",
+   "home_zone": "Z-LOAD-WH-3"
+  },
+  {
+   "code": "FL-06",
+   "plate": "У621ОУ 97",
+   "type": "forklift",
+   "name": "Погрузчик Jungheinrich EFG",
+   "max_speed": 15,
+   "energy_type": "battery",
+   "home_zone": "Z-LOAD-WH-3"
+  },
+  {
+   "code": "EC-01",
+   "plate": "А218МЕ 97",
+   "type": "electrocar",
+   "name": "Электрокар ЭК-2",
+   "max_speed": 25,
+   "energy_type": "battery",
+   "home_zone": null
+  },
+  {
+   "code": "EC-02",
+   "plate": "А211ТО 97",
+   "type": "electrocar",
+   "name": "Электрокар ЭК-2",
+   "max_speed": 25,
+   "energy_type": "battery",
+   "home_zone": null
+  },
+  {
+   "code": "EC-03",
+   "plate": "Х905НО 97",
+   "type": "electrocar",
+   "name": "Электрокар ЭК-2",
+   "max_speed": 25,
+   "energy_type": "battery",
+   "home_zone": null
+  },
+  {
+   "code": "EC-04",
+   "plate": "О690КМ 77",
+   "type": "electrocar",
+   "name": "Электрокар ЭК-2",
+   "max_speed": 25,
+   "energy_type": "battery",
+   "home_zone": null
+  },
+  {
+   "code": "CAR-01",
+   "plate": "Х546АС 77",
+   "type": "car",
+   "name": "Lada Largus",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-CAR"
+  },
+  {
+   "code": "CAR-02",
+   "plate": "Н541ВУ 50",
+   "type": "car",
+   "name": "Haval Jolion",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-CAR"
+  },
+  {
+   "code": "CAR-03",
+   "plate": "Т421УВ 97",
+   "type": "car",
+   "name": "Lada Largus",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-CAR"
+  },
+  {
+   "code": "CAR-04",
+   "plate": "С416УО 97",
+   "type": "car",
+   "name": "Haval Jolion",
+   "max_speed": 40,
+   "energy_type": "fuel",
+   "home_zone": "Z-PARK-CAR"
+  }
+ ],
+ "sensors": [
+  {
+   "code": "S-SM-001",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "CP-1",
+   "room": "CP-1-1C",
+   "x": 284.0,
+   "y": 37.0,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-002",
+   "type": "access_reader",
+   "name": "Турникет КПП",
+   "building": "CP-1",
+   "room": null,
+   "x": 279.0,
+   "y": 37.0,
+   "floor": 1,
+   "config": {
+    "role": "turnstile"
+   }
+  },
+  {
+   "code": "S-AR-003",
+   "type": "access_reader",
+   "name": "Вход · CP-1",
+   "building": "CP-1",
+   "room": null,
+   "x": 285.0,
+   "y": 37.0,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-004",
+   "type": "energy_meter",
+   "name": "Электросчётчик · CP-1",
+   "building": "CP-1",
+   "room": "CP-1-1C",
+   "x": 275.0,
+   "y": 37.0,
+   "floor": 1,
+   "config": {
+    "base_kw": 5
+   }
+  },
+  {
+   "code": "S-AR-005",
+   "type": "access_reader",
+   "name": "Считыватель · Пост охраны",
+   "building": "CP-1",
+   "room": "CP-1-101",
+   "x": 282.0,
+   "y": 34.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-006",
+   "type": "climate",
+   "name": "Климат · Пост охраны",
+   "building": "CP-1",
+   "room": "CP-1-101",
+   "x": 284.0,
+   "y": 32.75,
+   "floor": 1,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-007",
+   "type": "access_reader",
+   "name": "Считыватель · Комната досмотра",
+   "building": "CP-1",
+   "room": "CP-1-102",
+   "x": 282.0,
+   "y": 40.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-008",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "ADM-1",
+   "room": "ADM-1-1C",
+   "x": 92.0,
+   "y": 275.0,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-009",
+   "type": "access_reader",
+   "name": "Вход · ADM-1",
+   "building": "ADM-1",
+   "room": null,
+   "x": 87.0,
+   "y": 275.0,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-010",
+   "type": "energy_meter",
+   "name": "Электросчётчик · ADM-1",
+   "building": "ADM-1",
+   "room": "ADM-1-1C",
+   "x": 58.5,
+   "y": 275.0,
+   "floor": 1,
+   "config": {
+    "base_kw": 30
+   }
+  },
+  {
+   "code": "S-AR-011",
+   "type": "access_reader",
+   "name": "Считыватель · Приёмная",
+   "building": "ADM-1",
+   "room": "ADM-1-101",
+   "x": 60.0,
+   "y": 271.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-012",
+   "type": "climate",
+   "name": "Климат · Приёмная",
+   "building": "ADM-1",
+   "room": "ADM-1-101",
+   "x": 62.0,
+   "y": 256.5,
+   "floor": 1,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-013",
+   "type": "access_reader",
+   "name": "Считыватель · Бухгалтерия",
+   "building": "ADM-1",
+   "room": "ADM-1-102",
+   "x": 90.0,
+   "y": 271.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-014",
+   "type": "access_reader",
+   "name": "Считыватель · Серверная",
+   "building": "ADM-1",
+   "room": "ADM-1-103",
+   "x": 120.0,
+   "y": 271.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-015",
+   "type": "climate",
+   "name": "Климат · Серверная",
+   "building": "ADM-1",
+   "room": "ADM-1-103",
+   "x": 122.0,
+   "y": 256.5,
+   "floor": 1,
+   "config": {
+    "min": 18,
+    "max": 27,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-016",
+   "type": "access_reader",
+   "name": "Считыватель · Отдел кадров",
+   "building": "ADM-1",
+   "room": "ADM-1-104",
+   "x": 60.0,
+   "y": 278.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-017",
+   "type": "access_reader",
+   "name": "Считыватель · Переговорная",
+   "building": "ADM-1",
+   "room": "ADM-1-105",
+   "x": 90.0,
+   "y": 278.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-018",
+   "type": "climate",
+   "name": "Климат · Переговорная",
+   "building": "ADM-1",
+   "room": "ADM-1-105",
+   "x": 92.0,
+   "y": 293.5,
+   "floor": 1,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-019",
+   "type": "access_reader",
+   "name": "Считыватель · Отдел логистики",
+   "building": "ADM-1",
+   "room": "ADM-1-106",
+   "x": 120.0,
+   "y": 278.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-020",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 2 этажа",
+   "building": "ADM-1",
+   "room": "ADM-1-2C",
+   "x": 92.0,
+   "y": 275.0,
+   "floor": 2,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-021",
+   "type": "access_reader",
+   "name": "Считыватель · Отдел продаж",
+   "building": "ADM-1",
+   "room": "ADM-1-201",
+   "x": 60.0,
+   "y": 271.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-022",
+   "type": "climate",
+   "name": "Климат · Отдел продаж",
+   "building": "ADM-1",
+   "room": "ADM-1-201",
+   "x": 62.0,
+   "y": 256.5,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-023",
+   "type": "access_reader",
+   "name": "Считыватель · Отдел закупок",
+   "building": "ADM-1",
+   "room": "ADM-1-202",
+   "x": 90.0,
+   "y": 271.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-024",
+   "type": "access_reader",
+   "name": "Считыватель · Плановый отдел",
+   "building": "ADM-1",
+   "room": "ADM-1-203",
+   "x": 120.0,
+   "y": 271.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-025",
+   "type": "climate",
+   "name": "Климат · Плановый отдел",
+   "building": "ADM-1",
+   "room": "ADM-1-203",
+   "x": 122.0,
+   "y": 256.5,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-026",
+   "type": "access_reader",
+   "name": "Считыватель · ИТ-отдел",
+   "building": "ADM-1",
+   "room": "ADM-1-204",
+   "x": 60.0,
+   "y": 278.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-027",
+   "type": "access_reader",
+   "name": "Считыватель · Юридический отдел",
+   "building": "ADM-1",
+   "room": "ADM-1-205",
+   "x": 90.0,
+   "y": 278.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-028",
+   "type": "climate",
+   "name": "Климат · Юридический отдел",
+   "building": "ADM-1",
+   "room": "ADM-1-205",
+   "x": 92.0,
+   "y": 293.5,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-029",
+   "type": "access_reader",
+   "name": "Считыватель · Переговорная 2",
+   "building": "ADM-1",
+   "room": "ADM-1-206",
+   "x": 120.0,
+   "y": 278.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-030",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 3 этажа",
+   "building": "ADM-1",
+   "room": "ADM-1-3C",
+   "x": 92.0,
+   "y": 275.0,
+   "floor": 3,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-031",
+   "type": "access_reader",
+   "name": "Считыватель · Кабинет директора",
+   "building": "ADM-1",
+   "room": "ADM-1-301",
+   "x": 67.5,
+   "y": 271.5,
+   "floor": 3,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-032",
+   "type": "climate",
+   "name": "Климат · Кабинет директора",
+   "building": "ADM-1",
+   "room": "ADM-1-301",
+   "x": 69.5,
+   "y": 256.5,
+   "floor": 3,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-033",
+   "type": "access_reader",
+   "name": "Считыватель · Приёмная директора",
+   "building": "ADM-1",
+   "room": "ADM-1-302",
+   "x": 112.5,
+   "y": 271.5,
+   "floor": 3,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-034",
+   "type": "access_reader",
+   "name": "Считыватель · Зал совещаний",
+   "building": "ADM-1",
+   "room": "ADM-1-303",
+   "x": 67.5,
+   "y": 278.5,
+   "floor": 3,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-035",
+   "type": "climate",
+   "name": "Климат · Зал совещаний",
+   "building": "ADM-1",
+   "room": "ADM-1-303",
+   "x": 69.5,
+   "y": 293.5,
+   "floor": 3,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-036",
+   "type": "access_reader",
+   "name": "Считыватель · Финансовый отдел",
+   "building": "ADM-1",
+   "room": "ADM-1-304",
+   "x": 112.5,
+   "y": 278.5,
+   "floor": 3,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-037",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "LAB-1",
+   "room": "LAB-1-1C",
+   "x": 167.5,
+   "y": 267.0,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-038",
+   "type": "access_reader",
+   "name": "Вход · LAB-1",
+   "building": "LAB-1",
+   "room": null,
+   "x": 167.5,
+   "y": 262.0,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-039",
+   "type": "energy_meter",
+   "name": "Электросчётчик · LAB-1",
+   "building": "LAB-1",
+   "room": "LAB-1-1C",
+   "x": 167.5,
+   "y": 240.5,
+   "floor": 1,
+   "config": {
+    "base_kw": 30
+   }
+  },
+  {
+   "code": "S-AR-040",
+   "type": "access_reader",
+   "name": "Считыватель · Лаборатория ОТК",
+   "building": "LAB-1",
+   "room": "LAB-1-101",
+   "x": 164.5,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-041",
+   "type": "climate",
+   "name": "Климат · Лаборатория ОТК",
+   "building": "LAB-1",
+   "room": "LAB-1-101",
+   "x": 160.0,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-042",
+   "type": "access_reader",
+   "name": "Считыватель · Химическая лаборатория",
+   "building": "LAB-1",
+   "room": "LAB-1-102",
+   "x": 164.5,
+   "y": 282.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-043",
+   "type": "access_reader",
+   "name": "Считыватель · Испытательная",
+   "building": "LAB-1",
+   "room": "LAB-1-103",
+   "x": 170.5,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-044",
+   "type": "climate",
+   "name": "Климат · Испытательная",
+   "building": "LAB-1",
+   "room": "LAB-1-103",
+   "x": 179.0,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-045",
+   "type": "access_reader",
+   "name": "Считыватель · Склад образцов",
+   "building": "LAB-1",
+   "room": "LAB-1-104",
+   "x": 170.5,
+   "y": 282.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-046",
+   "type": "storage_fill",
+   "name": "Заполненность · Склад образцов",
+   "building": "LAB-1",
+   "room": "LAB-1-104",
+   "x": 175.0,
+   "y": 282.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-047",
+   "type": "climate",
+   "name": "Климат · Склад образцов",
+   "building": "LAB-1",
+   "room": "LAB-1-104",
+   "x": 179.0,
+   "y": 282.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-SM-048",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 2 этажа",
+   "building": "LAB-1",
+   "room": "LAB-1-2C",
+   "x": 167.5,
+   "y": 267.0,
+   "floor": 2,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-049",
+   "type": "access_reader",
+   "name": "Считыватель · Метрология",
+   "building": "LAB-1",
+   "room": "LAB-1-201",
+   "x": 164.5,
+   "y": 247.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-050",
+   "type": "climate",
+   "name": "Климат · Метрология",
+   "building": "LAB-1",
+   "room": "LAB-1-201",
+   "x": 160.0,
+   "y": 247.5,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-051",
+   "type": "access_reader",
+   "name": "Считыватель · Кабинет начальника ОТК",
+   "building": "LAB-1",
+   "room": "LAB-1-202",
+   "x": 164.5,
+   "y": 282.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-052",
+   "type": "access_reader",
+   "name": "Считыватель · Архив",
+   "building": "LAB-1",
+   "room": "LAB-1-203",
+   "x": 170.5,
+   "y": 265.0,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-053",
+   "type": "climate",
+   "name": "Климат · Архив",
+   "building": "LAB-1",
+   "room": "LAB-1-203",
+   "x": 179.0,
+   "y": 265.0,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-SM-054",
+   "type": "smoke",
+   "name": "Дымовой датчик · Проезд",
+   "building": "WH-1",
+   "room": "WH-1-1C",
+   "x": 112.0,
+   "y": 115.0,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-055",
+   "type": "access_reader",
+   "name": "Вход · WH-1",
+   "building": "WH-1",
+   "room": null,
+   "x": 107.0,
+   "y": 115.0,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-056",
+   "type": "energy_meter",
+   "name": "Электросчётчик · WH-1",
+   "building": "WH-1",
+   "room": "WH-1-1C",
+   "x": 68.0,
+   "y": 115.0,
+   "floor": 1,
+   "config": {
+    "base_kw": 40
+   }
+  },
+  {
+   "code": "S-AR-057",
+   "type": "access_reader",
+   "name": "Считыватель · Док 1",
+   "building": "WH-1",
+   "room": "WH-1-D1",
+   "x": 70.0,
+   "y": 109.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-058",
+   "type": "dock_gate",
+   "name": "Ворота · WH-1 Док 1",
+   "building": "WH-1",
+   "room": "WH-1-D1",
+   "x": 70.0,
+   "y": 81.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-AR-059",
+   "type": "access_reader",
+   "name": "Считыватель · Док 2",
+   "building": "WH-1",
+   "room": "WH-1-D2",
+   "x": 110.0,
+   "y": 109.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-060",
+   "type": "dock_gate",
+   "name": "Ворота · WH-1 Док 2",
+   "building": "WH-1",
+   "room": "WH-1-D2",
+   "x": 110.0,
+   "y": 81.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-AR-061",
+   "type": "access_reader",
+   "name": "Считыватель · Док 3",
+   "building": "WH-1",
+   "room": "WH-1-D3",
+   "x": 150.0,
+   "y": 109.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-062",
+   "type": "dock_gate",
+   "name": "Ворота · WH-1 Док 3",
+   "building": "WH-1",
+   "room": "WH-1-D3",
+   "x": 150.0,
+   "y": 81.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-AR-063",
+   "type": "access_reader",
+   "name": "Считыватель · Зона хранения A",
+   "building": "WH-1",
+   "room": "WH-1-104",
+   "x": 70.0,
+   "y": 120.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-064",
+   "type": "storage_fill",
+   "name": "Заполненность · Зона хранения A",
+   "building": "WH-1",
+   "room": "WH-1-104",
+   "x": 68.0,
+   "y": 134.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-065",
+   "type": "climate",
+   "name": "Климат · Зона хранения A",
+   "building": "WH-1",
+   "room": "WH-1-104",
+   "x": 72.0,
+   "y": 134.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-AR-066",
+   "type": "access_reader",
+   "name": "Считыватель · Зона хранения B",
+   "building": "WH-1",
+   "room": "WH-1-105",
+   "x": 110.0,
+   "y": 120.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-067",
+   "type": "storage_fill",
+   "name": "Заполненность · Зона хранения B",
+   "building": "WH-1",
+   "room": "WH-1-105",
+   "x": 108.0,
+   "y": 134.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-068",
+   "type": "climate",
+   "name": "Климат · Зона хранения B",
+   "building": "WH-1",
+   "room": "WH-1-105",
+   "x": 112.0,
+   "y": 134.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-AR-069",
+   "type": "access_reader",
+   "name": "Считыватель · Зона хранения C",
+   "building": "WH-1",
+   "room": "WH-1-106",
+   "x": 150.0,
+   "y": 120.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-070",
+   "type": "storage_fill",
+   "name": "Заполненность · Зона хранения C",
+   "building": "WH-1",
+   "room": "WH-1-106",
+   "x": 148.0,
+   "y": 134.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-071",
+   "type": "climate",
+   "name": "Климат · Зона хранения C",
+   "building": "WH-1",
+   "room": "WH-1-106",
+   "x": 152.0,
+   "y": 134.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-SM-072",
+   "type": "smoke",
+   "name": "Дымовой датчик · Проезд",
+   "building": "WH-2",
+   "room": "WH-2-1C",
+   "x": 302.0,
+   "y": 135.0,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-073",
+   "type": "access_reader",
+   "name": "Вход · WH-2",
+   "building": "WH-2",
+   "room": null,
+   "x": 297.0,
+   "y": 135.0,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-074",
+   "type": "energy_meter",
+   "name": "Электросчётчик · WH-2",
+   "building": "WH-2",
+   "room": "WH-2-1C",
+   "x": 247.5,
+   "y": 135.0,
+   "floor": 1,
+   "config": {
+    "base_kw": 40
+   }
+  },
+  {
+   "code": "S-AR-075",
+   "type": "access_reader",
+   "name": "Считыватель · Зона хранения A",
+   "building": "WH-2",
+   "room": "WH-2-101",
+   "x": 250.0,
+   "y": 129.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-076",
+   "type": "storage_fill",
+   "name": "Заполненность · Зона хранения A",
+   "building": "WH-2",
+   "room": "WH-2-101",
+   "x": 248.0,
+   "y": 115.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-077",
+   "type": "climate",
+   "name": "Климат · Зона хранения A",
+   "building": "WH-2",
+   "room": "WH-2-101",
+   "x": 252.0,
+   "y": 115.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-AR-078",
+   "type": "access_reader",
+   "name": "Считыватель · Зона хранения B",
+   "building": "WH-2",
+   "room": "WH-2-102",
+   "x": 300.0,
+   "y": 129.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-079",
+   "type": "storage_fill",
+   "name": "Заполненность · Зона хранения B",
+   "building": "WH-2",
+   "room": "WH-2-102",
+   "x": 298.0,
+   "y": 115.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-080",
+   "type": "climate",
+   "name": "Климат · Зона хранения B",
+   "building": "WH-2",
+   "room": "WH-2-102",
+   "x": 302.0,
+   "y": 115.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-AR-081",
+   "type": "access_reader",
+   "name": "Считыватель · Зона хранения C",
+   "building": "WH-2",
+   "room": "WH-2-103",
+   "x": 350.0,
+   "y": 129.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-082",
+   "type": "storage_fill",
+   "name": "Заполненность · Зона хранения C",
+   "building": "WH-2",
+   "room": "WH-2-103",
+   "x": 348.0,
+   "y": 115.5,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-083",
+   "type": "climate",
+   "name": "Климат · Зона хранения C",
+   "building": "WH-2",
+   "room": "WH-2-103",
+   "x": 352.0,
+   "y": 115.5,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-AR-084",
+   "type": "access_reader",
+   "name": "Считыватель · Док 1",
+   "building": "WH-2",
+   "room": "WH-2-D1",
+   "x": 250.0,
+   "y": 140.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-085",
+   "type": "dock_gate",
+   "name": "Ворота · WH-2 Док 1",
+   "building": "WH-2",
+   "room": "WH-2-D1",
+   "x": 250.0,
+   "y": 169.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-AR-086",
+   "type": "access_reader",
+   "name": "Считыватель · Док 2",
+   "building": "WH-2",
+   "room": "WH-2-D2",
+   "x": 300.0,
+   "y": 140.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-087",
+   "type": "dock_gate",
+   "name": "Ворота · WH-2 Док 2",
+   "building": "WH-2",
+   "room": "WH-2-D2",
+   "x": 300.0,
+   "y": 169.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-AR-088",
+   "type": "access_reader",
+   "name": "Считыватель · Док 3",
+   "building": "WH-2",
+   "room": "WH-2-D3",
+   "x": 350.0,
+   "y": 140.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-089",
+   "type": "dock_gate",
+   "name": "Ворота · WH-2 Док 3",
+   "building": "WH-2",
+   "room": "WH-2-D3",
+   "x": 350.0,
+   "y": 169.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-SM-090",
+   "type": "smoke",
+   "name": "Дымовой датчик · Проезд",
+   "building": "WH-3",
+   "room": "WH-3-1C",
+   "x": 492.0,
+   "y": 132.5,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-091",
+   "type": "access_reader",
+   "name": "Вход · WH-3",
+   "building": "WH-3",
+   "room": null,
+   "x": 487.0,
+   "y": 132.5,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-092",
+   "type": "energy_meter",
+   "name": "Электросчётчик · WH-3",
+   "building": "WH-3",
+   "room": "WH-3-1C",
+   "x": 444.5,
+   "y": 132.5,
+   "floor": 1,
+   "config": {
+    "base_kw": 40
+   }
+  },
+  {
+   "code": "S-AR-093",
+   "type": "access_reader",
+   "name": "Считыватель · Камера 1",
+   "building": "WH-3",
+   "room": "WH-3-101",
+   "x": 446.67,
+   "y": 127.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-094",
+   "type": "storage_fill",
+   "name": "Заполненность · Камера 1",
+   "building": "WH-3",
+   "room": "WH-3-101",
+   "x": 444.67,
+   "y": 114.25,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-095",
+   "type": "climate",
+   "name": "Климат · Камера 1",
+   "building": "WH-3",
+   "room": "WH-3-101",
+   "x": 448.67,
+   "y": 114.25,
+   "floor": 1,
+   "config": {
+    "min": -25,
+    "max": -18,
+    "base": -21,
+    "hum_min": 70,
+    "hum_max": 95
+   }
+  },
+  {
+   "code": "S-AR-096",
+   "type": "access_reader",
+   "name": "Считыватель · Камера 2",
+   "building": "WH-3",
+   "room": "WH-3-102",
+   "x": 490.0,
+   "y": 127.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-097",
+   "type": "storage_fill",
+   "name": "Заполненность · Камера 2",
+   "building": "WH-3",
+   "room": "WH-3-102",
+   "x": 488.0,
+   "y": 114.25,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-098",
+   "type": "climate",
+   "name": "Климат · Камера 2",
+   "building": "WH-3",
+   "room": "WH-3-102",
+   "x": 492.0,
+   "y": 114.25,
+   "floor": 1,
+   "config": {
+    "min": -25,
+    "max": -18,
+    "base": -21,
+    "hum_min": 70,
+    "hum_max": 95
+   }
+  },
+  {
+   "code": "S-AR-099",
+   "type": "access_reader",
+   "name": "Считыватель · Камера 3",
+   "building": "WH-3",
+   "room": "WH-3-103",
+   "x": 533.33,
+   "y": 127.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-100",
+   "type": "storage_fill",
+   "name": "Заполненность · Камера 3",
+   "building": "WH-3",
+   "room": "WH-3-103",
+   "x": 531.33,
+   "y": 114.25,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-101",
+   "type": "climate",
+   "name": "Климат · Камера 3",
+   "building": "WH-3",
+   "room": "WH-3-103",
+   "x": 535.33,
+   "y": 114.25,
+   "floor": 1,
+   "config": {
+    "min": -25,
+    "max": -18,
+    "base": -21,
+    "hum_min": 70,
+    "hum_max": 95
+   }
+  },
+  {
+   "code": "S-AR-102",
+   "type": "access_reader",
+   "name": "Считыватель · Док 1",
+   "building": "WH-3",
+   "room": "WH-3-D1",
+   "x": 457.5,
+   "y": 138.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-103",
+   "type": "dock_gate",
+   "name": "Ворота · WH-3 Док 1",
+   "building": "WH-3",
+   "room": "WH-3-D1",
+   "x": 457.5,
+   "y": 164.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-AR-104",
+   "type": "access_reader",
+   "name": "Считыватель · Док 2",
+   "building": "WH-3",
+   "room": "WH-3-D2",
+   "x": 522.5,
+   "y": 138.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-DG-105",
+   "type": "dock_gate",
+   "name": "Ворота · WH-3 Док 2",
+   "building": "WH-3",
+   "room": "WH-3-D2",
+   "x": 522.5,
+   "y": 164.0,
+   "floor": 1,
+   "config": {}
+  },
+  {
+   "code": "S-SM-106",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "PR-1",
+   "room": "PR-1-1C",
+   "x": 302.0,
+   "y": 257.0,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-107",
+   "type": "access_reader",
+   "name": "Вход · PR-1",
+   "building": "PR-1",
+   "room": null,
+   "x": 297.0,
+   "y": 257.0,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-108",
+   "type": "energy_meter",
+   "name": "Электросчётчик · PR-1",
+   "building": "PR-1",
+   "room": "PR-1-1C",
+   "x": 247.5,
+   "y": 257.0,
+   "floor": 1,
+   "config": {
+    "base_kw": 180
+   }
+  },
+  {
+   "code": "S-AR-109",
+   "type": "access_reader",
+   "name": "Считыватель · Участок сборки",
+   "building": "PR-1",
+   "room": "PR-1-101",
+   "x": 250.0,
+   "y": 252.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-110",
+   "type": "access_reader",
+   "name": "Считыватель · Участок сварки",
+   "building": "PR-1",
+   "room": "PR-1-102",
+   "x": 300.0,
+   "y": 252.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-111",
+   "type": "access_reader",
+   "name": "Считыватель · Склад комплектующих",
+   "building": "PR-1",
+   "room": "PR-1-103",
+   "x": 350.0,
+   "y": 252.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-112",
+   "type": "storage_fill",
+   "name": "Заполненность · Склад комплектующих",
+   "building": "PR-1",
+   "room": "PR-1-103",
+   "x": 348.0,
+   "y": 238.0,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-113",
+   "type": "climate",
+   "name": "Климат · Склад комплектующих",
+   "building": "PR-1",
+   "room": "PR-1-103",
+   "x": 352.0,
+   "y": 238.0,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-AR-114",
+   "type": "access_reader",
+   "name": "Считыватель · Механический участок",
+   "building": "PR-1",
+   "room": "PR-1-104",
+   "x": 262.5,
+   "y": 261.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-115",
+   "type": "access_reader",
+   "name": "Считыватель · Покрасочный участок",
+   "building": "PR-1",
+   "room": "PR-1-105",
+   "x": 337.5,
+   "y": 261.5,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-116",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 2 этажа",
+   "building": "PR-1",
+   "room": "PR-1-2C",
+   "x": 302.0,
+   "y": 257.0,
+   "floor": 2,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-117",
+   "type": "access_reader",
+   "name": "Считыватель · Мастерская",
+   "building": "PR-1",
+   "room": "PR-1-201",
+   "x": 262.5,
+   "y": 252.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-118",
+   "type": "climate",
+   "name": "Климат · Мастерская",
+   "building": "PR-1",
+   "room": "PR-1-201",
+   "x": 264.5,
+   "y": 238.0,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-119",
+   "type": "access_reader",
+   "name": "Считыватель · Кабинет мастера",
+   "building": "PR-1",
+   "room": "PR-1-202",
+   "x": 337.5,
+   "y": 252.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-120",
+   "type": "access_reader",
+   "name": "Считыватель · Участок контроля",
+   "building": "PR-1",
+   "room": "PR-1-203",
+   "x": 262.5,
+   "y": 261.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-121",
+   "type": "access_reader",
+   "name": "Считыватель · Бытовка",
+   "building": "PR-1",
+   "room": "PR-1-204",
+   "x": 337.5,
+   "y": 261.5,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-122",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "PR-2",
+   "room": "PR-2-1C",
+   "x": 302.0,
+   "y": 336.5,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-123",
+   "type": "access_reader",
+   "name": "Вход · PR-2",
+   "building": "PR-2",
+   "room": null,
+   "x": 297.0,
+   "y": 336.5,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-124",
+   "type": "energy_meter",
+   "name": "Электросчётчик · PR-2",
+   "building": "PR-2",
+   "room": "PR-2-1C",
+   "x": 247.5,
+   "y": 336.5,
+   "floor": 1,
+   "config": {
+    "base_kw": 180
+   }
+  },
+  {
+   "code": "S-AR-125",
+   "type": "access_reader",
+   "name": "Считыватель · Линия упаковки",
+   "building": "PR-2",
+   "room": "PR-2-101",
+   "x": 262.5,
+   "y": 332.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-126",
+   "type": "access_reader",
+   "name": "Считыватель · Линия розлива",
+   "building": "PR-2",
+   "room": "PR-2-102",
+   "x": 337.5,
+   "y": 332.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-127",
+   "type": "access_reader",
+   "name": "Считыватель · Участок фасовки",
+   "building": "PR-2",
+   "room": "PR-2-103",
+   "x": 262.5,
+   "y": 341.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-128",
+   "type": "access_reader",
+   "name": "Считыватель · Склад тары",
+   "building": "PR-2",
+   "room": "PR-2-104",
+   "x": 337.5,
+   "y": 341.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-129",
+   "type": "storage_fill",
+   "name": "Заполненность · Склад тары",
+   "building": "PR-2",
+   "room": "PR-2-104",
+   "x": 335.5,
+   "y": 352.25,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-130",
+   "type": "climate",
+   "name": "Климат · Склад тары",
+   "building": "PR-2",
+   "room": "PR-2-104",
+   "x": 339.5,
+   "y": 352.25,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-SM-131",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 2 этажа",
+   "building": "PR-2",
+   "room": "PR-2-2C",
+   "x": 302.0,
+   "y": 336.5,
+   "floor": 2,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-132",
+   "type": "access_reader",
+   "name": "Считыватель · Технологи",
+   "building": "PR-2",
+   "room": "PR-2-201",
+   "x": 262.5,
+   "y": 332.0,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-133",
+   "type": "climate",
+   "name": "Климат · Технологи",
+   "building": "PR-2",
+   "room": "PR-2-201",
+   "x": 264.5,
+   "y": 320.75,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-AR-134",
+   "type": "access_reader",
+   "name": "Считыватель · Ремонтный участок",
+   "building": "PR-2",
+   "room": "PR-2-202",
+   "x": 337.5,
+   "y": 332.0,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-135",
+   "type": "access_reader",
+   "name": "Считыватель · Бытовка",
+   "building": "PR-2",
+   "room": "PR-2-203",
+   "x": 300.0,
+   "y": 341.0,
+   "floor": 2,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-CL-136",
+   "type": "climate",
+   "name": "Климат · Бытовка",
+   "building": "PR-2",
+   "room": "PR-2-203",
+   "x": 302.0,
+   "y": 352.25,
+   "floor": 2,
+   "config": {
+    "min": 18,
+    "max": 26,
+    "base": 22,
+    "hum_min": 30,
+    "hum_max": 60
+   }
+  },
+  {
+   "code": "S-SM-137",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "UT-1",
+   "room": "UT-1-1C",
+   "x": 457.0,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-138",
+   "type": "access_reader",
+   "name": "Вход · UT-1",
+   "building": "UT-1",
+   "room": null,
+   "x": 452.0,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-139",
+   "type": "energy_meter",
+   "name": "Электросчётчик · UT-1",
+   "building": "UT-1",
+   "room": "UT-1-1C",
+   "x": 437.5,
+   "y": 247.5,
+   "floor": 1,
+   "config": {
+    "base_kw": 120
+   }
+  },
+  {
+   "code": "S-AR-140",
+   "type": "access_reader",
+   "name": "Считыватель · Котельная",
+   "building": "UT-1",
+   "room": "UT-1-101",
+   "x": 455.0,
+   "y": 244.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-141",
+   "type": "access_reader",
+   "name": "Считыватель · Электрощитовая",
+   "building": "UT-1",
+   "room": "UT-1-102",
+   "x": 455.0,
+   "y": 251.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SM-142",
+   "type": "smoke",
+   "name": "Дымовой датчик · Коридор 1 этажа",
+   "building": "GAR-1",
+   "room": "GAR-1-1C",
+   "x": 534.5,
+   "y": 252.5,
+   "floor": 1,
+   "config": {
+    "threshold": 0.3
+   }
+  },
+  {
+   "code": "S-AR-143",
+   "type": "access_reader",
+   "name": "Вход · GAR-1",
+   "building": "GAR-1",
+   "room": null,
+   "x": 529.5,
+   "y": 252.5,
+   "floor": 1,
+   "config": {
+    "role": "building_entrance"
+   }
+  },
+  {
+   "code": "S-EM-144",
+   "type": "energy_meter",
+   "name": "Электросчётчик · GAR-1",
+   "building": "GAR-1",
+   "room": "GAR-1-1C",
+   "x": 509.75,
+   "y": 252.5,
+   "floor": 1,
+   "config": {
+    "base_kw": 120
+   }
+  },
+  {
+   "code": "S-AR-145",
+   "type": "access_reader",
+   "name": "Считыватель · Ремонтный бокс",
+   "building": "GAR-1",
+   "room": "GAR-1-101",
+   "x": 516.25,
+   "y": 248.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-146",
+   "type": "access_reader",
+   "name": "Считыватель · Зарядная станция",
+   "building": "GAR-1",
+   "room": "GAR-1-102",
+   "x": 548.75,
+   "y": 248.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-AR-147",
+   "type": "access_reader",
+   "name": "Считыватель · Склад запчастей",
+   "building": "GAR-1",
+   "room": "GAR-1-103",
+   "x": 532.5,
+   "y": 257.0,
+   "floor": 1,
+   "config": {
+    "role": "room"
+   }
+  },
+  {
+   "code": "S-SF-148",
+   "type": "storage_fill",
+   "name": "Заполненность · Склад запчастей",
+   "building": "GAR-1",
+   "room": "GAR-1-103",
+   "x": 530.5,
+   "y": 267.75,
+   "floor": 1,
+   "config": {
+    "max_percent": 95
+   }
+  },
+  {
+   "code": "S-CL-149",
+   "type": "climate",
+   "name": "Климат · Склад запчастей",
+   "building": "GAR-1",
+   "room": "GAR-1-103",
+   "x": 534.5,
+   "y": 267.75,
+   "floor": 1,
+   "config": {
+    "min": 5,
+    "max": 30,
+    "base": 16,
+    "hum_min": 30,
+    "hum_max": 70
+   }
+  },
+  {
+   "code": "S-LPR-150",
+   "type": "lpr_camera",
+   "name": "Камера КПП · въезд",
+   "building": "CP-1",
+   "room": null,
+   "x": 296.0,
+   "y": 26.0,
+   "floor": 0,
+   "config": {
+    "direction": "in"
+   }
+  },
+  {
+   "code": "S-LPR-151",
+   "type": "lpr_camera",
+   "name": "Камера КПП · выезд",
+   "building": "CP-1",
+   "room": null,
+   "x": 304.0,
+   "y": 26.0,
+   "floor": 0,
+   "config": {
+    "direction": "out"
+   }
+  }
+ ]
+}

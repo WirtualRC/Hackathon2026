@@ -7,6 +7,8 @@ import {
   type Icon,
 } from '@tabler/icons-react';
 import { Link, useLocation } from 'react-router';
+import { canOpen } from '../app/roles';
+import { useAuthStore } from '../store/auth';
 
 interface NavItem {
   to: string;
@@ -27,9 +29,12 @@ function isActive(to: string, pathname: string): boolean {
 
 export function NavMenu() {
   const { pathname } = useLocation();
+  const role = useAuthStore((s) => s.user?.role);
+  // Hiding is UX only: the routes and the backend check roles too.
+  const items = NAV_ITEMS.filter((item) => canOpen(item.to, role));
   return (
     <Group gap={4} wrap="nowrap">
-      {NAV_ITEMS.map(({ to, label, icon: ItemIcon }) => (
+      {items.map(({ to, label, icon: ItemIcon }) => (
         <Button
           key={to}
           component={Link}
