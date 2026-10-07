@@ -6,10 +6,10 @@ import { Scene } from '../scene/Scene';
 import { useUiStore } from '../store/ui';
 import { BottomBar } from '../widgets/BottomBar';
 import { FloorSwitcher } from '../widgets/FloorSwitcher';
+import { IncidentFeed } from '../widgets/IncidentFeed';
 import { KpiPanel } from '../widgets/KpiPanel';
 import { LayerToggles } from '../widgets/LayerToggles';
 import { ObjectCard } from '../widgets/ObjectCard';
-import { OpenIncidentsPreview } from '../widgets/OpenIncidentsPreview';
 import { Timeline } from '../widgets/Timeline';
 import { TopBar } from '../widgets/TopBar';
 import { TourCaption } from '../widgets/TourCaption';
@@ -38,7 +38,7 @@ export function DispatcherPage() {
           <LayerToggles />
         </>
       }
-      right={<OpenIncidentsPreview />}
+      right={<IncidentFeed />}
       bottom={<BottomBar timeline={<Timeline />} />}
     />
   );

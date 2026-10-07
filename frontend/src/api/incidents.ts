@@ -55,6 +55,10 @@ export async function patchIncident(
   id: number,
   body: { status?: IncidentStatus; assignee_user_id?: number | null },
 ): Promise<IncidentDTO> {
+  if (import.meta.env.MODE === 'mock') {
+    const { getMockEngine } = await import('../mock/mockEngine');
+    return getMockEngine().patchIncident(id, body);
+  }
   const row = await unwrap(
     api.PATCH('/api/incidents/{incident_id}', { params: { path: { incident_id: id } }, body }),
   );
