@@ -131,3 +131,5 @@ def test_held_for_and_report() -> None:
     assert ctx.report("k", True) is True
     assert ctx.report("k", False) is True  # once, on recovery
     assert ctx.report("k", False) is False
+    ctx.assume_active(["restored"])  # an open incident from before a restart
+    assert ctx.is_active("restored") and ctx.report("restored", False) is True

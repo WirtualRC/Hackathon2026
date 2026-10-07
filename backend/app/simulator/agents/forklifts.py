@@ -108,6 +108,14 @@ class ForkliftAgent:
         self.floor = floor
         self.ctx.charging.pop(self.vehicle.id, None)
 
+    @property
+    def forced(self) -> bool:
+        return self.phase == Phase.FORCED
+
+    @property
+    def driving(self) -> bool:
+        return self.follower is not None
+
     def release(self) -> None:
         """Back to work inside the warehouse."""
         self.x, self.y = random_point_in(self.warehouse.footprint, self.rng, MARGIN)

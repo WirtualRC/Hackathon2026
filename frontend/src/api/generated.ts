@@ -306,6 +306,77 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/demo/scenarios': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Scenarios */
+    get: operations['list_scenarios_api_demo_scenarios_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/scenarios/{name}/run': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Run Scenario */
+    post: operations['run_scenario_api_demo_scenarios__name__run_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/stop': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Stop Scenarios
+     * @description Stop all scenarios and put the world back to normal.
+     */
+    post: operations['stop_scenarios_api_demo_stop_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/sim': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Set Sim Speed */
+    post: operations['set_sim_speed_api_demo_sim_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/buildings': {
     parameters: {
       query?: never;
@@ -1240,6 +1311,29 @@ export interface components {
       /** Access Level */
       access_level?: number | null;
     };
+    /** ScenarioInfo */
+    ScenarioInfo: {
+      /** Name */
+      name: string;
+      /** Title */
+      title: string;
+      /** Description */
+      description: string;
+      /** Running */
+      running: boolean;
+    };
+    /** ScenarioStarted */
+    ScenarioStarted: {
+      /** Name */
+      name: string;
+      /** Title */
+      title: string;
+    };
+    /** ScenariosStopped */
+    ScenariosStopped: {
+      /** Stopped */
+      stopped: string[];
+    };
     /** SceneDTO */
     SceneDTO: {
       site: components['schemas']['SiteDTO'];
@@ -1382,6 +1476,19 @@ export interface components {
      * @enum {string}
      */
     ShiftType: 'day' | 'night' | 'office';
+    /** SimSpeedIn */
+    SimSpeedIn: {
+      /**
+       * Speed
+       * @enum {integer}
+       */
+      speed: 1 | 5 | 10 | 30;
+    };
+    /** SimSpeedOut */
+    SimSpeedOut: {
+      /** Speed */
+      speed: number;
+    };
     /** SiteDTO */
     SiteDTO: {
       /** Name */
@@ -2232,6 +2339,110 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['IncidentOut'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_scenarios_api_demo_scenarios_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScenarioInfo'][];
+        };
+      };
+    };
+  };
+  run_scenario_api_demo_scenarios__name__run_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScenarioStarted'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  stop_scenarios_api_demo_stop_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScenariosStopped'];
+        };
+      };
+    };
+  };
+  set_sim_speed_api_demo_sim_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SimSpeedIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SimSpeedOut'];
         };
       };
       /** @description Validation Error */

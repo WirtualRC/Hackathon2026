@@ -132,7 +132,7 @@ Pydantic-схемы лежат в `backend/app/schemas/ws.py`, TS-типы в `f
 | Инциденты | `GET /incidents?status&type&severity&from&to&limit` (значения через запятую, новые сверху), `GET /incidents/{id}`, `PATCH /incidents/{id}` (статус, ответственный; недопустимый переход — 409), `POST /incidents/{id}/comments`. Роль `security` видит только инциденты безопасности (3.8) |
 | История | `GET /history/frames?from&to&step=1000` (≤ 15 мин) → `{initial: {sensors, presence, incidents}, frames: [TickMessage], events: [...]}` — проигрывается тем же кодом, что и live; `GET /history/events?from&to` |
 | Аналитика | `GET /analytics/summary`, `/analytics/vehicles`, `/analytics/storage`, `/analytics/occupancy`, `/analytics/energy`, `/analytics/incidents`, `/analytics/sensor/{id}?from&to&bucket=` |
-| Демо | `GET /demo/scenarios`, `POST /demo/scenarios/{name}/run`, `POST /demo/sim` (`{speed}`) — только `admin` |
+| Демо | `GET /demo/scenarios`, `POST /demo/scenarios/{name}/run`, `POST /demo/stop` (остановить сценарии и вернуть мир в норму), `POST /demo/sim` (`{speed}`: 1, 5, 10, 30) — только `admin` |
 
 TS-типы REST генерируются из OpenAPI: `npm run gen:api`.
 
@@ -288,13 +288,13 @@ tasks/                   # пошаговые задачи для ИИ-аген�
 - [ ] **M** Финальный `docker-compose.yml`: `db` + `backend` (миграции и seed при старте) + `frontend` (nginx). Проверить запуск с нуля на демо-ноутбуке.
 
 **B**
-- [ ] **M** `simulator/scenarios.py` и `POST /demo/scenarios/{name}/run`:
+- [x] **M** `simulator/scenarios.py` и `POST /demo/scenarios/{name}/run`:
   - `fire_warehouse` — рост дыма → `smoke_detected` → `fire`, люди эвакуируются из здания;
   - `night_intrusion` — проход по карте без прав в серверную;
   - `forklift_restricted_zone` — погрузчик въезжает в опасную зону и превышает скорость;
   - `cold_storage_failure` — температура в холодильном складе растёт;
   - `unknown_truck` — грузовик с неизвестным номером на КПП.
-- [ ] **M** Скрытая панель демо (горячая клавиша) на фронте: запуск сценариев, скорость симуляции.
+- [x] **M** Скрытая панель демо (горячая клавиша) на фронте: запуск сценариев, скорость симуляции.
 - [x] **M** Подобрать параметры: инцидентов должно быть заметно, но без спама (≈1 в минуту в фоне).
 - [ ] **C** ИИ: детекция аномалий (IsolationForest по активности СКУД и транспорта) или LLM-ассистент «где сейчас погрузчик №7?» с function calling поверх нашего API.
 

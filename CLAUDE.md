@@ -99,7 +99,7 @@ REST /api/* — справочники (CRUD), история, аналитик�
 - В `useFrame` не мутировать значения из `useMemo`/хуков (линтер React Compiler): материалы и объекты держать в `ref` или модульных константах.
 - Windows: имена файлов не должны различаться только регистром (`heatmap.ts` и `Heatmap.tsx` ломают сборку).
 - ECharts: модульная сборка `lib/echarts.ts`, компонент `widgets/EChart.tsx` (импорт `echarts-for-react/esm/core`).
-- Dev-параметры URL для проверки и скриншотов: `?speed=10` (мок), `?look=x,y,дистанция`, `?select=vehicle:3`, `?enter=2&floor=1`, `?replay=20`, `?hour=22`, `?tour=1`, `?track=3`, `?layers=heatmap,tracks`, `?stats=1`, `?fx=0`.
+- Dev-параметры URL для проверки и скриншотов: `?speed=10` (мок), `?look=x,y,дистанция`, `?select=vehicle:3`, `?enter=2&floor=1`, `?replay=20`, `?hour=22`, `?tour=1`, `?track=3`, `?layers=heatmap,tracks`, `?stats=1`, `?fx=0`, `?demo=1` (открыть демо-панель, она же `Ctrl+Shift+D` для admin).
 
 ### Общее
 - Идентификаторы, комментарии в коде и коммиты на английском. **Весь текст интерфейса на русском.**

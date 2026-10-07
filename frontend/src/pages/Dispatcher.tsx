@@ -5,6 +5,7 @@ import { DispatcherLayout } from '../layout/DispatcherLayout';
 import { Scene } from '../scene/Scene';
 import { useUiStore } from '../store/ui';
 import { BottomBar } from '../widgets/BottomBar';
+import { DemoPanel } from '../widgets/DemoPanel';
 import { FloorSwitcher } from '../widgets/FloorSwitcher';
 import { IncidentFeed } from '../widgets/IncidentFeed';
 import { KpiPanel } from '../widgets/KpiPanel';
@@ -36,6 +37,7 @@ export function DispatcherPage() {
           <FloorSwitcher />
           <TourCaption />
           <LayerToggles />
+          <DemoPanel />
         </>
       }
       right={<IncidentFeed />}

@@ -98,6 +98,11 @@ class TruckAgent(RoadVehicle):
         self.route_to(self.gate.id, self.cruise)
         self.phase = Phase.ARRIVING
 
+    def finish_loading(self) -> None:
+        """Leave the dock now (demo scenarios): the gate closes, the truck drives out."""
+        if self.phase == Phase.LOADING:
+            self.wait = 0.0
+
     def _drive_on_site(self, node_id: str) -> None:
         if self.speeding:
             fast = self.cruise * self.ctx.config.speeding_factor
@@ -222,6 +227,8 @@ class TripDispatcher:
         self.storage = storage
         self.queue = [self.rng.uniform(*span) for span in FIRST_TRIPS_S]
         self.next_in = self.queue.pop(0)
+        # Warehouses that get no trips for now (a demo scenario, e.g. a fire).
+        self.blocked: set[int] = set()
 
     def step(self, now: datetime, dt: float, emit: Emit) -> None:
         self.next_in -= dt
@@ -236,7 +243,7 @@ class TripDispatcher:
 
     def dispatch(self) -> Trip | None:
         free_trucks = [t for t in self.trucks if t.available]
-        free_docks = self.docks.free()
+        free_docks = [d for d in self.docks.free() if d.building_id not in self.blocked]
         if not free_trucks or not free_docks:
             return None
         warehouses = sorted({d.building_id for d in free_docks})

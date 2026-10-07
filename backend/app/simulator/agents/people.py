@@ -114,7 +114,7 @@ class PeopleAgent:
     def _walk(self, a: Point, b: SensorW) -> float:
         return math.dist(a, (b.x, b.y)) / self.ctx.config.walk_speed
 
-    def _exit(self, p: Person, room: RoomW) -> list[Pass]:
+    def exit_passes(self, p: Person, room: RoomW) -> list[Pass]:
         """From a room to the street."""
         passes: list[Pass] = []
         door = self._door(room)
@@ -153,7 +153,7 @@ class PeopleAgent:
                     if target_door is not None:
                         passes.append(Pass(p.rng.uniform(*DOOR_S), target_door, IN))
                     return passes
-                exit_ = self._exit(p, room)
+                exit_ = self.exit_passes(p, room)
                 entrance = world.entrance_reader(room.building_id)
                 start = (entrance.x, entrance.y) if entrance else p.pos
                 return exit_ + self._enter(p, target, start)
@@ -171,7 +171,7 @@ class PeopleAgent:
         start = p.pos
         room = self._room(p.location)
         if room is not None:
-            passes = self._exit(p, room)
+            passes = self.exit_passes(p, room)
             if passes:
                 start = (passes[-1].reader.x, passes[-1].reader.y)
         elif p.location == OFF_SITE:
@@ -227,6 +227,47 @@ class PeopleAgent:
         p.pos = (reader.x, reader.y)
         self.ctx.state.people[p.emp.id] = p.location
         return granted
+
+    # ------------------------------------------------------------ demo hooks (B-15)
+
+    def inside(self, building_id: int) -> list[Person]:
+        return [
+            p
+            for p in self.people.values()
+            if (room := self._room(p.location)) is not None and room.building_id == building_id
+        ]
+
+    def evacuate(self, building_id: int, now: datetime, within_s: float = 120.0) -> list[int]:
+        """Everyone inside leaves the building within about `within_s` seconds and waits
+        outside until `release()`. Returns the employee ids."""
+        ids = []
+        for p in self.inside(building_id):
+            room = self._room(p.location)
+            assert room is not None
+            p.queue.clear()
+            p.visit_until = None
+            p.held = True
+            self.plan(
+                p,
+                now + timedelta(seconds=p.rng.uniform(0, within_s / 2)),
+                self.exit_passes(p, room),
+            )
+            ids.append(p.emp.id)
+        return ids
+
+    def hold(self, employee_id: int) -> Person:
+        """Take a person out of their routine (a scenario moves them by hand)."""
+        p = self.people[employee_id]
+        p.queue.clear()
+        p.visit_until = None
+        p.held = True
+        return p
+
+    def release(self, employee_ids: list[int] | None = None) -> None:
+        """Back to the routine (to work, or home if the shift is over)."""
+        for p in self.people.values():
+            if employee_ids is None or p.emp.id in employee_ids:
+                p.held = False
 
     # ------------------------------------------------------------ step
 
@@ -326,7 +367,7 @@ class PeopleAgent:
         if not entrances:
             return
         entrance = p.rng.choice(entrances)
-        passes = self._exit(p, room)
+        passes = self.exit_passes(p, room)
         start = (passes[-1].reader.x, passes[-1].reader.y) if passes else p.pos
         # Denied at the door: the plan stops there, and the person goes back to work.
         self.plan(p, now, [*passes, Pass(self._walk(start, entrance), entrance, IN)])

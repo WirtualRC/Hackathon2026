@@ -4,6 +4,7 @@ Time comes only from message timestamps (sim time), never from a clock.
 """
 
 from collections import deque
+from collections.abc import Iterable
 
 from app.schemas.ws import SensorState, TickMessage, VehicleState
 from app.simulator.world import World
@@ -20,6 +21,11 @@ class RuleContext:
         self._since: dict[str, int] = {}
         # keys whose last finding was active (an inactive one goes out once on recovery)
         self._active: set[str] = set()
+
+    def assume_active(self, keys: Iterable[str]) -> None:
+        """After a restart: conditions of open incidents count as active, so their
+        recovery is still reported (`condition_active` goes false)."""
+        self._active.update(keys)
 
     def observe_tick(self, msg: TickMessage) -> None:
         """Called before the rules see the tick."""

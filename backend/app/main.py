@@ -6,14 +6,15 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, Depends, FastAPI
 
-from app.api import analytics, auth, history, incidents, reference, scene, ws
+from app.api import analytics, auth, demo, history, incidents, reference, scene, ws
 from app.config import get_settings
 from app.core import bus as topics
 from app.core.bus import EventBus, get_bus
 from app.core.clock import SimClock, init_clock
-from app.core.security import get_current_user
+from app.core.security import get_current_user, require_role
 from app.core.state import get_state
 from app.db.session import SessionLocal
+from app.models.enums import UserRole
 from app.rules.context import RuleContext
 from app.rules.engine import RULE_TOPICS, RuleEngine
 from app.rules.manager import IncidentManager, set_incident_manager
@@ -60,7 +61,9 @@ async def start_rules(world: World, clock: SimClock, bus: EventBus) -> list[asyn
     for dto in open_incidents:
         state.apply_incident(IncidentMessage(action="updated", incident=dto))
     set_incident_manager(manager)
-    engine = RuleEngine(RuleContext(world), manager, all_rules(), reload_world)
+    ctx = RuleContext(world)
+    ctx.assume_active(d.dedup_key for d in open_incidents if d.details.get("condition_active"))
+    engine = RuleEngine(ctx, manager, all_rules(), reload_world)
     sub = bus.subscribe(*RULE_TOPICS, maxsize=5000)
     return [asyncio.create_task(engine.run(sub), name="rules-engine")]
 
@@ -140,6 +143,7 @@ api_router.include_router(scene.router, dependencies=logged_in)
 api_router.include_router(history.router, dependencies=logged_in)
 api_router.include_router(analytics.router, dependencies=logged_in)
 api_router.include_router(incidents.router, dependencies=logged_in)
+api_router.include_router(demo.router, dependencies=[Depends(require_role(UserRole.ADMIN))])
 api_router.include_router(reference.router)
 app.include_router(api_router)
 app.include_router(ws.router)
