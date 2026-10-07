@@ -1,0 +1,79 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  transition:
+    transform 320ms var(--ease-out),
+    background-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.nav[data-solid='true'] {
+  background: rgb(237 240 243 / 86%);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav[data-hidden='true'] {
+  transform: translateY(-100%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+
+.home {
+  text-decoration: none;
+}
+
+.links {
+  display: none;
+  gap: 28px;
+  margin-left: auto;
+  font-size: var(--fs-16);
+  font-weight: 500;
+}
+
+.links a {
+  text-decoration: none;
+  padding-block: 6px;
+  background: linear-gradient(var(--marking), var(--marking)) left bottom / 0 3px no-repeat;
+  transition: background-size 220ms var(--ease-out);
+}
+
+.links a:hover {
+  background-size: 100% 3px;
+}
+
+.inner > :last-child {
+  margin-left: auto;
+}
+
+@media (min-width: 960px) {
+  .links {
+    display: flex;
+  }
+
+  .inner > :last-child {
+    margin-left: 12px;
+  }
+}
+
+/* While the intro plays, the logo flies in from the centre and the rest waits. */
+.links,
+.inner > :last-child {
+  transition: opacity 600ms var(--ease-out);
+}
+
+:global(html[data-intro='on']) .links,
+:global(html[data-intro='on']) .inner > :last-child {
+  opacity: 0;
+}
+
+:global(html[data-intro='on']) [data-logo-target] {
+  visibility: hidden;
+}
