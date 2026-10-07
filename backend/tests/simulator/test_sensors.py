@@ -6,6 +6,7 @@ from app.simulator.agents.climate import ClimateAgent
 from app.simulator.agents.energy import EnergyAgent
 from app.simulator.agents.faults import FaultsAgent
 from app.simulator.agents.smoke import SmokeAgent
+from app.simulator.agents.trucks import TripDispatcher
 from app.simulator.config import SimConfig
 from app.simulator.state import SimWorldState
 from app.simulator.world import World
@@ -19,10 +20,19 @@ def readings(ticks: list[TickMessage], sensor_id: int) -> list[tuple[int, float 
 
 
 def test_climate_stays_in_norm_for_a_day(world: World) -> None:
+    """Only cold rooms may leave the norm a little: trucks open the WH-3 dock gates."""
     h = make_harness(world, config=NO_FAULTS)
+    agent = h.sim.agent(ClimateAgent)
+    assert agent is not None
+    cold = {c.sensor.id for c in agent.items if c.gates}
     climate = {s.id for s in world.sensors_of_type(SensorType.CLIMATE)}
-    statuses = {s.status for t in h.run(24 * 3600, dt=30) for s in t.sensors if s.id in climate}
-    assert statuses == {SensorStatus.OK}
+    statuses: dict[bool, set[SensorStatus]] = {True: set(), False: set()}
+    for tick in h.run(24 * 3600, dt=30):
+        for s in tick.sensors:
+            if s.id in climate:
+                statuses[s.id in cold].add(s.status)
+    assert statuses[False] == {SensorStatus.OK}
+    assert SensorStatus.ALARM not in statuses[True]
 
 
 def test_climate_updates_every_five_seconds(world: World) -> None:
@@ -54,6 +64,7 @@ def test_climate_follows_the_day(world: World) -> None:
 
 def test_open_dock_gate_warms_the_cold_rooms(world: World) -> None:
     h = make_harness(world, config=NO_FAULTS)
+    h.sim.agents = [a for a in h.sim.agents if not isinstance(a, TripDispatcher)]  # no trucks
     agent = h.sim.agent(ClimateAgent)
     assert agent is not None
     wh3 = world.building_by_code("WH-3")
