@@ -24,9 +24,11 @@ docker compose up -d db
 # Бэкенд (из backend/)
 uv sync
 uv run alembic upgrade head
-uv run python -m app.seed.seed          # загрузить enterprise.json + пользователей
+uv run python -m app.seed.seed          # загрузить enterprise.json + пользователей (--reset: очистить всё)
+uv run python -m app.seed.generate_enterprise   # перегенерировать enterprise.json (--preview out.svg)
 uv run uvicorn app.main:app --reload    # http://localhost:8000, docs: /docs
-uv run pytest
+uv run python scripts/ws_probe.py --n 5 # первые сообщения /ws/live (--token после A-07)
+uv run pytest                           # тесты @db идут на TEST_DATABASE_URL, без БД пропускаются
 uv run ruff check . && uv run ruff format .
 
 # Фронтенд (из frontend/)
