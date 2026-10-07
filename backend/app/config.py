@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     JWT_SECRET: str = "change-me-in-prod"
     JWT_TTL_HOURS: int = 12
 
+    # Batch-write telemetry from the bus into the DB (app.storage.writer).
+    WRITER_ENABLED: bool = True
+
     SIM_ENABLED: bool = True
     # "now", "HH:MM" (today in SIM_TZ) or an ISO datetime; see core.clock.parse_sim_start.
     SIM_START: str = "07:45"

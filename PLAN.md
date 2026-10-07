@@ -227,7 +227,7 @@ tasks/                   # пошаговые задачи для ИИ-аген�
 - [x] **M** `core/bus.py`, `core/state.py`, `core/clock.py`. Это общий фундамент, B начинает пользоваться им к обеду.
 - [x] **M** `GET /api/scene` — сразу, чтобы C мог строить сцену из реальных данных.
 - [x] **M** WebSocket `/ws/live`: `snapshot` + `tick` из `state` (пока без авторизации).
-- [ ] **M** `storage/writer.py`: пакетная запись `vehicle_positions` и `sensor_readings`.
+- [x] **M** `storage/writer.py`: пакетная запись `vehicle_positions` и `sensor_readings`.
 
 **B**
 - [x] **M** `seed/enterprise.json` по схеме: здания с этажами и помещениями, граф дорог, зоны, ~20 единиц транспорта, ~60 сотрудников, ~100 датчиков. **Первая версия к обеду**, C и A от неё зависят.

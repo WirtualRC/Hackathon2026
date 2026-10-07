@@ -11,6 +11,8 @@ from app.config import get_settings
 from app.core.bus import get_bus
 from app.core.clock import init_clock
 from app.core.state import get_state
+from app.db.session import SessionLocal
+from app.storage.writer import WRITER_TOPICS, TelemetryWriter
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +30,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             ws.run_broadcaster(bus.subscribe(*ws.LIVE_TOPICS), ws.get_hub()), name="ws-broadcaster"
         )
     ]
+    if settings.WRITER_ENABLED:
+        writer = TelemetryWriter(bus.subscribe(*WRITER_TOPICS, maxsize=20_000), SessionLocal)
+        tasks.append(asyncio.create_task(writer.run(), name="telemetry-writer"))
     # TODO(B-04, B-09): simulator and rules engine tasks.
     try:
         yield

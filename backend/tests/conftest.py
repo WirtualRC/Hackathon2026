@@ -1,4 +1,9 @@
 import asyncio
+import os
+
+# Before app imports (settings are cached): tests must not write live telemetry into the
+# dev database through the app lifespan.
+os.environ["WRITER_ENABLED"] = "false"
 from collections.abc import AsyncIterator, Iterator
 
 import pytest
