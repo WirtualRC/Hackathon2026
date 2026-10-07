@@ -188,7 +188,7 @@ class IncidentManager:
             raise IncidentNotFound(incident_id)
         return row
 
-    async def _commit_and_publish(self, session: AsyncSession, row: Incident) -> IncidentDTO:
+    async def _commit_and_publish(self, session: AsyncSession, row: Incident) -> Incident:
         await session.commit()
         if row.status == IncidentStatus.RESOLVED:
             cur = self.open.get(row.dedup_key)
@@ -196,11 +196,11 @@ class IncidentManager:
                 del self.open[row.dedup_key]
         dto = incident_to_dto(row)
         self.bus.publish(topics.INCIDENT, IncidentMessage(action="updated", incident=dto))
-        return dto
+        return row
 
     async def change_status(
         self, session: AsyncSession, incident_id: int, status: IncidentStatus
-    ) -> IncidentDTO:
+    ) -> Incident:
         """new -> acknowledged -> resolved, new -> resolved; anything else is invalid."""
         row = await self._get(session, incident_id)
         if status not in TRANSITIONS.get(row.status, set()):
@@ -215,14 +215,14 @@ class IncidentManager:
 
     async def set_assignee(
         self, session: AsyncSession, incident_id: int, user_id: int | None
-    ) -> IncidentDTO:
+    ) -> Incident:
         row = await self._get(session, incident_id)
         row.assignee_user_id = user_id
         return await self._commit_and_publish(session, row)
 
     async def add_comment(
         self, session: AsyncSession, incident_id: int, user: User, text: str
-    ) -> IncidentDTO:
+    ) -> Incident:
         row = await self._get(session, incident_id)
         comment = {
             "user_id": user.id,

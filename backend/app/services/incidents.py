@@ -1,10 +1,11 @@
 """Incident row <-> IncidentDTO (WebSocket / history shape, epoch ms)."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.core.clock import to_epoch_ms
 from app.models import Incident
 from app.models.enums import IncidentStatus
+from app.schemas.incidents import IncidentCommentOut, IncidentOut
 from app.schemas.ws import IncidentComment, IncidentDTO
 
 
@@ -34,6 +35,27 @@ def incident_to_dto(row: Incident) -> IncidentDTO:
         details=row.details or {},
         assignee_user_id=row.assignee_user_id,
         comments=[IncidentComment.model_validate(c) for c in row.comments or []],
+    )
+
+
+def incident_to_out(row: Incident) -> IncidentOut:
+    """REST shape: the same fields with ISO 8601 times."""
+    comments = [
+        IncidentCommentOut(
+            user_id=c["user_id"],
+            user_name=c["user_name"],
+            ts=datetime.fromtimestamp(c["ts"] / 1000, UTC),
+            text=c["text"],
+        )
+        for c in row.comments or []
+    ]
+    dto = incident_to_dto(row)
+    return IncidentOut(
+        **dto.model_dump(exclude={"started_at", "acknowledged_at", "resolved_at", "comments"}),
+        started_at=row.started_at,
+        acknowledged_at=row.acknowledged_at,
+        resolved_at=row.resolved_at,
+        comments=comments,
     )
 
 

@@ -1,3 +1,4 @@
+from collections.abc import Awaitable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -12,7 +13,8 @@ from app.models import Incident, User
 from app.models.enums import IncidentSeverity, IncidentStatus, IncidentType, UserRole
 from app.rules.base import Finding, Location, Refs, dedup_key
 from app.rules.manager import IncidentManager, IncidentNotFound, InvalidTransition
-from app.schemas.ws import IncidentMessage
+from app.schemas.ws import IncidentDTO, IncidentMessage
+from app.services.incidents import incident_to_dto
 from tests.helpers import TEST_PASSWORD_HASH
 
 pytestmark = pytest.mark.db
@@ -61,6 +63,10 @@ def collector(bus: EventBus) -> Collector:
 @pytest.fixture
 def manager(db_sessionmaker: SessionMaker, bus: EventBus) -> IncidentManager:
     return IncidentManager(db_sessionmaker, bus, lambda: NOW)
+
+
+async def _dto(call: Awaitable[Incident]) -> IncidentDTO:
+    return incident_to_dto(await call)
 
 
 async def count(session: AsyncSession) -> int:
@@ -144,11 +150,11 @@ async def test_status_transitions(
     incident_id = collector.messages[0].incident.id
     with pytest.raises(InvalidTransition):
         await manager.change_status(db_session, incident_id, IncidentStatus.NEW)
-    dto = await manager.change_status(db_session, incident_id, IncidentStatus.ACKNOWLEDGED)
+    dto = await _dto(manager.change_status(db_session, incident_id, IncidentStatus.ACKNOWLEDGED))
     assert dto.status == IncidentStatus.ACKNOWLEDGED and dto.acknowledged_at is not None
     with pytest.raises(InvalidTransition):
         await manager.change_status(db_session, incident_id, IncidentStatus.ACKNOWLEDGED)
-    dto = await manager.change_status(db_session, incident_id, IncidentStatus.RESOLVED)
+    dto = await _dto(manager.change_status(db_session, incident_id, IncidentStatus.RESOLVED))
     assert dto.status == IncidentStatus.RESOLVED and dto.resolved_at is not None
     with pytest.raises(InvalidTransition):
         await manager.change_status(db_session, incident_id, IncidentStatus.ACKNOWLEDGED)
@@ -162,7 +168,7 @@ async def test_new_can_be_resolved_directly(
 ) -> None:
     await manager.apply([finding()], T0)
     incident_id = collector.messages[0].incident.id
-    dto = await manager.change_status(db_session, incident_id, IncidentStatus.RESOLVED)
+    dto = await _dto(manager.change_status(db_session, incident_id, IncidentStatus.RESOLVED))
     assert dto.acknowledged_at is None and dto.resolved_at is not None
 
 
@@ -226,11 +232,11 @@ async def test_comments_and_assignee(
     await db_session.commit()
     await manager.apply([finding()], T0)
     incident_id = collector.messages[0].incident.id
-    dto = await manager.add_comment(db_session, incident_id, user, "Выехал на место")
+    dto = await _dto(manager.add_comment(db_session, incident_id, user, "Выехал на место"))
     assert [(c.user_name, c.text) for c in dto.comments] == [
         ("Диспетчер Петров", "Выехал на место")
     ]
     assert dto.comments[0].ts == int(NOW.timestamp() * 1000)
-    dto = await manager.set_assignee(db_session, incident_id, user.id)
+    dto = await _dto(manager.set_assignee(db_session, incident_id, user.id))
     assert dto.assignee_user_id == user.id
     assert collector.actions() == ["created", "updated", "updated"]

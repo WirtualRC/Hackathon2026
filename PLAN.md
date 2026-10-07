@@ -129,7 +129,7 @@ Pydantic-схемы лежат в `backend/app/schemas/ws.py`, TS-типы в `f
 | Auth | `POST /auth/login`, `GET /auth/me` |
 | Справочники | CRUD: `/buildings`, `/rooms`, `/zones`, `/vehicles`, `/employees`, `/access-groups`, `/sensors`, `/users`; `GET /roads` |
 | Карта | `GET /scene`: всё нужное для построения 3D одним запросом (здания, помещения, зоны, дороги, датчики, транспорт) |
-| Инциденты | `GET /incidents?status&type&from&to`, `PATCH /incidents/{id}` (статус, ответственный), `POST /incidents/{id}/comments` |
+| Инциденты | `GET /incidents?status&type&severity&from&to&limit` (значения через запятую, новые сверху), `GET /incidents/{id}`, `PATCH /incidents/{id}` (статус, ответственный; недопустимый переход — 409), `POST /incidents/{id}/comments`. Роль `security` видит только инциденты безопасности (3.8) |
 | История | `GET /history/frames?from&to&step=1000` (≤ 15 мин) → `{initial: {sensors, presence, incidents}, frames: [TickMessage], events: [...]}` — проигрывается тем же кодом, что и live; `GET /history/events?from&to` |
 | Аналитика | `GET /analytics/summary`, `/analytics/vehicles`, `/analytics/storage`, `/analytics/occupancy`, `/analytics/energy`, `/analytics/incidents`, `/analytics/sensor/{id}?from&to&bucket=` |
 | Демо | `GET /demo/scenarios`, `POST /demo/scenarios/{name}/run`, `POST /demo/sim` (`{speed}`) — только `admin` |
