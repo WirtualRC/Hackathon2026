@@ -13,6 +13,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.core.security import hash_password
 from app.db.base import Base
 from app.db.session import make_engine, make_sessionmaker
 from app.models import (
@@ -22,9 +23,11 @@ from app.models import (
     Room,
     Sensor,
     SiteConfig,
+    User,
     Vehicle,
     Zone,
 )
+from app.models.enums import UserRole
 from app.models.site_config import ROADS_KEY, SITE_KEY
 from app.seed.generate_enterprise import load
 
@@ -117,13 +120,44 @@ async def load_seed(session: AsyncSession, world: dict[str, Any]) -> dict[str, i
     }
 
 
+DEFAULT_USERS = (
+    ("admin", UserRole.ADMIN, "Администратор"),
+    ("dispatcher", UserRole.DISPATCHER, "Диспетчер"),
+    ("security", UserRole.SECURITY, "Служба охраны"),
+)
+
+
 async def seed_users(session: AsyncSession) -> int:
-    """Default admin / dispatcher / security users; filled in by A-07."""
-    return 0
+    """Create the default users (passwords from settings) if missing. Returns how many."""
+    settings = get_settings()
+    passwords = {
+        UserRole.ADMIN: settings.ADMIN_PASSWORD,
+        UserRole.DISPATCHER: settings.DISPATCHER_PASSWORD,
+        UserRole.SECURITY: settings.SECURITY_PASSWORD,
+    }
+    existing = set(await session.scalars(select(User.login)))
+    created = 0
+    for login, role, full_name in DEFAULT_USERS:
+        if login in existing:
+            continue
+        session.add(
+            User(
+                login=login,
+                password_hash=hash_password(passwords[role]),
+                role=role,
+                full_name=full_name,
+            )
+        )
+        created += 1
+    await session.flush()
+    return created
 
 
 async def run(session: AsyncSession, world: dict[str, Any], reset: bool) -> dict[str, int] | None:
-    """Returns loaded counts, or None if the reference data was already there."""
+    """Loaded counts (+ created users), or None if the reference data was already there.
+
+    Default users are created in both cases.
+    """
     if reset:
         await reset_db(session)
     counts: dict[str, int] | None = None
@@ -131,8 +165,11 @@ async def run(session: AsyncSession, world: dict[str, Any], reset: bool) -> dict
         counts = await load_seed(session, world)
     users = await seed_users(session)
     await session.commit()
-    if counts is not None:
-        counts["users"] = users
+    if counts is None:
+        if users:
+            print(f"Созданы пользователи по умолчанию: {users}")
+        return None
+    counts["users"] = users
     return counts
 
 

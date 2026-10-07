@@ -19,7 +19,8 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://logistics:logistics@localhost:5432/logistics_test"
     )
 
-    JWT_SECRET: str = "change-me-in-prod"
+    # HS256 wants >= 32 bytes; PyJWT warns on shorter keys.
+    JWT_SECRET: str = "change-me-in-prod-please-32-bytes-min"
     JWT_TTL_HOURS: int = 12
 
     # Batch-write telemetry from the bus into the DB (app.storage.writer).

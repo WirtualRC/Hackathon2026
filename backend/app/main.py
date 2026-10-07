@@ -4,12 +4,13 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 
-from app.api import scene, ws
+from app.api import auth, scene, ws
 from app.config import get_settings
 from app.core.bus import get_bus
 from app.core.clock import init_clock
+from app.core.security import get_current_user
 from app.core.state import get_state
 from app.db.session import SessionLocal
 from app.storage.writer import WRITER_TOPICS, TelemetryWriter
@@ -54,6 +55,10 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-api_router.include_router(scene.router)
+# Any logged-in role; CRUD routers check write roles themselves.
+logged_in = [Depends(get_current_user)]
+
+api_router.include_router(auth.router)
+api_router.include_router(scene.router, dependencies=logged_in)
 app.include_router(api_router)
 app.include_router(ws.router)

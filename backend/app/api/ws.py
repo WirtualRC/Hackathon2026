@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from app.core import bus as topics
 from app.core.bus import Subscription
+from app.core.security import decode_token
 from app.core.state import get_state
 
 logger = logging.getLogger(__name__)
@@ -96,9 +97,18 @@ async def run_broadcaster(sub: Subscription, hub: ConnectionHub) -> None:
                 logger.exception("broadcast failed")
 
 
+# Close code for a missing / invalid token (HTTP 401 analogue).
+WS_UNAUTHORIZED = 4401
+
+
 @router.websocket("/ws/live")
-async def live(ws: WebSocket) -> None:
+async def live(ws: WebSocket, token: str | None = None) -> None:
     await ws.accept()
+    # Close after accept, not before: browsers only see the close code on an open socket,
+    # and the frontend needs 4401 to tell "log in again" from a network error.
+    if token is None or decode_token(token) is None:
+        await ws.close(code=WS_UNAUTHORIZED, reason="unauthorized")
+        return
     hub = get_hub()
     # Snapshot and registration happen without an await in between, so no bus message
     # can fall between them; the client lock sends the snapshot before any broadcast.

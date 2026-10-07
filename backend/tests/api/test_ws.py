@@ -4,9 +4,12 @@ from fastapi.testclient import TestClient
 
 from app.api.ws import ConnectionHub
 from app.core.bus import ACCESS, TICK, get_bus
+from app.core.security import create_access_token
 from app.main import app
-from app.models.enums import AccessDirection, VehicleStatus
+from app.models.enums import AccessDirection, UserRole, VehicleStatus
 from app.schemas.ws import AccessEvent, AccessMessage, TickMessage, VehicleState
+
+LIVE_URL = f"/ws/live?token={create_access_token(1, UserRole.DISPATCHER)}"
 
 
 def make_tick(ts: int) -> TickMessage:
@@ -17,7 +20,7 @@ def make_tick(ts: int) -> TickMessage:
 
 
 def test_snapshot_then_broadcasts() -> None:
-    with TestClient(app) as client, client.websocket_connect("/ws/live") as ws:
+    with TestClient(app) as client, client.websocket_connect(LIVE_URL) as ws:
         first = ws.receive_json()
         assert first["type"] == "snapshot"
         assert {"ts", "vehicles", "sensors", "presence", "incidents"} <= set(first)
@@ -42,7 +45,7 @@ def test_snapshot_reflects_live_state() -> None:
     with TestClient(app) as client:
         assert client.portal is not None
         client.portal.call(get_bus().publish, TICK, make_tick(555))
-        with client.websocket_connect("/ws/live") as ws:
+        with client.websocket_connect(LIVE_URL) as ws:
             snapshot = ws.receive_json()
             assert snapshot["ts"] == 555
             assert snapshot["vehicles"][0]["id"] == 7

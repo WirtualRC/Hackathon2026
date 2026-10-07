@@ -7,14 +7,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.seed.generate_enterprise import load
 from app.seed.seed import run
 from tests.factories import seed_mini_world
+from tests.helpers import AuthHeaders
 
 pytestmark = pytest.mark.db
 
 
-async def test_scene_structure(client: AsyncClient, db_session: AsyncSession) -> None:
+async def test_scene_structure(
+    client: AsyncClient, db_session: AsyncSession, auth_headers: AuthHeaders
+) -> None:
+    headers = await auth_headers()
     ids = await seed_mini_world(db_session)
 
-    response = await client.get("/api/scene")
+    response = await client.get("/api/scene", headers=headers)
     assert response.status_code == 200
     scene = response.json()
 
@@ -45,25 +49,34 @@ async def test_scene_structure(client: AsyncClient, db_session: AsyncSession) ->
     assert set(scene["employees"][0]) == {"id", "full_name", "position", "department"}
 
 
-async def test_roads(client: AsyncClient, db_session: AsyncSession) -> None:
+async def test_roads(
+    client: AsyncClient, db_session: AsyncSession, auth_headers: AuthHeaders
+) -> None:
+    headers = await auth_headers()
     await seed_mini_world(db_session)
-    response = await client.get("/api/roads")
+    response = await client.get("/api/roads", headers=headers)
     assert response.status_code == 200
     assert len(response.json()["nodes"]) == 3
 
 
-async def test_empty_scene(client: AsyncClient, db_session: AsyncSession) -> None:
-    response = await client.get("/api/scene")
+async def test_empty_scene(
+    client: AsyncClient, db_session: AsyncSession, auth_headers: AuthHeaders
+) -> None:
+    headers = await auth_headers()
+    response = await client.get("/api/scene", headers=headers)
     assert response.status_code == 200
     assert response.json()["buildings"] == []
     assert response.json()["roads"] == {"nodes": [], "edges": []}
 
 
-async def test_full_seed_is_fast_and_small(client: AsyncClient, db_session: AsyncSession) -> None:
+async def test_full_seed_is_fast_and_small(
+    client: AsyncClient, db_session: AsyncSession, auth_headers: AuthHeaders
+) -> None:
+    headers = await auth_headers()
     await run(db_session, load(), reset=False)
-    await client.get("/api/scene")  # warm-up
+    await client.get("/api/scene", headers=headers)  # warm-up
     started = time.perf_counter()
-    response = await client.get("/api/scene")
+    response = await client.get("/api/scene", headers=headers)
     elapsed = time.perf_counter() - started
     assert response.status_code == 200
     assert elapsed < 0.3

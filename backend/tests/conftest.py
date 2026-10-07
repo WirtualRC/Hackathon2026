@@ -4,19 +4,29 @@ import os
 # Before app imports (settings are cached): tests must not write live telemetry into the
 # dev database through the app lifespan.
 os.environ["WRITER_ENABLED"] = "false"
+os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-bytes"
 from collections.abc import AsyncIterator, Iterator
 
 import pytest
 from alembic import command
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.pool import NullPool
 
+from app.core.security import create_access_token
 from app.db.base import Base
 from app.db.session import SessionMaker, get_session, make_engine, make_sessionmaker
 from app.main import app
-from tests.helpers import TEST_DB_URL, alembic_config, run_in_thread
+from app.models import User
+from app.models.enums import UserRole
+from tests.helpers import (
+    TEST_DB_URL,
+    TEST_PASSWORD_HASH,
+    AuthHeaders,
+    alembic_config,
+    run_in_thread,
+)
 
 _db_error: str | None = None
 _db_checked = False
@@ -106,3 +116,21 @@ def _override_session(request: pytest.FixtureRequest) -> Iterator[None]:
 async def client(_override_session: None) -> AsyncIterator[AsyncClient]:
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         yield ac
+
+
+@pytest.fixture
+def auth_headers(db_session: AsyncSession) -> AuthHeaders:
+    """`await auth_headers(UserRole.DISPATCHER)` -> Authorization header of a fresh user."""
+
+    async def make(role: UserRole = UserRole.ADMIN) -> dict[str, str]:
+        login = f"test-{role}"
+        user = await db_session.scalar(select(User).where(User.login == login))
+        if user is None:
+            user = User(
+                login=login, password_hash=TEST_PASSWORD_HASH, role=role, full_name=f"Тест {role}"
+            )
+            db_session.add(user)
+            await db_session.commit()
+        return {"Authorization": f"Bearer {create_access_token(user.id, user.role)}"}
+
+    return make

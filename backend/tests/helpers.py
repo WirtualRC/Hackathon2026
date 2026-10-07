@@ -1,15 +1,22 @@
 """Test helpers shared by conftest and test modules (import from here, not from conftest)."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from alembic.config import Config
 
 from app.config import get_settings
+from app.core.security import hash_password
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 TEST_DB_URL = get_settings().TEST_DATABASE_URL
+
+TEST_PASSWORD = "secret"
+TEST_PASSWORD_HASH = hash_password(TEST_PASSWORD)
+
+# Type of the `auth_headers` fixture: `await auth_headers(UserRole.X)` -> headers.
+AuthHeaders = Callable[..., Awaitable[dict[str, str]]]
 
 
 def alembic_config() -> Config:
