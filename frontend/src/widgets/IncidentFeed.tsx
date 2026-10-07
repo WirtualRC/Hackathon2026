@@ -1,8 +1,8 @@
-import { Group, ScrollArea, Switch, Text } from '@mantine/core';
+import { Group, Switch, Text } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
-import { patchIncident } from '../api/incidents';
+import { INCIDENTS_QUERY_KEY, patchIncident } from '../api/incidents';
 import type { IncidentDTO } from '../api/wsTypes';
 import { playAlarm } from '../lib/sound';
 import { focusIncident } from '../scene/incidentFocus';
@@ -61,7 +61,7 @@ export function IncidentFeed() {
   const mutation = useMutation({
     mutationFn: ({ id, status }: Action) => patchIncident(id, { status }),
     // The WS `incident` message updates every open client; lists on other pages refetch.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['incidents'] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: INCIDENTS_QUERY_KEY }),
     onError: (err) =>
       notifications.show({ color: 'red', title: 'Не удалось', message: (err as Error).message }),
   });
@@ -69,6 +69,7 @@ export function IncidentFeed() {
   const now = source.now();
   return (
     <>
+      {/* The panel body scrolls; a ScrollArea here would let long lines widen the cards. */}
       <Group justify="space-between" mb={8} wrap="nowrap">
         <Text size="xs" c="dimmed">
           {list.length === 0 ? 'Открытых инцидентов нет' : `Открыто: ${list.length}`}
@@ -80,22 +81,20 @@ export function IncidentFeed() {
           onChange={(e) => setAutoFocus(e.currentTarget.checked)}
         />
       </Group>
-      <ScrollArea.Autosize mah="calc(100vh - 260px)" offsetScrollbars type="hover">
-        <div className={classes.list} data-testid="incident-feed">
-          {list.map((inc) => (
-            <IncidentCard
-              key={inc.id}
-              incident={inc}
-              place={incidentPlace(inc, scene)}
-              age={relativeTime(now, inc.started_at)}
-              actions={live && canHandleIncident(role, inc.type)}
-              busy={mutation.isPending && mutation.variables?.id === inc.id}
-              onFocus={focusIncident}
-              onStatus={(i, status) => mutation.mutate({ id: i.id, status })}
-            />
-          ))}
-        </div>
-      </ScrollArea.Autosize>
+      <div className={classes.list} data-testid="incident-feed">
+        {list.map((inc) => (
+          <IncidentCard
+            key={inc.id}
+            incident={inc}
+            place={incidentPlace(inc, scene)}
+            age={relativeTime(now, inc.started_at)}
+            actions={live && canHandleIncident(role, inc.type)}
+            busy={mutation.isPending && mutation.variables?.id === inc.id}
+            onFocus={focusIncident}
+            onStatus={(i, status) => mutation.mutate({ id: i.id, status })}
+          />
+        ))}
+      </div>
     </>
   );
 }

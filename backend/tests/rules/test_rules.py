@@ -116,8 +116,8 @@ def test_speeding_fires_after_three_ticks(world: World) -> None:
 
 def test_speeding_quiet_at_the_limit_and_on_short_bursts(world: World) -> None:
     d = Driver(world, SpeedingRule())
-    for _ in range(5):
-        assert d.tick(vehicles=[vehicle(world, "EC-01", speed=20)]) == []
+    for _ in range(5):  # within the 1 km/h tolerance
+        assert d.tick(vehicles=[vehicle(world, "EC-01", speed=21)]) == []
     for speed in (25, 25, 19, 25, 25, 19):
         assert d.tick(vehicles=[vehicle(world, "EC-01", speed=speed)]) == []
 

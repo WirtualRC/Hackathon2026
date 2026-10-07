@@ -26,7 +26,9 @@ class SpeedingRule(Rule):
             key = dedup_key(IncidentType.SPEEDING, "vehicle", v.id)
             recent = list(ctx.vehicle_history.get(v.id, ()))[-config.SPEEDING_TICKS :]
             over = len(recent) == config.SPEEDING_TICKS and all(
-                _on_street(s) and s.speed > ctx.world.speed_limit_at(s.x, s.y) for s in recent
+                _on_street(s)
+                and s.speed > ctx.world.speed_limit_at(s.x, s.y) + config.SPEEDING_TOLERANCE_KMH
+                for s in recent
             )
             if not ctx.report(key, over):
                 continue
