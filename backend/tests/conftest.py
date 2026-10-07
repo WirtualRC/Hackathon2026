@@ -1,23 +1,17 @@
 import asyncio
 from collections.abc import AsyncIterator, Iterator
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import pytest
 from alembic import command
-from alembic.config import Config
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.pool import NullPool
 
-from app.config import get_settings
 from app.db.base import Base
 from app.db.session import SessionMaker, get_session, make_engine, make_sessionmaker
 from app.main import app
-
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-TEST_DB_URL = get_settings().TEST_DATABASE_URL
+from tests.helpers import TEST_DB_URL, alembic_config, run_in_thread
 
 _db_error: str | None = None
 _db_checked = False
@@ -37,11 +31,7 @@ def _connect_and_migrate() -> str | None:
         asyncio.run(asyncio.wait_for(_probe_db(), 5))
     except Exception as exc:  # any failure means "no DB": db tests get skipped
         return f"PostgreSQL недоступен ({TEST_DB_URL}): {exc!r}"
-    cfg = Config(str(BACKEND_DIR / "alembic.ini"))
-    cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
-    cfg.attributes["url"] = TEST_DB_URL
-    cfg.attributes["configure_logger"] = False
-    command.upgrade(cfg, "head")
+    command.upgrade(alembic_config(), "head")
     return None
 
 
@@ -50,10 +40,7 @@ def _ensure_test_db() -> str | None:
     global _db_checked, _db_error
     if not _db_checked:
         _db_checked = True
-        # A separate thread: asyncio.run (here and in alembic env.py) must not touch the
-        # event loop that pytest-asyncio manages in the main thread.
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            _db_error = pool.submit(_connect_and_migrate).result()
+        _db_error = run_in_thread(_connect_and_migrate)
     return _db_error
 
 
