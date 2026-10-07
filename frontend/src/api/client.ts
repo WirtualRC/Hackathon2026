@@ -78,3 +78,22 @@ export async function unwrap<T>(
   if (!response.ok) throw new ApiError(response.status, error);
   return data as T;
 }
+
+/**
+ * Untyped JSON request with the session token, for generic screens (admin CRUD) that
+ * pick the endpoint at runtime. Logs out on 401 like `api`; throws ApiError otherwise.
+ */
+export async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { ...(authHeaders() as Record<string, string>) };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const response = await fetch(url, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (response.status === 401) useAuthStore.getState().logout();
+  const text = await response.text();
+  const parsed: unknown = text ? JSON.parse(text) : undefined;
+  if (!response.ok) throw new ApiError(response.status, parsed);
+  return parsed as T;
+}

@@ -125,3 +125,10 @@ export const shiftTypeRu: Record<ShiftType, string> = {
   night: 'Ночная',
   office: 'Офисная',
 };
+
+/** Room access level (0–2). */
+export const accessLevelRu: Record<number, string> = {
+  0: 'Общий',
+  1: 'Только персонал',
+  2: 'Особый режим',
+};

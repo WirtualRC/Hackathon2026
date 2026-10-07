@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { queryClient } from '../app/queryClient';
 import type { WsMessage } from '../api/wsTypes';
 import { exposeDev } from '../lib/devGlobals';
 import { SimClockEstimator } from '../lib/simClock';
@@ -65,6 +66,7 @@ export const useLiveStore = create<LiveStore>()((set, get) => ({
         break;
       case 'config_changed':
         useSceneStore.getState().invalidate();
+        void queryClient.invalidateQueries({ queryKey: ['admin'] });
         return;
     }
     set((s) => ({ version: s.version + 1 }));
