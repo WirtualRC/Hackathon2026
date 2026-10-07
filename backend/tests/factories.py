@@ -1,12 +1,32 @@
 """Small synthetic world for DB tests, in enterprise.json format (loaded via load_seed)."""
 
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Building, Employee, Room, Sensor, Vehicle, Zone
+from app.models import (
+    AccessEventRow,
+    Building,
+    Employee,
+    Incident,
+    Room,
+    Sensor,
+    SensorReading,
+    Vehicle,
+    VehiclePosition,
+    Zone,
+)
+from app.models.enums import (
+    AccessDirection,
+    IncidentSeverity,
+    IncidentStatus,
+    IncidentType,
+    SensorStatus,
+    VehicleStatus,
+)
 from app.seed.seed import load_seed
 
 
@@ -133,3 +153,87 @@ async def seed_mini_world(session: AsyncSession) -> Ids:
         vehicles=await _codes(session, Vehicle, Vehicle.code),
         employees=await _codes(session, Employee, Employee.card_id),
     )
+
+
+# ---------------------------------------------------------------- synthetic telemetry
+
+T0 = 1_760_000_000_000  # epoch ms, a whole second (2025-10-09 08:53:20 UTC)
+
+
+def at(ms: int) -> datetime:
+    return datetime.fromtimestamp(ms / 1000, UTC)
+
+
+async def insert_positions(session: AsyncSession, rows: list[tuple[int, int, float]]) -> None:
+    """(vehicle_id, ts_ms, x) with defaults for the rest."""
+    await session.execute(
+        insert(VehiclePosition),
+        [
+            {"vehicle_id": vid, "ts": at(ts), "x": x, "y": 10.0, "floor": 0, "heading": 0.0,
+             "speed": 18.0, "energy_level": 80.0, "status": VehicleStatus.MOVING}
+            for vid, ts, x in rows
+        ],
+    )  # fmt: skip
+    await session.commit()
+
+
+async def insert_readings(
+    session: AsyncSession,
+    rows: list[tuple[int, int, float]],
+    status: SensorStatus = SensorStatus.OK,
+) -> None:
+    """(sensor_id, ts_ms, value)."""
+    await session.execute(
+        insert(SensorReading),
+        [
+            {"sensor_id": sid, "ts": at(ts), "value": value, "payload": {}, "status": status}
+            for sid, ts, value in rows
+        ],
+    )
+    await session.commit()
+
+
+async def insert_access(
+    session: AsyncSession,
+    rows: list[tuple[int, int, int, int | None, int, AccessDirection]],
+    granted: bool = True,
+) -> None:
+    """(ts_ms, employee_id, sensor_id, room_id, building_id, direction)."""
+    await session.execute(
+        insert(AccessEventRow),
+        [
+            {"ts": at(ts), "employee_id": emp, "card_id": f"C{emp:04d}", "sensor_id": sensor,
+             "room_id": room, "building_id": building, "direction": direction, "granted": granted}
+            for ts, emp, sensor, room, building, direction in rows
+        ],
+    )  # fmt: skip
+    await session.commit()
+
+
+async def add_incident(
+    session: AsyncSession,
+    started: int,
+    acknowledged: int | None = None,
+    resolved: int | None = None,
+    type_: IncidentType = IncidentType.SPEEDING,
+    severity: IncidentSeverity = IncidentSeverity.WARNING,
+) -> int:
+    if resolved is not None:
+        status = IncidentStatus.RESOLVED
+    elif acknowledged is not None:
+        status = IncidentStatus.ACKNOWLEDGED
+    else:
+        status = IncidentStatus.NEW
+    incident = Incident(
+        type=type_,
+        severity=severity,
+        status=status,
+        started_at=at(started),
+        acknowledged_at=at(acknowledged) if acknowledged is not None else None,
+        resolved_at=at(resolved) if resolved is not None else None,
+        dedup_key=f"{type_}:{started}",
+        title="Тестовый инцидент",
+    )
+    session.add(incident)
+    await session.commit()
+    return incident.id

@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, Depends, FastAPI
 
-from app.api import auth, reference, scene, ws
+from app.api import auth, history, reference, scene, ws
 from app.config import get_settings
 from app.core.bus import get_bus
 from app.core.clock import init_clock
@@ -60,6 +60,7 @@ logged_in = [Depends(get_current_user)]
 
 api_router.include_router(auth.router)
 api_router.include_router(scene.router, dependencies=logged_in)
+api_router.include_router(history.router, dependencies=logged_in)
 api_router.include_router(reference.router)
 app.include_router(api_router)
 app.include_router(ws.router)

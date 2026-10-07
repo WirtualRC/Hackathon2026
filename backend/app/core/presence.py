@@ -85,6 +85,20 @@ def next_location(
     return current
 
 
+def apply_access(
+    locations: dict[int, PersonLocation], event: AccessEvent, index: PresenceIndex
+) -> bool:
+    """Update `locations` in place from one event. False if the reader is unknown."""
+    role = index.reader_role(event.sensor_id)
+    if role is None:
+        return False
+    current = locations.get(event.employee_id, OFF_SITE)
+    locations[event.employee_id] = next_location(
+        current, event, role, index.corridor_of, index.room_floor
+    )
+    return True
+
+
 def build_presence_map(locations: Mapping[int, PersonLocation]) -> dict[str, list[int]]:
     """{str(room_id): [employee_id, ...], "outdoor": [...]}. Off-site people are omitted."""
     presence: dict[str, list[int]] = {OUTDOOR_KEY: []}

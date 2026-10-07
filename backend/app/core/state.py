@@ -6,11 +6,10 @@ from app.core import bus as topics
 from app.core.bus import EventBus
 from app.core.clock import get_clock, is_clock_initialized
 from app.core.presence import (
-    OFF_SITE,
     PersonLocation,
     PresenceIndex,
+    apply_access,
     build_presence_map,
-    next_location,
 )
 from app.models.enums import IncidentStatus
 from app.schemas.ws import (
@@ -52,14 +51,8 @@ class LiveState:
         if self._index is None:
             logger.warning("access event ignored: world index is not set")
             return
-        role = self._index.reader_role(event.sensor_id)
-        if role is None:
+        if not apply_access(self.locations, event, self._index):
             logger.warning("access event ignored: unknown reader %s", event.sensor_id)
-            return
-        current = self.locations.get(event.employee_id, OFF_SITE)
-        self.locations[event.employee_id] = next_location(
-            current, event, role, self._index.corridor_of, self._index.room_floor
-        )
 
     def apply_incident(self, msg: IncidentMessage) -> None:
         incident = msg.incident
