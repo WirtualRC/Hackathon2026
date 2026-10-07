@@ -33,6 +33,8 @@ async def reset_db(session: AsyncSession) -> None:
     """Empty every table (reference data, telemetry, incidents, users)."""
     tables = ", ".join(t.name for t in Base.metadata.sorted_tables)
     await session.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
+    # Ids restart from 1: objects loaded before the reset must not clash with new ones.
+    session.expunge_all()
 
 
 async def is_seeded(session: AsyncSession) -> bool:

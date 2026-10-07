@@ -225,7 +225,7 @@ tasks/                   # пошаговые задачи для ИИ-аген�
 - [x] **M** `config.py`, подключение к БД, базовый класс моделей, Alembic.
 - [x] **M** Модели всех справочников и телеметрии, первая миграция. Hypertables создаются через `op.execute("SELECT create_hypertable(...)")`.
 - [x] **M** `core/bus.py`, `core/state.py`, `core/clock.py`. Это общий фундамент, B начинает пользоваться им к обеду.
-- [ ] **M** `GET /api/scene` — сразу, чтобы C мог строить сцену из реальных данных.
+- [x] **M** `GET /api/scene` — сразу, чтобы C мог строить сцену из реальных данных.
 - [ ] **M** WebSocket `/ws/live`: `snapshot` + `tick` из `state` (пока без авторизации).
 - [ ] **M** `storage/writer.py`: пакетная запись `vehicle_positions` и `sensor_readings`.
 
