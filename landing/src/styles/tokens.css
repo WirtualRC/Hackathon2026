@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+
+  /* Daylight world */
+  --concrete: #edf0f3;
+  --concrete-deep: #e1e6eb;
+  --paper: #fafbfc;
+  --ink: #13203b;
+  --ink-soft: #46526d;
+  --line: rgb(19 32 59 / 16%);
+  --marking: #ffc21a;
+  --cobalt: #2647f0;
+  --cobalt-deep: #1a33c2;
+  --alert: #ff4a2b;
+
+  /* Product world (matches the dispatcher UI) */
+  --dispatch: #0b0e14;
+  --dispatch-raised: #141a24;
+  --dispatch-line: rgb(255 255 255 / 10%);
+  --dispatch-text: #e6eaf0;
+  --dispatch-muted: #8a94a6;
+  --signal: #22b8cf;
+
+  --font-display: 'Tektur Variable', 'Arial Narrow', sans-serif;
+  --font-text: 'Golos Text Variable', system-ui, sans-serif;
+
+  /* Modular scale 1.333 */
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-42: 2.625rem;
+  --fs-56: 3.5rem;
+  --fs-75: 4.6875rem;
+  --fs-hero: clamp(3rem, 6.8vw, 7.5rem);
+  --fs-h2: clamp(2.25rem, 4.6vw, 4.6875rem);
+
+  --gutter: 16px;
+  --max: 1440px;
+  --nav-h: 64px;
+
+  --r-field: 2px;
+  --r-button: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 960px) {
+  :root {
+    --gutter: 48px;
+    --nav-h: 72px;
+  }
+}

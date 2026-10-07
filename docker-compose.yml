@@ -17,5 +17,12 @@ services:
       retries: 10
     restart: unless-stopped
 
+  # Promo site, independent of the dispatcher app.
+  landing:
+    build: ./landing
+    ports:
+      - "${LANDING_PORT:-8090}:80"
+    restart: unless-stopped
+
 volumes:
   pgdata:

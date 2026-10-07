@@ -1,0 +1,57 @@
+.wrap {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.glass polygon {
+  fill-opacity: 0.55;
+}
+
+.dot {
+  fill: var(--cobalt);
+  stroke: #fff;
+  stroke-width: 2.5;
+  transition:
+    fill 200ms var(--ease-out),
+    r 200ms var(--ease-out);
+}
+
+.halo {
+  fill: var(--marking);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.spot[data-active] .dot {
+  fill: var(--ink);
+  r: 8;
+}
+
+.spot[data-active] .halo {
+  opacity: 0.55;
+  animation: ping 1.6s var(--ease-out) infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot[data-active] .halo {
+    animation: none;
+  }
+}

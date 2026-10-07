@@ -1,4 +1,5 @@
-import { api, authHeaders, unwrap } from './client';
+import { api, unwrap } from './client';
+import { fetchIncidents } from './incidents';
 import type { HistoryChunk } from './historyTypes';
 import type { IncidentDTO } from './wsTypes';
 
@@ -20,28 +21,11 @@ export async function fetchHistoryChunk(
   ) as Promise<HistoryChunk>;
 }
 
-const toMs = (v: unknown): number | null =>
-  typeof v === 'number' ? v : typeof v === 'string' ? Date.parse(v) : null;
-
-/** Incidents started in [from, to] for timeline marks (GET /api/incidents, B-12). */
+/** Incidents started in [from, to) for timeline marks (GET /api/incidents). */
 export async function fetchIncidentsInRange(from: number, to: number): Promise<IncidentDTO[]> {
   if (import.meta.env.MODE === 'mock') {
     const { mockIncidentsInRange } = await import('../mock/mockHistory');
     return mockIncidentsInRange(from, to);
   }
-  const qs = new URLSearchParams({
-    from: new Date(from).toISOString(),
-    to: new Date(to).toISOString(),
-  });
-  // B-12 is not in the OpenAPI schema yet: plain fetch with the session token.
-  const res = await fetch(`/api/incidents?${qs}`, { headers: authHeaders() });
-  if (!res.ok) throw new Error(`GET /api/incidents: ${res.status}`);
-  // REST timestamps are ISO 8601; the UI works in epoch ms like the WS contract.
-  const raw = (await res.json()) as Record<string, unknown>[];
-  return raw.map((r) => ({
-    ...(r as unknown as IncidentDTO),
-    started_at: toMs(r.started_at) ?? 0,
-    acknowledged_at: toMs(r.acknowledged_at),
-    resolved_at: toMs(r.resolved_at),
-  }));
+  return fetchIncidents({ from, to, limit: 1000 });
 }

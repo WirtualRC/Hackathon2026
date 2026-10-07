@@ -248,6 +248,135 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/incidents': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Incidents
+     * @description Newest first.
+     */
+    get: operations['list_incidents_api_incidents_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/incidents/{incident_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Incident */
+    get: operations['get_incident_api_incidents__incident_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /**
+     * Patch Incident
+     * @description Status: new -> acknowledged -> resolved or new -> resolved (else 409).
+     */
+    patch: operations['patch_incident_api_incidents__incident_id__patch'];
+    trace?: never;
+  };
+  '/api/incidents/{incident_id}/comments': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add Comment */
+    post: operations['add_comment_api_incidents__incident_id__comments_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/scenarios': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Scenarios */
+    get: operations['list_scenarios_api_demo_scenarios_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/scenarios/{name}/run': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Run Scenario */
+    post: operations['run_scenario_api_demo_scenarios__name__run_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/stop': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Stop Scenarios
+     * @description Stop all scenarios and put the world back to normal.
+     */
+    post: operations['stop_scenarios_api_demo_stop_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/demo/sim': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Set Sim Speed */
+    post: operations['set_sim_speed_api_demo_sim_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/buildings': {
     parameters: {
       query?: never;
@@ -766,6 +895,11 @@ export interface components {
       type: 'checkpoint';
       event: components['schemas']['CheckpointEvent'];
     };
+    /** CommentIn */
+    CommentIn: {
+      /** Text */
+      text: string;
+    };
     /** EmployeeBriefDTO */
     EmployeeBriefDTO: {
       /** Id */
@@ -886,6 +1020,20 @@ export interface components {
       /** Text */
       text: string;
     };
+    /** IncidentCommentOut */
+    IncidentCommentOut: {
+      /** User Id */
+      user_id: number;
+      /** User Name */
+      user_name: string;
+      /**
+       * Ts
+       * Format: date-time
+       */
+      ts: string;
+      /** Text */
+      text: string;
+    };
     /** IncidentDTO */
     IncidentDTO: {
       /** Id */
@@ -941,6 +1089,60 @@ export interface components {
        */
       action: 'created' | 'updated';
       incident: components['schemas']['IncidentDTO'];
+    };
+    /** IncidentOut */
+    IncidentOut: {
+      /** Id */
+      id: number;
+      type: components['schemas']['IncidentType'];
+      severity: components['schemas']['IncidentSeverity'];
+      status: components['schemas']['IncidentStatus'];
+      /**
+       * Started At
+       * Format: date-time
+       */
+      started_at: string;
+      /** Acknowledged At */
+      acknowledged_at: string | null;
+      /** Resolved At */
+      resolved_at: string | null;
+      /** Dedup Key */
+      dedup_key: string;
+      /** Building Id */
+      building_id: number | null;
+      /** Room Id */
+      room_id: number | null;
+      /** X */
+      x: number | null;
+      /** Y */
+      y: number | null;
+      /** Floor */
+      floor: number | null;
+      /** Vehicle Id */
+      vehicle_id: number | null;
+      /** Employee Id */
+      employee_id: number | null;
+      /** Sensor Id */
+      sensor_id: number | null;
+      /** Title */
+      title: string;
+      /** Details */
+      details: {
+        [key: string]: unknown;
+      };
+      /** Assignee User Id */
+      assignee_user_id: number | null;
+      /** Comments */
+      comments: components['schemas']['IncidentCommentOut'][];
+    };
+    /**
+     * IncidentPatch
+     * @description Only the fields present are changed; `assignee_user_id: null` unassigns.
+     */
+    IncidentPatch: {
+      status?: components['schemas']['IncidentStatus'] | null;
+      /** Assignee User Id */
+      assignee_user_id?: number | null;
     };
     /**
      * IncidentSeverity
@@ -1109,6 +1311,29 @@ export interface components {
       /** Access Level */
       access_level?: number | null;
     };
+    /** ScenarioInfo */
+    ScenarioInfo: {
+      /** Name */
+      name: string;
+      /** Title */
+      title: string;
+      /** Description */
+      description: string;
+      /** Running */
+      running: boolean;
+    };
+    /** ScenarioStarted */
+    ScenarioStarted: {
+      /** Name */
+      name: string;
+      /** Title */
+      title: string;
+    };
+    /** ScenariosStopped */
+    ScenariosStopped: {
+      /** Stopped */
+      stopped: string[];
+    };
     /** SceneDTO */
     SceneDTO: {
       site: components['schemas']['SiteDTO'];
@@ -1251,6 +1476,19 @@ export interface components {
      * @enum {string}
      */
     ShiftType: 'day' | 'night' | 'office';
+    /** SimSpeedIn */
+    SimSpeedIn: {
+      /**
+       * Speed
+       * @enum {integer}
+       */
+      speed: 1 | 5 | 10 | 30;
+    };
+    /** SimSpeedOut */
+    SimSpeedOut: {
+      /** Speed */
+      speed: number;
+    };
     /** SiteDTO */
     SiteDTO: {
       /** Name */
@@ -1959,6 +2197,252 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['SensorSeries'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_incidents_api_incidents_get: {
+    parameters: {
+      query?: {
+        /** @description comma-separated statuses */
+        status?: string[] | null;
+        /** @description comma-separated types */
+        type?: string[] | null;
+        /** @description comma-separated severities */
+        severity?: string[] | null;
+        /** @description started at or after, ISO 8601 */
+        from?: string | null;
+        /** @description started before, ISO 8601 */
+        to?: string | null;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['IncidentOut'][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_incident_api_incidents__incident_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        incident_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['IncidentOut'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  patch_incident_api_incidents__incident_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        incident_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['IncidentPatch'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['IncidentOut'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  add_comment_api_incidents__incident_id__comments_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        incident_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CommentIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['IncidentOut'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_scenarios_api_demo_scenarios_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScenarioInfo'][];
+        };
+      };
+    };
+  };
+  run_scenario_api_demo_scenarios__name__run_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScenarioStarted'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  stop_scenarios_api_demo_stop_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScenariosStopped'];
+        };
+      };
+    };
+  };
+  set_sim_speed_api_demo_sim_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SimSpeedIn'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SimSpeedOut'];
         };
       };
       /** @description Validation Error */

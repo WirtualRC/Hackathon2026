@@ -2,6 +2,8 @@
 
 Информационная система мониторинга логистической инфраструктуры предприятия (хакатон 2026, 3 дня, 3 разработчика). 3D-диспетчерская в браузере. Данные с датчиков генерирует симулятор внутри бэкенда.
 
+`landing/` — отдельный промо-сайт продукта «Ракурс» для заказчиков (задачи L-xx в [tasks/L-landing.md](tasks/L-landing.md)). Он **не импортирует** код из `frontend/` и не ходит в бэкенд, у него свои зависимости (GSAP, Lenis, R3F) и своя светлая дизайн-система.
+
 **Полный план, контракт данных и распределение задач — в [PLAN.md](PLAN.md). Пошаговые задачи для агента (F-xx, A-xx, B-xx, C-xx, Z-xx) и протокол их выполнения — в [tasks/README.md](tasks/README.md).** Получив задачу по ID или роли, следуй этому протоколу. Перед изменением API, WebSocket-сообщений или моделей БД сверься с разделом 3 PLAN.md. Если изменение расходится с контрактом, сначала скажи об этом пользователю.
 
 Приоритет проекта — **эффектное и стабильное демо на ноутбуке**, а не продакшен-надёжность. Не усложняй: никаких микросервисов, очередей, кешей и абстракций «на будущее».
@@ -27,7 +29,8 @@ uv run alembic upgrade head
 uv run python -m app.seed.seed          # загрузить enterprise.json + пользователей (--reset: очистить всё)
 uv run python -m app.seed.generate_enterprise   # перегенерировать enterprise.json (--preview out.svg)
 uv run uvicorn app.main:app --reload    # http://localhost:8000, docs: /docs
-uv run python scripts/ws_probe.py --n 5 --token <jwt>   # первые сообщения /ws/live
+uv run python scripts/ws_probe.py --n 5 --token <jwt> [--filter checkpoint,incident]   # сообщения /ws/live
+uv run python -m scripts.incident_stats --minutes 50 [--check]   # инциденты по типам за N мин симуляции
 uv run python -m scripts.fake_history --minutes 60 --clear   # синтетическая телеметрия до SIM_START (без симулятора)
 uv run pytest                           # тесты @db идут на TEST_DATABASE_URL, без БД пропускаются
 uv run ruff check . && uv run ruff format .
@@ -39,8 +42,15 @@ npm run dev:mock                        # то же без бэкенда: ми�
 npm run gen:api                         # TS-типы из OpenAPI бэкенда (бэкенд должен быть запущен)
 npm run lint && npm run build && npm test   # lint = oxlint, test = vitest
 
+# Промо-сайт (из landing/), независим от диспетчерской
+npm install
+npm run dev                             # http://localhost:5174 (?motion=0 — без анимаций, ?stats=1 — FPS)
+npm run lint && npm run build && npm test
+npm run capture                         # кадры диспетчерской в public/media (нужны uvicorn + `npx vite --port 5175` во frontend/), --video — ролик облёта
+node scripts/review.mjs --intro 1,3,6 --scroll 0.17,0.55 --els '#order'   # скриншоты лендинга для проверки
+
 # Всё целиком, как на демо
-docker compose up --build
+docker compose up --build               # лендинг — сервис landing на :8090
 ```
 
 MCP для Claude Code: `.mcp.json` подключает `postgres` ([postgres-mcp](https://github.com/crystaldba/postgres-mcp) через `uvx`, только чтение) к dev-БД. Если БД на 5433, добавь в `.claude/settings.local.json` строку `"env": {"DB_PORT": "5433"}`.
@@ -98,7 +108,7 @@ REST /api/* — справочники (CRUD), история, аналитик�
 - В `useFrame` не мутировать значения из `useMemo`/хуков (линтер React Compiler): материалы и объекты держать в `ref` или модульных константах.
 - Windows: имена файлов не должны различаться только регистром (`heatmap.ts` и `Heatmap.tsx` ломают сборку).
 - ECharts: модульная сборка `lib/echarts.ts`, компонент `widgets/EChart.tsx` (импорт `echarts-for-react/esm/core`).
-- Dev-параметры URL для проверки и скриншотов: `?speed=10` (мок), `?look=x,y,дистанция`, `?select=vehicle:3`, `?enter=2&floor=1`, `?replay=20`, `?hour=22`, `?tour=1`, `?track=3`, `?layers=heatmap,tracks`, `?stats=1`, `?fx=0`.
+- Dev-параметры URL для проверки и скриншотов: `?speed=10` (мок), `?look=x,y,дистанция`, `?select=vehicle:3`, `?enter=2&floor=1`, `?replay=20`, `?hour=22`, `?tour=1`, `?track=3`, `?layers=heatmap,tracks`, `?stats=1`, `?fx=0`, `?demo=1` (открыть демо-панель, она же `Ctrl+Shift+D` для admin).
 
 ### Общее
 - Идентификаторы, комментарии в коде и коммиты на английском. **Весь текст интерфейса на русском.**

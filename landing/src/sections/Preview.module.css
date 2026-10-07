@@ -1,0 +1,244 @@
+.preview {
+  background: var(--dispatch);
+  color: var(--dispatch-text);
+}
+
+.preview :focus-visible {
+  outline-color: var(--signal);
+}
+
+.inner {
+  display: grid;
+  gap: 32px;
+}
+
+.header {
+  display: grid;
+  gap: 20px;
+}
+
+.header h2 {
+  color: #fff;
+  max-width: 12em;
+}
+
+.lead {
+  max-width: 34em;
+  color: var(--dispatch-muted);
+}
+
+@media (min-width: 960px) {
+  .header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 48px;
+  }
+}
+
+/* ---- tabs ---- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--dispatch-line);
+}
+
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--dispatch-muted);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out);
+}
+
+.tab:hover {
+  color: var(--dispatch-text);
+}
+
+.tab[aria-selected='true'] {
+  color: #fff;
+  border-bottom-color: var(--marking);
+}
+
+/* ---- monitor ---- */
+
+.monitor {
+  padding: 8px;
+  background: #19202b;
+  border: 1px solid #2a3342;
+  border-radius: 12px;
+  box-shadow: 0 50px 90px -30px rgb(0 0 0 / 80%);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--dispatch-raised);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.shot[data-state='prev'] {
+  opacity: 1;
+  z-index: 1;
+}
+
+.shot[data-state='active'] {
+  opacity: 1;
+  z-index: 2;
+  animation: wipe 650ms var(--ease-out);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.caption {
+  max-width: 40em;
+  margin-top: -12px;
+  color: var(--dispatch-muted);
+  font-size: var(--fs-16);
+}
+
+/* ---- callouts ---- */
+
+.callouts {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: appear 400ms 450ms var(--ease-out) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.callout {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--marking);
+  box-shadow:
+    0 0 0 3px rgb(11 14 20 / 70%),
+    0 0 0 9px rgb(255 194 26 / 22%);
+}
+
+.calloutText {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: 230px;
+  padding: 6px 10px;
+  background: var(--marking);
+  color: var(--ink);
+  border-radius: 4px;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.callout[data-side='right'] .calloutText {
+  left: 26px;
+}
+
+.callout[data-side='left'] .calloutText {
+  right: 26px;
+}
+
+.calloutText::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  background: var(--marking);
+}
+
+.callout[data-side='right'] .calloutText::before {
+  right: 100%;
+}
+
+.callout[data-side='left'] .calloutText::before {
+  left: 100%;
+}
+
+@media (min-width: 960px) {
+  .callouts {
+    display: block;
+  }
+}
+
+/* ---- fly-over band ---- */
+
+.flyover {
+  position: relative;
+  margin: 0;
+  height: clamp(320px, 56vw, 720px);
+  overflow: hidden;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.flyover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--dispatch) 0%, rgb(11 14 20 / 0%) 55%),
+    linear-gradient(180deg, var(--dispatch) 0%, rgb(11 14 20 / 0%) 20%);
+}
+
+.flyoverText {
+  position: absolute;
+  inset: auto 0 clamp(32px, 6vw, 80px);
+  z-index: 1;
+}
+
+.flyoverText p {
+  max-width: 16em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 1;
+  color: #fff;
+  text-wrap: balance;
+}

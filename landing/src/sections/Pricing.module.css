@@ -1,0 +1,146 @@
+.pricing {
+  display: grid;
+  gap: 48px;
+}
+
+.header {
+  display: grid;
+  gap: 20px;
+}
+
+.planName {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-32);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1;
+}
+
+.planFor {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--fs-16);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.yes::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.no {
+  color: var(--ink-soft);
+}
+
+/* ---- table (wide) ---- */
+
+.table {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-16);
+}
+
+.table th,
+.table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table thead th {
+  padding-top: 28px;
+  vertical-align: bottom;
+}
+
+.table tbody th {
+  width: 18%;
+  font-weight: 600;
+}
+
+.table [data-featured] {
+  background: var(--marking);
+}
+
+.table [data-featured] .planFor,
+.table [data-featured] .no {
+  color: var(--ink);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+  padding-block: 24px 28px;
+}
+
+/* ---- cards (narrow) ---- */
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.card[data-featured] {
+  background: var(--marking);
+}
+
+.card .planFor {
+  margin-top: -8px;
+}
+
+.card[data-featured] .planFor {
+  color: var(--ink);
+}
+
+.card dl {
+  display: grid;
+  margin: 0;
+  font-size: var(--fs-16);
+}
+
+.card dl > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.card dt {
+  font-weight: 600;
+}
+
+.card dd {
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 48px;
+  }
+
+  .table {
+    display: table;
+  }
+
+  .cards {
+    display: none;
+  }
+}

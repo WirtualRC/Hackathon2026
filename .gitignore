@@ -222,6 +222,7 @@ __marimo__/
 # Project
 node_modules/
 frontend/dist/
+landing/dist/
 *.local
 .vite/
 .venv/
