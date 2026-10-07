@@ -16,6 +16,8 @@ eggs/
 .eggs/
 lib/
 lib64/
+# Python packaging dirs above must not swallow JS source folders.
+!landing/src/lib/
 parts/
 sdist/
 var/

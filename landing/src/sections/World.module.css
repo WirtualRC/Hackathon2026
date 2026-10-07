@@ -20,7 +20,7 @@
 
 .fallback {
   background:
-    url('/media/hero-poster.webp') center / cover no-repeat,
+    url('/og.png') center / cover no-repeat,
     var(--concrete-deep);
 }
 
@@ -316,6 +316,29 @@
   align-items: flex-end;
   padding-bottom: clamp(28px, 7vh, 88px);
   pointer-events: none;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(237 240 243 / 92%) 0%,
+    rgb(237 240 243 / 70%) 30%,
+    rgb(237 240 243 / 0%) 62%
+  );
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .hero::before {
+    background: radial-gradient(
+      ellipse 60% 70% at 0% 100%,
+      rgb(237 240 243 / 85%) 0%,
+      rgb(237 240 243 / 0%) 70%
+    );
+  }
 }
 
 .heroInner {

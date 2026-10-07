@@ -189,6 +189,10 @@ frontend/
   package.json
   vite.config.ts         # прокси /api и /ws на :8000
   Dockerfile
+landing/                 # промо-сайт для заказчиков (независимый Vite-проект, сервис landing в compose)
+  src/hero/              # процедурный 3D-макет, интро и сюжет по скроллу
+  src/sections/          # секции страницы; тексты — src/content/
+  scripts/               # capture.mjs (кадры диспетчерской), review.mjs (скриншоты лендинга)
 docker-compose.yml
 PLAN.md
 CLAUDE.md

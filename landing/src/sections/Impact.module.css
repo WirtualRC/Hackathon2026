@@ -1,0 +1,177 @@
+.impact {
+  background: var(--concrete-deep);
+}
+
+.inner {
+  display: grid;
+  gap: 56px;
+}
+
+.header {
+  display: grid;
+  gap: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 56px;
+}
+
+@media (min-width: 960px) {
+  .header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 48px;
+  }
+
+  .grid {
+    grid-template-columns: 7fr 4fr;
+    gap: 96px;
+  }
+}
+
+/* ---- incident minute ---- */
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0 0 0 36px;
+  list-style: none;
+}
+
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline::after {
+  background: var(--ink);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+
+.event {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  opacity: calc(0.35 + 0.65 * clamp(0, (var(--p, 0) - var(--at)) * 12 + 1, 1));
+}
+
+.event::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--concrete-deep);
+  border: 2px solid var(--ink);
+  z-index: 1;
+}
+
+.event[data-alarm]::before {
+  background: var(--alert);
+  border-color: var(--alert);
+}
+
+.time {
+  font-size: var(--fs-24);
+  font-weight: 700;
+}
+
+.event[data-alarm] .time {
+  color: #c22c10;
+}
+
+.event p {
+  max-width: 34em;
+  color: var(--ink-soft);
+}
+
+/* ---- facts ---- */
+
+.facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  align-content: start;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.fact:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.fact dt {
+  font-size: var(--fs-42);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--fs-16);
+  color: var(--ink-soft);
+}
+
+/* ---- cases ---- */
+
+.cases {
+  display: grid;
+  gap: 12px;
+}
+
+.casesNote {
+  font-size: var(--fs-16);
+  color: var(--ink-soft);
+}
+
+.caseList {
+  display: grid;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.case {
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+}
+
+.case h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1.15;
+}
+
+.case p {
+  max-width: 34em;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 960px) {
+  .caseList {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}

@@ -1,6 +1,7 @@
 // Screenshots of the landing for visual review: intro frames and scroll positions.
 // Usage: node scripts/review.mjs [--url http://localhost:5174] [--out ../.review] [--width 1440]
 //        [--intro 0.6,1.6,2.6,3.6,5] [--scroll 0,0.17,0.36] [--sections] [--query motion=0]
+//        [--els '#sensors,#order']
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -39,7 +40,7 @@ for (const t of introTimes) {
   await page.screenshot({ path: `${out}/intro-${width}-${t}s.png` });
   console.log(`intro ${t}s`);
 }
-if (scrolls.length || args.sections)
+if (scrolls.length || args.sections || args.els)
   await page.waitForTimeout(Math.max(0, 6000 - (Date.now() - t0)));
 
 for (const p of scrolls) {
@@ -62,6 +63,16 @@ if (args.sections) {
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${out}/section-${width}-${id}.png`, fullPage: false });
     console.log(`section ${id}`);
+  }
+}
+if (args.els) {
+  for (const sel of args.els.split(',')) {
+    const el = page.locator(sel).first();
+    await el.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    const name = sel.replace(/[^a-z0-9]+/gi, '_');
+    await el.screenshot({ path: `${out}/el-${width}-${name}.png` });
+    console.log(`element ${sel}`);
   }
 }
 await browser.close();

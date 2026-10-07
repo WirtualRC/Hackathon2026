@@ -21,7 +21,9 @@ describe('story timeline', () => {
     for (let i = 1; i < chapterWindows.length; i++) {
       expect(chapterWindows[i][0]).toBeGreaterThan(chapterWindows[i - 1][1]);
     }
-    expect(keyframes.map((k) => k.at)).toEqual([...keyframes.map((k) => k.at)].sort((a, b) => a - b));
+    expect(keyframes.map((k) => k.at)).toEqual(
+      [...keyframes.map((k) => k.at)].sort((a, b) => a - b),
+    );
   });
 
   it('starts on the hero pose and ends on the exit pose', () => {

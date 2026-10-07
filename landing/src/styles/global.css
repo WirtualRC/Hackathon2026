@@ -87,7 +87,7 @@ textarea {
 }
 
 .section {
-  padding-block: clamp(80px, 12vw, 168px);
+  padding-block: clamp(72px, 10vw, 136px);
 }
 
 .lead {

@@ -1,0 +1,335 @@
+.order {
+  background: var(--marking);
+  color: var(--ink);
+}
+
+.order :focus-visible {
+  outline-color: var(--ink);
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .intro {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+}
+
+.intro h2 {
+  max-width: 9em;
+}
+
+.lead {
+  margin-top: 24px;
+  max-width: 28em;
+}
+
+.next {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding-left: 1.4em;
+  max-width: 28em;
+}
+
+.next li::marker {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* ---- panel ---- */
+
+.panel {
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--concrete);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.row {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.field label,
+.group legend {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid rgb(19 32 59 / 32%);
+  border-radius: var(--r-field);
+  background: var(--paper);
+  font-size: var(--fs-16);
+  transition: border-color 160ms var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--ink);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 0;
+  border-color: var(--cobalt);
+}
+
+.field[data-invalid] input {
+  border-color: #c22c10;
+}
+
+.hint {
+  font-size: var(--fs-14);
+  color: var(--ink-soft);
+}
+
+.error {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: #b3260c;
+}
+
+/* ---- segments and chips ---- */
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.group legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.segments,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segment,
+.chip {
+  position: relative;
+}
+
+.segment input,
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segment span,
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1.5px solid rgb(19 32 59 / 32%);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.segment input:checked + span,
+.chip input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--concrete);
+}
+
+.segment input:focus-visible + span,
+.chip input:focus-visible + span {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.chip input:checked + span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--marking);
+}
+
+/* ---- consent ---- */
+
+.consent label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: var(--fs-14);
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--ink);
+}
+
+.consent .error {
+  margin: 6px 0 0 32px;
+}
+
+/* ---- done ---- */
+
+.done {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.done h3 {
+  font-size: var(--fs-42);
+}
+
+.done h3:focus {
+  outline: none;
+}
+
+.number {
+  font-size: var(--fs-18);
+}
+
+.number :global(.num) {
+  font-weight: 700;
+}
+
+.done > p:not(.number) {
+  max-width: 32em;
+  color: var(--ink-soft);
+}
+
+.road {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 12px no-repeat;
+}
+
+.road::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--marking) 0 18px, transparent 18px 30px);
+}
+
+.truck {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 64px;
+  animation: drive 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s both;
+}
+
+@keyframes drive {
+  from {
+    translate: -80px 0;
+  }
+
+  to {
+    translate: calc(100cqw - 64px) 0;
+  }
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.mailButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--r-button);
+  background: var(--cobalt);
+  color: #fff;
+  font-size: var(--fs-16);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mailButton:hover {
+  background: var(--cobalt-deep);
+}
+
+.again {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-14);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truck {
+    animation: none;
+    translate: calc(100cqw - 64px) 0;
+  }
+}

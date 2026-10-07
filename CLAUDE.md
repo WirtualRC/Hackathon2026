@@ -2,6 +2,8 @@
 
 Информационная система мониторинга логистической инфраструктуры предприятия (хакатон 2026, 3 дня, 3 разработчика). 3D-диспетчерская в браузере. Данные с датчиков генерирует симулятор внутри бэкенда.
 
+`landing/` — отдельный промо-сайт продукта «Ракурс» для заказчиков (задачи L-xx в [tasks/L-landing.md](tasks/L-landing.md)). Он **не импортирует** код из `frontend/` и не ходит в бэкенд, у него свои зависимости (GSAP, Lenis, R3F) и своя светлая дизайн-система.
+
 **Полный план, контракт данных и распределение задач — в [PLAN.md](PLAN.md). Пошаговые задачи для агента (F-xx, A-xx, B-xx, C-xx, Z-xx) и протокол их выполнения — в [tasks/README.md](tasks/README.md).** Получив задачу по ID или роли, следуй этому протоколу. Перед изменением API, WebSocket-сообщений или моделей БД сверься с разделом 3 PLAN.md. Если изменение расходится с контрактом, сначала скажи об этом пользователю.
 
 Приоритет проекта — **эффектное и стабильное демо на ноутбуке**, а не продакшен-надёжность. Не усложняй: никаких микросервисов, очередей, кешей и абстракций «на будущее».
@@ -40,8 +42,15 @@ npm run dev:mock                        # то же без бэкенда: ми�
 npm run gen:api                         # TS-типы из OpenAPI бэкенда (бэкенд должен быть запущен)
 npm run lint && npm run build && npm test   # lint = oxlint, test = vitest
 
+# Промо-сайт (из landing/), независим от диспетчерской
+npm install
+npm run dev                             # http://localhost:5174 (?motion=0 — без анимаций, ?stats=1 — FPS)
+npm run lint && npm run build && npm test
+npm run capture                         # кадры диспетчерской в public/media (нужны uvicorn + `npx vite --port 5175` во frontend/), --video — ролик облёта
+node scripts/review.mjs --intro 1,3,6 --scroll 0.17,0.55 --els '#order'   # скриншоты лендинга для проверки
+
 # Всё целиком, как на демо
-docker compose up --build
+docker compose up --build               # лендинг — сервис landing на :8090
 ```
 
 MCP для Claude Code: `.mcp.json` подключает `postgres` ([postgres-mcp](https://github.com/crystaldba/postgres-mcp) через `uvx`, только чтение) к dev-БД. Если БД на 5433, добавь в `.claude/settings.local.json` строку `"env": {"DB_PORT": "5433"}`.
