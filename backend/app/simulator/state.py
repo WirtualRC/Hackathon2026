@@ -7,6 +7,7 @@ tick messages, LiveState and the rules engine keep references to them.
 from collections.abc import Mapping
 from typing import Any
 
+from app.core.presence import PersonLocation
 from app.core.thresholds import evaluate_sensor
 from app.models.enums import SensorStatus, VehicleStatus
 from app.schemas.ws import SensorState, TickMessage, VehicleState
@@ -27,6 +28,8 @@ class SimWorldState:
         self.restored: dict[int, SensorState] = dict(restored or {})
         # Sensors that are down (B-07 faults): their readings are swallowed.
         self.offline: set[int] = set()
+        # Where people are (kept across world reloads; mirrors LiveState presence).
+        self.people: dict[int, PersonLocation] = {}
         for sensor_id in world.sensors:
             self.sensors[sensor_id] = SensorState(id=sensor_id, value=None, status=SensorStatus.OK)
         # What sensors really measure; differs from `sensors` while a sensor is offline.
@@ -45,6 +48,7 @@ class SimWorldState:
             self.changed.add(sensor_id)
         self.changed &= self.sensors.keys()
         self.offline &= self.sensors.keys()
+        self.people = {k: v for k, v in self.people.items() if k in world.employees}
 
     # ------------------------------------------------------------ vehicles
 

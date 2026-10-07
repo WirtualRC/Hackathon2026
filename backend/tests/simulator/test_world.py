@@ -4,23 +4,14 @@ from random import Random
 
 import pytest
 import shapely
+from shapely.geometry import LineString, Polygon
+from shapely.geometry import Point as Point_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.enums import AccessDirection, AccessReaderRole, RoomType, VehicleType, ZoneType
 from app.simulator.geometry import Point, heading_of, polyline_length, random_point_in
-from app.simulator.world import World, load_world
+from app.simulator.world import FORBIDDING_ZONES, World, load_world
 from tests.factories import mini_world, seed_mini_world
-
-
-def sample(points: list[Point], step: float = 1.0) -> list[Point]:
-    """Points along a polyline every `step` metres."""
-    out = [points[0]]
-    for a, b in zip(points, points[1:], strict=False):
-        n = max(1, math.ceil(math.dist(a, b) / step))
-        out.extend(
-            (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(1, n + 1)
-        )
-    return out
 
 
 def test_path_between_any_two_docks(world: World) -> None:
@@ -114,22 +105,34 @@ def test_forbidden_zones(world: World) -> None:
 def test_regular_routes_avoid_forbidden_zones(world: World) -> None:
     """Agents never route through danger / restricted zones unless told to (B-11, B-15)."""
     roads = world.roads
+
+    def forbidden(vehicle_type: VehicleType) -> list[Polygon]:
+        return [
+            z.polygon
+            for z in world.zones.values()
+            if z.type in FORBIDDING_ZONES and vehicle_type not in z.allowed_vehicle_types
+        ]
+
+    def crosses(path: list[Point], zones: list[Polygon]) -> bool:
+        line = LineString(path) if len(path) > 1 else Point_(path[0])
+        return any(line.intersects(z) for z in zones)
+
     candidates = (
         roads.nodes_of_kind("entrance")
         + roads.nodes_of_kind("charger")
         + roads.nodes_of_kind("junction")
     )
+    ec_zones = forbidden(VehicleType.ELECTROCAR)
     ec_targets = [n for n in candidates if not world.is_forbidden(VehicleType.ELECTROCAR, *n.xy)]
     for a, b in permutations(ec_targets, 2):
-        for x, y in sample(roads.path(a.id, b.id)):
-            assert world.is_forbidden(VehicleType.ELECTROCAR, x, y) is None, (a.id, b.id)
+        assert not crosses(roads.path(a.id, b.id), ec_zones), (a.id, b.id)
 
+    truck_zones = forbidden(VehicleType.TRUCK)
     gate = roads.nodes_of_kind("gate")[0]
     outside = roads.nodes_of_kind("gate_outside")[0]
     for dock in roads.nodes_of_kind("dock"):
         for a, b in ((outside, gate), (gate, dock), (dock, gate), (gate, outside)):
-            for x, y in sample(roads.path(a.id, b.id)):
-                assert world.is_forbidden(VehicleType.TRUCK, x, y) is None, (a.id, b.id)
+            assert not crosses(roads.path(a.id, b.id), truck_zones), (a.id, b.id)
 
 
 def test_workplaces_are_allowed(world: World) -> None:

@@ -8,6 +8,7 @@ from app.simulator.agents.docks import DockRegistry
 from app.simulator.agents.electrocars import ElectrocarAgent
 from app.simulator.agents.energy import EnergyAgent
 from app.simulator.agents.faults import FaultsAgent
+from app.simulator.agents.people import PeopleAgent
 from app.simulator.agents.smoke import SmokeAgent
 from app.simulator.agents.storage import StorageAgent
 from app.simulator.agents.trucks import TripDispatcher, TruckAgent
@@ -31,6 +32,7 @@ def build_agents(ctx: SimContext) -> list[Agent]:
                 agents.append(ParkedAgent(ctx, vehicle))
     agents += trucks
     agents.append(TripDispatcher(ctx, trucks, docks, storage))
+    agents.append(PeopleAgent(ctx))
     agents += [storage, ClimateAgent(ctx), SmokeAgent(ctx), EnergyAgent(ctx)]
     # Last: a fault hides readings taken earlier in the same tick.
     agents.append(FaultsAgent(ctx))

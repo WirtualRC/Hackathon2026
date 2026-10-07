@@ -13,6 +13,10 @@ class SimConfig:
     # Cold rooms warm up while a dock gate of their warehouse is open, °C/s.
     cold_drift_per_s: float = 0.005
     cold_drift_max: float = 4.0
+    # Attempts to enter a room without access, per person on site per sim hour.
+    access_attempt_per_hour: float = 0.005
+    # People walk between readers at this speed, m/s.
+    walk_speed: float = 1.3
 
 
 DEFAULT_CONFIG = SimConfig()
