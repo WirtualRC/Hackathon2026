@@ -4,6 +4,7 @@ import type {
   IncidentSeverity,
   RoomType,
   SensorStatus,
+  VehicleStatus,
   VehicleType,
   ZoneType,
 } from './api/wsTypes';
@@ -51,6 +52,14 @@ export const vehicleColors: Record<VehicleType, string> = {
   forklift: '#fab005',
   electrocar: '#12b886',
   car: '#4c6ef5',
+};
+
+/** Vehicle states: KPI donut and analytics utilization share these. */
+export const vehicleStatusColors: Record<VehicleStatus, string> = {
+  moving: '#40c057',
+  idle: '#fab005',
+  loading: '#339af0',
+  offline: '#5c636a',
 };
 
 export const sensorStatusColors: Record<SensorStatus, string> = {
