@@ -4,6 +4,7 @@ import os
 # Before app imports (settings are cached): tests must not write live telemetry into the
 # dev database through the app lifespan.
 os.environ["WRITER_ENABLED"] = "false"
+os.environ["SIM_ENABLED"] = "false"
 os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-bytes"
 from collections.abc import AsyncIterator, Iterator
 
