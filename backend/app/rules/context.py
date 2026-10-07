@@ -36,6 +36,10 @@ class RuleContext:
         start = self._since.setdefault(key, ts)
         return (ts - start) / 1000
 
+    def is_active(self, key: str) -> bool:
+        """The last finding for `key` was active."""
+        return key in self._active
+
     def report(self, key: str, active: bool) -> bool:
         """Whether to emit a finding: always while active, once when it stops."""
         if active:
