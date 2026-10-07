@@ -1,16 +1,42 @@
+import asyncio
+import contextlib
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, FastAPI
 
-from app.api import scene
+from app.api import scene, ws
+from app.config import get_settings
+from app.core.bus import get_bus
+from app.core.clock import init_clock
+from app.core.state import get_state
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    # TODO: start background tasks here (simulator, rules engine, storage writer,
-    # WebSocket broadcaster) and cancel them on shutdown.
-    yield
+    settings = get_settings()
+    init_clock(settings)
+    bus = get_bus()
+    get_state().attach(bus)
+
+    # Subscribe before any task runs, so nothing published from now on is missed.
+    tasks = [
+        asyncio.create_task(
+            ws.run_broadcaster(bus.subscribe(*ws.LIVE_TOPICS), ws.get_hub()), name="ws-broadcaster"
+        )
+    ]
+    # TODO(B-04, B-09): simulator and rules engine tasks.
+    try:
+        yield
+    finally:
+        for task in tasks:
+            task.cancel()
+        for task in tasks:
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
 
 
 app = FastAPI(title="Logistics Monitor", lifespan=lifespan)
@@ -25,3 +51,4 @@ async def health() -> dict[str, str]:
 
 api_router.include_router(scene.router)
 app.include_router(api_router)
+app.include_router(ws.router)

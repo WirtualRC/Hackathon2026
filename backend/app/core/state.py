@@ -34,6 +34,7 @@ class LiveState:
         self.open_incidents: dict[int, IncidentDTO] = {}
         self.last_tick_ts: int | None = None
         self._index: PresenceIndex | None = None
+        self._attached: list[EventBus] = []
 
     def set_world_index(self, index: PresenceIndex) -> None:
         """Called by the simulator after (re)loading the world."""
@@ -84,6 +85,10 @@ class LiveState:
         )
 
     def attach(self, bus: EventBus) -> None:
+        """Idempotent: the app lifespan may run several times in one process (tests)."""
+        if bus in self._attached:
+            return
+        self._attached.append(bus)
         bus.add_sync_handler(topics.TICK, self.apply_tick)
         bus.add_sync_handler(topics.ACCESS, self.apply_access)
         bus.add_sync_handler(topics.INCIDENT, self.apply_incident)
