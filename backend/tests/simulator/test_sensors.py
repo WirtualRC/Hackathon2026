@@ -10,9 +10,9 @@ from app.simulator.agents.trucks import TripDispatcher
 from app.simulator.config import SimConfig
 from app.simulator.state import SimWorldState
 from app.simulator.world import World
-from tests.simulator.harness import make_harness
+from tests.simulator.harness import CALM, make_harness
 
-NO_FAULTS = SimConfig(fault_rate_per_hour=0)
+NO_FAULTS = CALM
 
 
 def readings(ticks: list[TickMessage], sensor_id: int) -> list[tuple[int, float | None, str]]:

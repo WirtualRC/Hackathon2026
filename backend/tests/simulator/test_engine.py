@@ -8,7 +8,7 @@ from app.seed.generate_enterprise import load
 from app.simulator.agents.base import Emit
 from app.simulator.agents.electrocars import ElectrocarAgent, Phase
 from app.simulator.world import World
-from tests.simulator.harness import make_harness
+from tests.simulator.harness import CALM, make_harness
 
 
 def test_ticks_follow_the_contract(world: World) -> None:
@@ -33,7 +33,7 @@ def test_tick_timestamps_follow_the_clock(world: World) -> None:
 
 
 def test_electrocars_drive_smoothly(world: World) -> None:
-    h = make_harness(world)
+    h = make_harness(world, config=CALM)
     electrocars = {v.id: v for v in world.vehicles.values() if v.type == VehicleType.ELECTROCAR}
     prev = {v.id: v for v in h.sim.state.vehicles.values()}
     moved = set()
@@ -43,7 +43,8 @@ def test_electrocars_drive_smoothly(world: World) -> None:
                 continue
             p = prev[v.id]
             step = math.dist((p.x, p.y), (v.x, v.y))
-            assert step <= electrocars[v.id].max_speed / 3.6 + 1e-6
+            # Positions are rounded to 1 cm in VehicleState.
+            assert step <= electrocars[v.id].max_speed / 3.6 + 0.02
             if step > 0:
                 moved.add(v.id)
                 assert v.floor == 0

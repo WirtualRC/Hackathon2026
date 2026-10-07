@@ -9,11 +9,10 @@ from app.schemas.ws import CheckpointMessage
 from app.simulator.agents.docks import DockRegistry
 from app.simulator.agents.storage import Operation, StorageAgent
 from app.simulator.agents.trucks import Phase, TripDispatcher, TruckAgent
-from app.simulator.config import SimConfig
 from app.simulator.world import World
-from tests.simulator.harness import Harness, make_harness
+from tests.simulator.harness import CALM, Harness, make_harness
 
-NO_FAULTS = SimConfig(fault_rate_per_hour=0)
+NO_FAULTS = CALM
 CYCLE = list(Phase)  # OFFLINE -> ARRIVING -> ... -> LEAVING -> OFFLINE
 
 

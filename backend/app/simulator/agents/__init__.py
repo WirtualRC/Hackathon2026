@@ -12,7 +12,7 @@ from app.simulator.agents.forklifts import ForkliftAgent, home_warehouse
 from app.simulator.agents.people import PeopleAgent
 from app.simulator.agents.smoke import SmokeAgent
 from app.simulator.agents.storage import StorageAgent
-from app.simulator.agents.trucks import TripDispatcher, TruckAgent
+from app.simulator.agents.trucks import TripDispatcher, TruckAgent, UnknownTrucks
 
 
 def build_agents(ctx: SimContext) -> list[Agent]:
@@ -35,6 +35,8 @@ def build_agents(ctx: SimContext) -> list[Agent]:
                 agents.append(ParkedAgent(ctx, vehicle))
     agents += trucks
     agents.append(TripDispatcher(ctx, trucks, docks, storage))
+    if has_gate:
+        agents.append(UnknownTrucks(ctx))
     agents.append(PeopleAgent(ctx))
     agents += [storage, ClimateAgent(ctx), SmokeAgent(ctx), EnergyAgent(ctx)]
     # Last: a fault hides readings taken earlier in the same tick.

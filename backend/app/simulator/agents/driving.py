@@ -49,12 +49,19 @@ class RoadVehicle:
     ) -> None:
         """Drive from the current position to a road node (optionally through `via`)."""
         roads = self.ctx.world.roads
+        start = roads.nearest_node(self.x, self.y)
         if via:
-            # A detour off the graph: rejoin the roads at the node nearest to its end.
+            # A detour off the graph: by road to the node nearest to the detour, through
+            # its points, back to the roads at the node nearest to its end.
+            leave = roads.nearest_node(*via[0])
             rejoin = roads.nearest_node(*via[-1])
-            points = [self.xy, *via, *roads.path(rejoin.id, node_id)]
+            points = [
+                self.xy,
+                *roads.path(start.id, leave.id),
+                *via,
+                *roads.path(rejoin.id, node_id),
+            ]
         else:
-            start = roads.nearest_node(self.x, self.y)
             points = [self.xy, *roads.path(start.id, node_id)]
         self.drive_along(points, cruise_kmh, obey_limits=obey_limits)
 

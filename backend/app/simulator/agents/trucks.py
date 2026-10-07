@@ -11,6 +11,7 @@ from app.core import bus as topics
 from app.core.clock import to_epoch_ms
 from app.models.enums import AccessDirection, VehicleStatus
 from app.schemas.ws import CheckpointEvent, CheckpointMessage
+from app.seed.generate_enterprise import make_plate
 from app.simulator.agents.base import Emit, SimContext
 from app.simulator.agents.docks import DockRegistry
 from app.simulator.agents.driving import RoadVehicle
@@ -75,6 +76,8 @@ class TruckAgent(RoadVehicle):
         self.wait = 0.0
         self.cruise = rng.uniform(*CRUISE_KMH)
         self.trips_done = 0
+        # This trip the driver ignores speed limits on the site (B-11).
+        self.speeding = False
         if prev is not None and prev.status != VehicleStatus.OFFLINE:
             # On the site when the world was reloaded: the trip is dropped, drive out.
             self.route_to(self.gate.id, self.cruise)
@@ -91,8 +94,16 @@ class TruckAgent(RoadVehicle):
         self.docks.book(trip.dock.id, self.vehicle.id)
         self.x, self.y = self.outside.xy
         self.energy = max(self.energy, self.rng.uniform(70, 100))  # refuelled off the site
+        self.speeding = self.rng.random() < self.ctx.config.speeding_trip_p
         self.route_to(self.gate.id, self.cruise)
         self.phase = Phase.ARRIVING
+
+    def _drive_on_site(self, node_id: str) -> None:
+        if self.speeding:
+            fast = self.cruise * self.ctx.config.speeding_factor
+            self.route_to(node_id, fast, obey_limits=False)
+        else:
+            self.route_to(node_id, self.cruise)
 
     def step(self, now: datetime, dt: float, emit: Emit) -> None:
         match self.phase:
@@ -113,7 +124,10 @@ class TruckAgent(RoadVehicle):
             case Phase.TO_DOCK:
                 assert self.trip is not None
                 self.docks.open(self.trip.dock.id, self.vehicle.id)
-                self.phase, self.wait = Phase.LOADING, self.rng.uniform(*LOADING_S)
+                cfg = self.ctx.config
+                long = self.rng.random() < cfg.long_loading_p
+                duration = cfg.long_loading_s if long else LOADING_S
+                self.phase, self.wait = Phase.LOADING, self.rng.uniform(*duration)
             case Phase.TO_GATE:
                 self.phase, self.wait = Phase.AT_GATE_OUT, self.rng.uniform(*GATE_STOP_OUT_S)
             case Phase.LEAVING:
@@ -128,13 +142,13 @@ class TruckAgent(RoadVehicle):
                 self._checkpoint(now, AccessDirection.IN, emit)
                 dock_node = self.ctx.world.roads.node_by_ref("dock", self.trip.dock.code)
                 assert dock_node is not None
-                self.route_to(dock_node.id, self.cruise)
+                self._drive_on_site(dock_node.id)
                 self.phase = Phase.TO_DOCK
             case Phase.LOADING:
                 assert self.trip is not None
                 self.storage.apply_trip(self.trip.warehouse_id, self.trip.operation, self.rng)
                 self.docks.release(self.trip.dock.id)
-                self.route_to(self.gate.id, self.cruise)
+                self._drive_on_site(self.gate.id)
                 self.phase = Phase.TO_GATE
             case Phase.AT_GATE_OUT:
                 self._checkpoint(now, AccessDirection.OUT, emit)
@@ -155,6 +169,40 @@ class TruckAgent(RoadVehicle):
             allowed=True,
         )
         emit(topics.CHECKPOINT, CheckpointMessage(event=event))
+
+
+class UnknownTrucks:
+    """Now and then a truck with an unknown plate shows up at the checkpoint and is turned
+    away: an LPR event without a vehicle (it never enters the site)."""
+
+    def __init__(self, ctx: SimContext) -> None:
+        self.ctx = ctx
+        self.rng = ctx.child_rng()
+        self.known = {v.plate for v in ctx.world.vehicles.values()}
+
+    def step(self, now: datetime, dt: float, emit: Emit) -> None:
+        if self.rng.random() < self.ctx.config.unknown_truck_per_hour * dt / 3600:
+            self.arrive(now, emit)
+
+    def arrive(self, now: datetime, emit: Emit) -> str | None:
+        """Publish the refused arrival; returns the plate (demo scenarios use this too)."""
+        camera = self.ctx.world.lpr(AccessDirection.IN)
+        if camera is None:
+            return None
+        plate = make_plate(self.rng)
+        while plate in self.known:
+            plate = make_plate(self.rng)
+        event = CheckpointEvent(
+            ts=to_epoch_ms(now),
+            sensor_id=camera.id,
+            plate=plate,
+            vehicle_id=None,
+            direction=AccessDirection.IN,
+            recognized=True,
+            allowed=False,
+        )
+        emit(topics.CHECKPOINT, CheckpointMessage(event=event))
+        return plate
 
 
 class TripDispatcher:

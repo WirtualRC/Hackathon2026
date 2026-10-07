@@ -4,15 +4,15 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from app.core import bus as topics
-from app.core.presence import OFF_SITE, InRoom, PersonLocation, apply_access
+from app.core.presence import OFF_SITE, OUTDOOR, InRoom, PersonLocation, apply_access
 from app.models.enums import AccessDirection, AccessReaderRole, RoomType, ShiftType
 from app.schemas.ws import AccessEvent, AccessMessage
 from app.simulator.agents.people import PeopleAgent
 from app.simulator.config import SimConfig
 from app.simulator.world import World
-from tests.simulator.harness import START, Harness, make_harness
+from tests.simulator.harness import CALM, START, Harness, make_harness
 
-NO_FAULTS = SimConfig(fault_rate_per_hour=0)
+NO_FAULTS = CALM
 
 
 def access_events(h: Harness) -> list[AccessEvent]:
@@ -121,9 +121,15 @@ def test_every_granted_entry_is_allowed(world: World) -> None:
             assert e.granted == world.can_access(emp, reader, at, agent.ctx.tz)
         assert e.room_id == reader.room_id and e.building_id == reader.building_id
         assert e.card_id == emp.card_id
-    for e in denied:
-        assert world.reader_role(world.sensors[e.sensor_id]) == AccessReaderRole.ROOM
+    # Attempts happen at a room door or at the entrance of another building.
+    roles = {world.reader_role(world.sensors[e.sensor_id]) for e in denied}
+    assert roles <= {AccessReaderRole.ROOM, AccessReaderRole.BUILDING_ENTRANCE}
+    assert AccessReaderRole.BUILDING_ENTRANCE in roles
     assert_never_in_forbidden_room(world, agent)
+    # Turned away at a door, people go back to work: nobody is left standing outside.
+    run_until(h, at_local(h, 18, 30))
+    stuck = [p for p in agent.people.values() if p.location == OUTDOOR and not p.queue]
+    assert len(stuck) <= 2
 
 
 def test_people_visit_other_rooms(world: World) -> None:

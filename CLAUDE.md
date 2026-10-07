@@ -27,7 +27,8 @@ uv run alembic upgrade head
 uv run python -m app.seed.seed          # загрузить enterprise.json + пользователей (--reset: очистить всё)
 uv run python -m app.seed.generate_enterprise   # перегенерировать enterprise.json (--preview out.svg)
 uv run uvicorn app.main:app --reload    # http://localhost:8000, docs: /docs
-uv run python scripts/ws_probe.py --n 5 --token <jwt>   # первые сообщения /ws/live
+uv run python scripts/ws_probe.py --n 5 --token <jwt> [--filter checkpoint,incident]   # сообщения /ws/live
+uv run python -m scripts.incident_stats --minutes 50 [--check]   # инциденты по типам за N мин симуляции
 uv run python -m scripts.fake_history --minutes 60 --clear   # синтетическая телеметрия до SIM_START (без симулятора)
 uv run pytest                           # тесты @db идут на TEST_DATABASE_URL, без БД пропускаются
 uv run ruff check . && uv run ruff format .

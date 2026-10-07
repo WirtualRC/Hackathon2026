@@ -30,7 +30,7 @@ DOOR_S = (5.0, 15.0)  # room -> room on the same floor
 VISIT_EVERY_MIN = (20.0, 60.0)
 VISIT_P = 0.4
 VISIT_MIN = (5.0, 20.0)
-DENIED_PAUSE = timedelta(minutes=10)  # after a denied pass on the way, wait before retrying
+DENIED_PAUSE = timedelta(minutes=1)  # after a denied pass on the way, before going on
 
 
 @dataclass(frozen=True, slots=True)
@@ -299,16 +299,34 @@ class PeopleAgent:
         return p.rng.choice(options) if options else None
 
     def _maybe_try_forbidden(self, p: Person, now: datetime, dt: float, emit: Emit) -> None:
-        """Now and then someone tries a door they have no access to (and stays put)."""
+        """Now and then someone tries a door they have no access to: a room in the same
+        building (and stays put), or else another building (walks there, is turned away
+        and comes back)."""
         room = self._room(p.location)
         rate = self.ctx.config.access_attempt_per_hour
         if room is None or p.rng.random() >= rate * dt / 3600:
             return
-        allowed = self.ctx.world.allowed_rooms(p.emp)
+        world = self.ctx.world
+        allowed = world.allowed_rooms(p.emp)
         doors = [
             door
-            for r in self.ctx.world.rooms_of(room.building_id)
+            for r in world.rooms_of(room.building_id)
             if r.id not in allowed and (door := self._door(r)) is not None
         ]
         if doors:
             self.pass_reader(p, p.rng.choice(doors), IN, now, emit)
+            return
+        entrances = [
+            e
+            for b in world.buildings.values()
+            if b.id != room.building_id
+            and (e := world.entrance_reader(b.id)) is not None
+            and not world.can_access(p.emp, e, now, self.ctx.tz)
+        ]
+        if not entrances:
+            return
+        entrance = p.rng.choice(entrances)
+        passes = self._exit(p, room)
+        start = (passes[-1].reader.x, passes[-1].reader.y) if passes else p.pos
+        # Denied at the door: the plan stops there, and the person goes back to work.
+        self.plan(p, now, [*passes, Pass(self._walk(start, entrance), entrance, IN)])

@@ -4,11 +4,10 @@ import shapely
 
 from app.models.enums import VehicleStatus, VehicleType
 from app.simulator.agents.forklifts import ForkliftAgent, Phase
-from app.simulator.config import SimConfig
 from app.simulator.world import World
-from tests.simulator.harness import Harness, make_harness
+from tests.simulator.harness import CALM, Harness, make_harness
 
-NO_FAULTS = SimConfig(fault_rate_per_hour=0)
+NO_FAULTS = CALM
 
 
 def forklifts(h: Harness) -> list[ForkliftAgent]:
