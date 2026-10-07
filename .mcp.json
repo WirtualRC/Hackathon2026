@@ -3,7 +3,7 @@
     "postgres": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--with", "mcp<2", "postgres-mcp", "--access-mode=unrestricted"],
+      "args": ["--with", "mcp<2", "postgres-mcp", "--access-mode=restricted"],
       "env": {
         "DATABASE_URI": "postgresql://logistics:logistics@localhost:${DB_PORT:-5432}/logistics"
       }
