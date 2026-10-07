@@ -1,3 +1,4 @@
+import { api, authHeaders, unwrap } from './client';
 import type { HistoryChunk } from './historyTypes';
 import type { IncidentDTO } from './wsTypes';
 
@@ -14,10 +15,9 @@ export async function fetchHistoryChunk(
     const { mockHistoryChunk } = await import('../mock/mockHistory');
     return mockHistoryChunk(from, to, step);
   }
-  // TODO(A-10): switch to the openapi-fetch client with auth.
-  const res = await fetch(`/api/history/frames?from=${from}&to=${to}&step=${step}`);
-  if (!res.ok) throw new Error(`GET /api/history/frames: ${res.status}`);
-  return (await res.json()) as HistoryChunk;
+  return unwrap(
+    api.GET('/api/history/frames', { params: { query: { from, to, step } } }),
+  ) as Promise<HistoryChunk>;
 }
 
 const toMs = (v: unknown): number | null =>
@@ -33,7 +33,8 @@ export async function fetchIncidentsInRange(from: number, to: number): Promise<I
     from: new Date(from).toISOString(),
     to: new Date(to).toISOString(),
   });
-  const res = await fetch(`/api/incidents?${qs}`);
+  // B-12 is not in the OpenAPI schema yet: plain fetch with the session token.
+  const res = await fetch(`/api/incidents?${qs}`, { headers: authHeaders() });
   if (!res.ok) throw new Error(`GET /api/incidents: ${res.status}`);
   // REST timestamps are ISO 8601; the UI works in epoch ms like the WS contract.
   const raw = (await res.json()) as Record<string, unknown>[];

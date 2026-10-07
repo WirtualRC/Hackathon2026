@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { SCENE_QUERY_KEY, useSceneStore } from '../store/scene';
+import { api, unwrap } from './client';
 import type { SceneDTO } from './sceneTypes';
 
 // Mock mode (`npm run dev:mock`): keep the `import.meta.env.MODE === 'mock'` check inline
@@ -9,10 +10,8 @@ async function fetchScene(): Promise<SceneDTO> {
     const { getFixtureWorld } = await import('../mock/fixtureScene');
     return getFixtureWorld().scene;
   }
-  // TODO(A-10): switch to the openapi-fetch client with auth.
-  const res = await fetch('/api/scene');
-  if (!res.ok) throw new Error(`GET /api/scene: ${res.status}`);
-  return (await res.json()) as SceneDTO;
+  // openapi-fetch widens [x, y] tuples to number[]; the schema itself has tuples.
+  return unwrap(api.GET('/api/scene')) as Promise<SceneDTO>;
 }
 
 /** Loads the scene once and mirrors it into `useSceneStore` (indexes for the 3D scene). */

@@ -90,8 +90,9 @@ REST /api/* — справочники (CRUD), история, аналитик�
 - Сцена одинаково рисует LIVE и историю. Источник данных выбирается через стор (`store/live.ts` / `store/replay.ts`), а не ветвлением в компонентах.
 - Много одинаковых объектов (маркеры, люди) — через `InstancedMesh` / `<Instances>`.
 - Серверные данные REST загружаются через TanStack Query, без ручных `useEffect` + `fetch`.
+- REST — через `api/client.ts` (`api`, `unwrap`): openapi-fetch с токеном, на 401 — `logout()`. Типы — `api/generated.ts` (`npm run gen:api`, бэкенд запущен); `api/sceneTypes.ts` и `api/historyTypes.ts` — короткие алиасы над ним. Модели ответов на бэкенде наследуют `ResponseModel` (`app/schemas/base.py`), иначе поля со значением по умолчанию станут необязательными в TS.
 - UI-компоненты берутся из Mantine. Свои стили только там, где Mantine не хватает.
-- **Dev-мок** (`npm run dev:mock`, `src/mock/`): мир, live-поток и история без бэкенда по контракту §3. Динамический импорт мока — только с проверкой `import.meta.env.MODE === 'mock'` прямо на месте импорта, иначе мок попадёт в prod-бандл. REST-типы сцены и истории пока временные (`api/sceneTypes.ts`, `api/historyTypes.ts`) — заменить на `generated.ts` после A-04 / A-09.
+- **Dev-мок** (`npm run dev:mock`, `src/mock/`): мир, live-поток и история без бэкенда по контракту §3. Динамический импорт мока — только с проверкой `import.meta.env.MODE === 'mock'` прямо на месте импорта, иначе мок попадёт в prod-бандл. В мок-режиме пользователь — admin без логина (`store/auth.ts`).
 - Сцена и виджеты читают данные только через `DataSource` (`store/source.ts`): `getSource()` в `useFrame`, `useSourceVersion()` в React (≤ 1 раз/с). Применение WS-сообщений — чистые редьюсеры `store/liveState.ts`, общие для live и истории (`store/replay.ts`).
 - Подписи и тултипы над сценой — `scene/screenLabels.ts` (`useScreenAnchor`), **не** drei `<Html>` (теряет подписи под StrictMode).
 - В `useFrame` не мутировать значения из `useMemo`/хуков (линтер React Compiler): материалы и объекты держать в `ref` или модульных константах.
