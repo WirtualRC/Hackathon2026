@@ -955,6 +955,19 @@ export class MockEngine {
     return result;
   }
 
+  /** Stand-in for POST /api/incidents/{id}/comments. */
+  commentIncident(id: number, text: string): IncidentDTO {
+    const inc = [...this.incidents.values()].find((i) => i.id === id);
+    if (!inc) throw new Error('Инцидент закрыт или не найден');
+    inc.comments = [
+      ...inc.comments,
+      { user_id: 0, user_name: 'Администратор (мок)', ts: this.now, text },
+    ];
+    const result = { ...inc };
+    this.emit({ type: 'incident', action: 'updated', incident: result });
+    return result;
+  }
+
   private expireIncidents(out: WsMessage[]) {
     for (const [key, at] of this.autoResolve) if (this.now >= at) this.resolveIncident(key, out);
   }

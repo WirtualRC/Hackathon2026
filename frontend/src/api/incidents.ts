@@ -1,8 +1,10 @@
 // REST incidents (B-12): aliases over generated.ts and the conversion to the WS shape.
 // The UI works with IncidentDTO (epoch ms) everywhere, live and from REST alike.
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { filterIncidents } from '../store/incidents';
 import { api, unwrap } from './client';
 import type { components } from './generated';
-import type { IncidentDTO, IncidentStatus } from './wsTypes';
+import type { IncidentDTO, IncidentSeverity, IncidentStatus, IncidentType } from './wsTypes';
 
 type Schemas = components['schemas'];
 export type IncidentOut = Schemas['IncidentOut'];
@@ -22,15 +24,23 @@ export function incidentFromRest(r: IncidentOut): IncidentDTO {
 
 export interface IncidentFilter {
   status?: IncidentStatus[];
-  type?: string[];
-  severity?: string[];
+  type?: IncidentType[];
+  severity?: IncidentSeverity[];
   from?: number;
   to?: number;
   limit?: number;
 }
 
+export const INCIDENTS_QUERY_KEY = ['incidents'] as const;
+
 /** GET /api/incidents — newest first. */
 export async function fetchIncidents(filter: IncidentFilter = {}): Promise<IncidentDTO[]> {
+  if (import.meta.env.MODE === 'mock') {
+    const { mockIncidentsInRange } = await import('../mock/mockHistory');
+    const all = await mockIncidentsInRange(filter.from ?? 0, filter.to ?? Number.MAX_SAFE_INTEGER);
+    const sorted = filterIncidents(all, filter).sort((a, b) => b.started_at - a.started_at);
+    return sorted.slice(0, filter.limit ?? 200);
+  }
   const iso = (t: number | undefined) => (t === undefined ? undefined : new Date(t).toISOString());
   const join = (v: string[] | undefined) => (v && v.length ? [v.join(',')] : undefined);
   const rows = await unwrap(
@@ -67,6 +77,10 @@ export async function patchIncident(
 
 /** POST /api/incidents/{id}/comments. */
 export async function addIncidentComment(id: number, text: string): Promise<IncidentDTO> {
+  if (import.meta.env.MODE === 'mock') {
+    const { getMockEngine } = await import('../mock/mockEngine');
+    return getMockEngine().commentIncident(id, text);
+  }
   const row = await unwrap(
     api.POST('/api/incidents/{incident_id}/comments', {
       params: { path: { incident_id: id } },
@@ -74,4 +88,13 @@ export async function addIncidentComment(id: number, text: string): Promise<Inci
     }),
   );
   return incidentFromRest(row);
+}
+
+/** The incident list for the incidents page; refreshed on WS incident events (see page). */
+export function useIncidents(filter: IncidentFilter) {
+  return useQuery({
+    queryKey: [...INCIDENTS_QUERY_KEY, filter],
+    queryFn: () => fetchIncidents(filter),
+    placeholderData: keepPreviousData,
+  });
 }
