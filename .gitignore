@@ -225,3 +225,9 @@ frontend/dist/
 *.local
 .vite/
 .venv/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Playwright MCP snapshots and screenshots
+.playwright-mcp/

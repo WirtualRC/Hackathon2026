@@ -40,6 +40,8 @@ npm run lint && npm run build && npm test   # lint = oxlint, test = vitest
 docker compose up --build
 ```
 
+MCP для Claude Code: `.mcp.json` подключает `postgres` ([postgres-mcp](https://github.com/crystaldba/postgres-mcp) через `uvx`, только чтение) к dev-БД. Если БД на 5433, добавь в `.claude/settings.local.json` строку `"env": {"DB_PORT": "5433"}`.
+
 Пользователи по умолчанию после seed: `admin` / `dispatcher` / `security` (пароли в `.env.example`).
 
 ## Архитектура
