@@ -260,6 +260,26 @@ async def incident_stats(
     )
 
 
+async def peak_people(session: AsyncSession, start: datetime, end: datetime) -> int:
+    """Exact maximum of people on the site, checked after every access event."""
+    index = await load_presence_index(session)
+    locations = await presence_at(session, start)
+
+    def on_site() -> int:
+        return sum(isinstance(loc, Outdoor | InRoom) for loc in locations.values())
+
+    peak = on_site()
+    events = await session.scalars(
+        select(AccessEventRow)
+        .where(AccessEventRow.ts >= start, AccessEventRow.ts < end, AccessEventRow.granted)
+        .order_by(AccessEventRow.ts, AccessEventRow.id)
+    )
+    for row in events:
+        apply_access(locations, access_event(row), index)
+        peak = max(peak, on_site())
+    return peak
+
+
 async def summary(
     session: AsyncSession, start: datetime, end: datetime, bucket_s: int, tz: str
 ) -> SummaryDTO:
@@ -268,8 +288,6 @@ async def summary(
     storage = await storage_series(session, start, end, bucket_s)
     fills = [p.value for s in storage for p in s.points if p.value is not None]
     power = await energy(session, start, end, bucket_s)
-    people = await occupancy(session, start, end, bucket_s)
-    totals = [sum(s.points[i].value or 0 for s in people) for i in range(len(people[0].points))]
     return SummaryDTO(
         from_=start,
         to=end,
@@ -278,7 +296,7 @@ async def summary(
         mileage_km=round(sum(v.mileage_km for v in vehicles), 2),
         avg_storage_fill=round(mean(fills), 1) if fills else None,
         energy_kwh=round(sum(power.total_kwh.values()), 2),
-        peak_people_on_site=int(max(totals, default=0)),
+        peak_people_on_site=await peak_people(session, start, end),
     )
 
 

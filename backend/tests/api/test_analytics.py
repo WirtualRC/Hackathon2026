@@ -151,7 +151,8 @@ async def test_occupancy_and_summary(
     assert by_code["B1"] == [1, 1, 2]
     assert by_code["outdoor"] == [0, 1, 0]
 
-    summary = await get(client, headers, "summary", BASE, BASE + 3 * MIN, bucket="1m")
+    # Hourly buckets would sample only BASE (1 person): the peak is exact per event.
+    summary = await get(client, headers, "summary", BASE, BASE + 3 * MIN, bucket="1h")
     assert isinstance(summary, dict)
     assert summary["peak_people_on_site"] == 2
     assert summary["from"].startswith("2025-10-09T08:54:00")
