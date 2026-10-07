@@ -16,6 +16,7 @@ from app.models.enums import (
     VehicleType,
     ZoneType,
 )
+from app.schemas.base import ResponseModel
 from app.schemas.scene import (
     EmployeeBriefDTO,
     Point,
@@ -37,7 +38,7 @@ def partial[M: BaseModel](model: type[M], name: str) -> type[BaseModel]:
     return create_model(name, **fields)
 
 
-class ORMRead(BaseModel):
+class ORMRead(ResponseModel):
     model_config = ConfigDict(from_attributes=True)
 
 

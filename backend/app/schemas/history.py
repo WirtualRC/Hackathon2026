@@ -5,8 +5,9 @@ Mirrored by frontend/src/api/historyTypes.ts until the frontend switches to gene
 
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict, Field
 
+from app.schemas.base import ResponseModel
 from app.schemas.ws import (
     AccessMessage,
     CheckpointMessage,
@@ -21,7 +22,7 @@ HistoryEvent = Annotated[
 ]
 
 
-class HistoryInitial(BaseModel):
+class HistoryInitial(ResponseModel):
     # Last state before `from` of every sensor that reported within the hour before it.
     sensors: list[SensorState]
     presence: dict[str, list[int]]
@@ -29,7 +30,7 @@ class HistoryInitial(BaseModel):
     incidents: list[IncidentDTO]
 
 
-class HistoryChunk(BaseModel):
+class HistoryChunk(ResponseModel):
     model_config = ConfigDict(populate_by_name=True, serialize_by_alias=True)
 
     from_: int = Field(alias="from")

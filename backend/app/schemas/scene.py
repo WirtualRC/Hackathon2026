@@ -5,9 +5,10 @@ Mirrored by frontend/src/api/sceneTypes.ts until the frontend switches to genera
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict, Field
 
 from app.models.enums import BuildingType, EnergyType, RoomType, SensorType, VehicleType, ZoneType
+from app.schemas.base import ResponseModel
 
 # [x, y] in metres, x east, y north.
 Point = tuple[float, float]
@@ -15,11 +16,11 @@ Point = tuple[float, float]
 RoadNodeKind = Literal["junction", "gate_outside", "gate", "dock", "parking", "charger", "entrance"]
 
 
-class ORMModel(BaseModel):
+class ORMModel(ResponseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class SiteDTO(BaseModel):
+class SiteDTO(ResponseModel):
     name: str
     width: float
     height: float
@@ -60,7 +61,7 @@ class ZoneDTO(ORMModel):
     allowed_vehicle_types: list[VehicleType]
 
 
-class RoadNodeDTO(BaseModel):
+class RoadNodeDTO(ResponseModel):
     id: str
     x: float
     y: float
@@ -69,7 +70,7 @@ class RoadNodeDTO(BaseModel):
     ref: str | None = None
 
 
-class RoadsDTO(BaseModel):
+class RoadsDTO(ResponseModel):
     nodes: list[RoadNodeDTO] = Field(default_factory=list)
     edges: list[tuple[str, str]] = Field(default_factory=list)
 
@@ -105,7 +106,7 @@ class EmployeeBriefDTO(ORMModel):
     department: str
 
 
-class SceneDTO(BaseModel):
+class SceneDTO(ResponseModel):
     site: SiteDTO
     buildings: list[BuildingDTO]
     zones: list[ZoneDTO]
