@@ -39,7 +39,7 @@ uv run pytest -q
 ---
 
 ### A-02 · Модели справочников
-- [ ] Выполнено
+- [x] Выполнено
 
 **Роль:** A · **Приоритет:** M · **Зависит от:** A-01 · **День:** 1
 
@@ -53,7 +53,7 @@ uv run pytest -q
 3. Таблицы и особенности:
    - `buildings` — `code` уникальный, `floors`, `floor_height`, `color`, `type`;
    - `rooms` — FK на building с `ondelete=CASCADE`; `floor`, `type`, `capacity`, `access_level` (0–2), `code` уникальный;
-   - `zones` — `floor` (0 = улица), `speed_limit` nullable, `allowed_vehicle_types` (JSONB-список);
+   - `zones` — `code` уникальный (на него ссылаются узлы дорог `parking`), `floor` (0 = улица), `speed_limit` nullable, `allowed_vehicle_types` (JSONB-список);
    - `vehicles` — `code` и `plate` уникальны, `home_zone_id` FK nullable;
    - `employees` — `card_id` уникальный, FK на `access_group_id` и `workplace_room_id`, `shift`;
    - `access_groups` — `allowed_room_ids` и `allowed_building_ids` (JSONB-списки), `time_from` и `time_to` (`Time`);

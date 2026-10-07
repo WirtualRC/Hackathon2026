@@ -54,7 +54,7 @@
 |---|---|
 | `Building` | id, code (`WH-2`), name, type (`warehouse` / `production` / `office` / `checkpoint` / `utility`), footprint (полигон `[[x,y],...]`), floors, floor_height, color |
 | `Room` | id, building_id, floor, code, name, type (`storage` / `cold_storage` / `server` / `office` / `workshop` / `corridor` / `dock`), polygon, capacity, access_level |
-| `Zone` | id, name, type (`restricted` / `danger` / `speed_limit` / `parking` / `loading`), polygon, floor, speed_limit, allowed_vehicle_types |
+| `Zone` | id, code (`Z-PARK-TRUCK`, на него ссылаются узлы дорог `parking`), name, type (`restricted` / `danger` / `speed_limit` / `parking` / `loading`), polygon, floor, speed_limit, allowed_vehicle_types |
 | `Road` | граф дорог: узлы `{id, x, y, kind, ref}` и рёбра. Хранится в таблице `site_config` (ключ `roads`) вместе с `site` (имя, размеры), в админке **не** редактируется |
 | `Vehicle` | id, code (`FL-07`), plate, type (`truck` / `forklift` / `electrocar` / `car`), name, max_speed, energy_type (`fuel` / `battery`), home_zone_id |
 | `Employee` | id, full_name, position, department, card_id, access_group_id, workplace_room_id, shift (`day` / `night` / `office`) |

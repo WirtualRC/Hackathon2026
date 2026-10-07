@@ -44,6 +44,8 @@ export interface BuildingDTO {
 
 export interface ZoneDTO {
   id: number;
+  /** Road nodes of kind `parking` reference zones by this code. */
+  code: string;
   name: string;
   type: ZoneType;
   polygon: Point[];
