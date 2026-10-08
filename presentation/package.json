@@ -1,0 +1,15 @@
+{
+  "name": "rakurs-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node scripts/record.mjs",
+    "build": "node scripts/build.mjs",
+    "render": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render.ps1"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1",
+    "playwright": "1.64.0",
+    "pptxgenjs": "^4.0.1"
+  }
+}
