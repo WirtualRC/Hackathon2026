@@ -223,6 +223,10 @@ __marimo__/
 node_modules/
 frontend/dist/
 landing/dist/
+# Presentation build outputs: clips, the deck itself and review renders (rebuilt by scripts)
+presentation/media/
+presentation/*.pptx
+presentation/.render/
 *.local
 .vite/
 .venv/
