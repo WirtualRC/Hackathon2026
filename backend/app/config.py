@@ -39,6 +39,17 @@ class Settings(BaseSettings):
     DISPATCHER_PASSWORD: str = "dispatcher"
     SECURITY_PASSWORD: str = "security"
 
+    # Critical incidents to Telegram (app.notify); off while the token or the chat list is empty.
+    TELEGRAM_BOT_TOKEN: str = ""
+    # Comma-separated chat ids (users or groups), e.g. "123456,-1001234567890".
+    TELEGRAM_CHAT_IDS: str = ""
+    # A proxy or a local Bot API server can replace the public endpoint.
+    TELEGRAM_API_URL: str = "https://api.telegram.org"
+
+    @property
+    def telegram_chat_ids(self) -> list[int]:
+        return [int(part) for part in self.TELEGRAM_CHAT_IDS.split(",") if part.strip()]
+
 
 @lru_cache
 def get_settings() -> Settings:

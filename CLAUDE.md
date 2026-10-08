@@ -32,6 +32,7 @@ uv run uvicorn app.main:app --reload    # http://localhost:8000, docs: /docs
 uv run python scripts/ws_probe.py --n 5 --token <jwt> [--filter checkpoint,incident]   # сообщения /ws/live
 uv run python -m scripts.incident_stats --minutes 50 [--check]   # инциденты по типам за N мин симуляции
 uv run python -m scripts.fake_history --minutes 60 --clear   # синтетическая телеметрия до SIM_START (без симулятора)
+uv run python -m scripts.telegram_check [--send]   # проверить TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_IDS (--send — тестовое сообщение)
 uv run pytest                           # тесты @db идут на TEST_DATABASE_URL, без БД пропускаются
 uv run ruff check . && uv run ruff format .
 
@@ -48,6 +49,12 @@ npm run dev                             # http://localhost:5174 (?motion=0 — �
 npm run lint && npm run build && npm test
 npm run capture                         # кадры диспетчерской в public/media (нужны uvicorn + `npx vite --port 5175` во frontend/), --video — ролик облёта
 node scripts/review.mjs --intro 1,3,6 --scroll 0.17,0.55 --els '#order'   # скриншоты лендинга для проверки
+
+# Презентация для защиты (из presentation/), подробности — presentation/README.md
+npm install
+npm run record                          # ролики и скриншоты в media/ (нужны uvicorn, `npx vite --port 5175` во frontend/, лендинг :5174, ffmpeg)
+npm run build                           # Ракурс.pptx (Morph, автозапуск видео, анимации — пост-обработкой XML)
+npm run render                          # слайды в .render/*.png через PowerPoint (COM) для проверки
 
 # Всё целиком, как на демо
 docker compose up --build               # диспетчерская — http://localhost:8080, лендинг — :8090
@@ -68,7 +75,7 @@ simulator (1 Гц) ──► core/bus ──┬─► core/state (текущее
 REST /api/* — справочники (CRUD), история, аналитика, инциденты, демо-сценарии
 ```
 
-- Симулятор, движок правил и writer — фоновые asyncio-задачи, запускаются в `lifespan` в `app/main.py`. Всё работает в одном процессе.
+- Симулятор, движок правил, writer и Telegram-бот (`app/notify`, только при заданном токене) — фоновые asyncio-задачи, запускаются в `lifespan` в `app/main.py`. Всё работает в одном процессе.
 - Компоненты общаются **только через `core/bus.py`**. Симулятор не знает о WebSocket и БД, правила не знают о симуляторе. Это позволит потом заменить симулятор на MQTT.
 - Изменения справочников через CRUD публикуют `config_changed`. Симулятор перечитывает мир, фронт перезапрашивает данные.
 
@@ -80,7 +87,7 @@ REST /api/* — справочники (CRUD), история, аналитик�
 - **WebSocket-контракт:** Pydantic-схемы в `backend/app/schemas/ws.py` и TS-типы в `frontend/src/api/wsTypes.ts` меняются **в одном коммите**. REST-типы на фронте не пишем руками, генерируем через `npm run gen:api`.
 - **Роли** (`admin` / `dispatcher` / `security`) проверяются на бэкенде через dependency `require_role`. Скрытие на фронте — только UX.
 - **Инциденты:** для пары `(type, объект)` одновременно открыт максимум один инцидент. Повторные срабатывания обновляют существующий.
-- **Офлайн-демо:** никаких CDN, внешних тайлов, шрифтов и моделей по сети. Все ассеты лежат в репозитории (`frontend/src/assets/`, `frontend/public/`).
+- **Офлайн-демо:** никаких CDN, внешних тайлов, шрифтов и моделей по сети. Все ассеты лежат в репозитории (`frontend/src/assets/`, `frontend/public/`). Единственное исключение — Telegram-уведомления (`app/notify`): они выключены, пока `TELEGRAM_BOT_TOKEN` пуст, и без сети только пишут предупреждения в лог.
 - `main` всегда должен запускаться.
 
 ## Соглашения по коду

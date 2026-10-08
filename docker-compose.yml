@@ -35,6 +35,10 @@ services:
       SECURITY_PASSWORD: ${SECURITY_PASSWORD:-security}
       # Clean DB on every start: the simulator always restarts at SIM_START.
       SEED_RESET: ${SEED_RESET:-1}
+      # Optional critical-incident notifications, off while empty.
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_IDS: ${TELEGRAM_CHAT_IDS:-}
+      TELEGRAM_API_URL: ${TELEGRAM_API_URL:-https://api.telegram.org}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 5s

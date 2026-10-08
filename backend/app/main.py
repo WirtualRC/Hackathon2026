@@ -3,6 +3,7 @@ import contextlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, FastAPI
 
@@ -15,9 +16,11 @@ from app.core.security import get_current_user, require_role
 from app.core.state import get_state
 from app.db.session import SessionLocal
 from app.models.enums import UserRole
+from app.notify.telegram import TelegramNotifier
+from app.notify.telegram_api import TelegramApi
 from app.rules.context import RuleContext
 from app.rules.engine import RULE_TOPICS, RuleEngine
-from app.rules.manager import IncidentManager, set_incident_manager
+from app.rules.manager import IncidentManager, get_incident_manager, set_incident_manager
 from app.rules.rules import all_rules
 from app.schemas.ws import IncidentMessage, SensorState
 from app.services.history import sensors_before
@@ -101,6 +104,22 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if settings.WRITER_ENABLED:
         writer = TelemetryWriter(bus.subscribe(*WRITER_TOPICS, maxsize=20_000), SessionLocal)
         tasks.append(asyncio.create_task(writer.run(), name="telemetry-writer"))
+    telegram_api = None
+    if settings.TELEGRAM_BOT_TOKEN and settings.telegram_chat_ids:
+        telegram_api = TelegramApi(settings.TELEGRAM_API_URL, settings.TELEGRAM_BOT_TOKEN)
+        notifier = TelegramNotifier(
+            telegram_api,
+            settings.telegram_chat_ids,
+            ZoneInfo(settings.SIM_TZ),
+            get_incident_manager,
+            SessionLocal,
+        )
+        tasks += [
+            asyncio.create_task(
+                notifier.run_outgoing(bus.subscribe(topics.INCIDENT)), name="telegram-outgoing"
+            ),
+            asyncio.create_task(notifier.run_polling(), name="telegram-polling"),
+        ]
     startup = None
     if settings.SIM_ENABLED or settings.RULES_ENABLED:
         startup = await load_startup_world(clock)
@@ -123,6 +142,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         for task in tasks:
             with contextlib.suppress(asyncio.CancelledError):
                 await task
+        if telegram_api is not None:
+            await telegram_api.aclose()
 
 
 app = FastAPI(title="Logistics Monitor", lifespan=lifespan)
