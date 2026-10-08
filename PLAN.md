@@ -177,6 +177,7 @@ backend/
   tests/
   pyproject.toml
   Dockerfile
+  docker-entrypoint.py  # ждёт БД, alembic upgrade, seed (SEED_RESET=1 — с очисткой), uvicorn
 frontend/
   src/
     api/                 # client.ts, ws.ts, wsTypes.ts, generated.ts
@@ -189,6 +190,7 @@ frontend/
   package.json
   vite.config.ts         # прокси /api и /ws на :8000
   Dockerfile
+  nginx.conf             # статика + прокси /api и /ws на backend (в Docker)
 landing/                 # промо-сайт для заказчиков (независимый Vite-проект, сервис landing в compose)
   src/hero/              # процедурный 3D-макет, интро и сюжет по скроллу
   src/sections/          # секции страницы; тексты — src/content/
@@ -289,7 +291,7 @@ tasks/                   # пошаговые задачи для ИИ-аген�
 - [x] **M** Фронт: страница «Аналитика» на ECharts (тёмная тема в цвет UI).
 - [x] **S** Доделать админку (если не успели во 2-й день).
 - [ ] **C** Отчёты: экспорт инцидентов и аналитики в Excel (`openpyxl`) или PDF.
-- [ ] **M** Финальный `docker-compose.yml`: `db` + `backend` (миграции и seed при старте) + `frontend` (nginx). Проверить запуск с нуля на демо-ноутбуке.
+- [x] **M** Финальный `docker-compose.yml`: `db` + `backend` (миграции и seed при старте) + `frontend` (nginx). Проверить запуск с нуля на демо-ноутбуке.
 
 **B**
 - [x] **M** `simulator/scenarios.py` и `POST /demo/scenarios/{name}/run`:

@@ -50,7 +50,8 @@ npm run capture                         # кадры диспетчерской 
 node scripts/review.mjs --intro 1,3,6 --scroll 0.17,0.55 --els '#order'   # скриншоты лендинга для проверки
 
 # Всё целиком, как на демо
-docker compose up --build               # лендинг — сервис landing на :8090
+docker compose up --build               # диспетчерская — http://localhost:8080, лендинг — :8090
+                                        # backend на старте: миграции + seed --reset (SEED_RESET=0 — сохранить данные)
 ```
 
 MCP для Claude Code: `.mcp.json` подключает `postgres` ([postgres-mcp](https://github.com/crystaldba/postgres-mcp) через `uvx`, только чтение) к dev-БД. Если БД на 5433, добавь в `.claude/settings.local.json` строку `"env": {"DB_PORT": "5433"}`.

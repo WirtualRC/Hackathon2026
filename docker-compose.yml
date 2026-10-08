@@ -17,6 +17,42 @@ services:
       retries: 10
     restart: unless-stopped
 
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-logistics}:${POSTGRES_PASSWORD:-logistics}@db:5432/${POSTGRES_DB:-logistics}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-prod-please-32-bytes-min}
+      JWT_TTL_HOURS: ${JWT_TTL_HOURS:-12}
+      SIM_START: ${SIM_START:-07:45}
+      SIM_SPEED: ${SIM_SPEED:-1}
+      SIM_SEED: ${SIM_SEED:-42}
+      SIM_TZ: ${SIM_TZ:-Europe/Moscow}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      DISPATCHER_PASSWORD: ${DISPATCHER_PASSWORD:-dispatcher}
+      SECURITY_PASSWORD: ${SECURITY_PASSWORD:-security}
+      # Clean DB on every start: the simulator always restarts at SIM_START.
+      SEED_RESET: ${SEED_RESET:-1}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+    restart: unless-stopped
+
+  # Dispatcher UI; nginx proxies /api and /ws to the backend.
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    restart: unless-stopped
+
   # Promo site, independent of the dispatcher app.
   landing:
     build: ./landing
