@@ -59,7 +59,8 @@ export const vehicleStatusRu: Record<VehicleStatus, string> = {
   moving: 'В движении',
   idle: 'Стоит',
   loading: 'Погрузка',
-  offline: 'Нет связи',
+  // The simulator reports off-site trucks as offline.
+  offline: 'Вне территории',
 };
 
 export const sensorTypeRu: Record<SensorType, string> = {
